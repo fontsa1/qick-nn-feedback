@@ -16,7 +16,7 @@ The rules that keep other results out:
   5. In a checkout without the board captures listed in DATA_MANIFEST.csv, --verify recomputes every result it can and
      reports the rest as not rechecked; any other missing or changed source, or an edited .md, still fails.
 
-  .venv/Scripts/python.exe campaign_v144/final/analysis/make_v144_ledger.py [--verify]
+  python campaign_v144/final/analysis/make_v144_ledger.py [--verify]
 """
 import fnmatch
 import functools
@@ -1026,8 +1026,45 @@ def replay_interp():
             f"{r['noise_power_ratio']:.3f} ({r['noise_power_ratio_dB']:+.2f} dB)", [f"{100 * (r['noise_power_ratio'] - 1):.0f}"], q)
 
 
+def pass25():
+    """Pass 25 (2026-11-25): the Holm family after the authors' length cuts stop printing 11 p-values (holm_pass25.py)."""
+    q = src("campaign_v144/final/analysis/stats/holm_pass25.json", "name+date"); H = json.load(open(q))
+    mh = -(-H["max_surviving_adjusted"] * 1000 // 1) / 1000
+    row("Round-2 statistics", "Holm over every p-value printed after pass 25: tests / survivors / largest surviving adjusted p (rounded up)",
+        f"{H['n']} / {H['survivors']} / {H['max_surviving_adjusted']:.4f}", [str(H["n"]), f"{mh:.3f}"], q)
+    g = H["board_b_inloop_vs_gate_idle_holm"]
+    row("Round-2 statistics", "Holm-adjusted p after pass 25: board B in-loop vs gate-idle", f"{g:.3f}", [f"{g:.2f}"], q)
+
+
+def pass29():
+    """Pass 29 (2026-11-26): Table II on the replayed test split, every classifier per board on the same 99,400 shots
+    (table2_99400.py), and the Holm family after the move (holm_pass29.py)."""
+    q = src("campaign_v144/final/analysis/stats/table2_99400.json", "name+date"); T2 = json.load(open(q))
+    for b in "AB":
+        r = T2["boards"][b]
+        for k, lab in (("MF", "matched filter"), ("LDA_770", "LDA 770 samples"), ("NN_axi_model", "NN_axi bit-accurate model")):
+            s = r[k]; ci = s.get("fid_ci") or s.get("ci95")
+            row("Table II, replayed test split", f"Board {b}, {lab}, replayed test split, 99,400",
+                f"{s['fid']:.2f}% [{ci[0]:.2f}, {ci[1]:.2f}]", [f"{s['fid']:.2f}", f"{ci[0]:.2f}", f"{ci[1]:.2f}"], q)
+        for k, lab in (("NN_live_vs_LDA_770", "NN_live vs LDA 770 samples"),):
+            p = r[k]
+            row("Table II, replayed test split", f"Board {b}, {lab}, 99,400: difference, exact p",
+                f"{p['dF']:+.3f} points, exact p = {p['p_exact']:.3g}", [f"{abs(p['dF']):.2f}", f"{p['p_exact']:.2g}"], q)
+    lq = src("campaign_v144/final/analysis/offline/lda_99400.json", "name+date"); L = json.load(open(lq))["sets"]
+    for b in "AB":
+        p = L[f"{b}_full"]["NN_live_vs_fir576"]; d = L[f"{b}_full"]["NN_live"]["fid"] - L[f"{b}_full"]["fir576"]["fid"]
+        row("Table II, replayed test split", f"Board {b}, NN_live vs LDA 576 samples (FIR), 99,400: difference, exact p",
+            f"{d:+.3f} points, exact p = {p['p_exact']:.3g}", [f"{abs(d):.2f}", f"{p['p_exact']:.2g}"], lq)
+    q = src("campaign_v144/final/analysis/stats/holm_pass29.json", "name+date"); H = json.load(open(q))
+    mh = -(-H["max_surviving_adjusted"] * 1000 // 1) / 1000
+    row("Round-2 statistics", "Holm over every p-value printed after pass 29: tests / survivors / largest surviving adjusted p (rounded up)",
+        f"{H['n']} / {H['survivors']} / {H['max_surviving_adjusted']:.4f}", [str(H["n"]), f"{mh:.3f}"], q)
+    g = H["board_b_inloop_vs_gate_idle_holm"]
+    row("Round-2 statistics", "Holm-adjusted p after pass 29: board B in-loop vs gate-idle", f"{g:.3f}", [f"{g:.2f}"], q)
+
+
 for fn in (s2_aug, s5_linear, rev_reloads, rev_stability, rev_arms, rev_carrier_jitter_spacing, rev_logit, rev_keras, rev_map_trainrows, rev_live_window,
-           rev2_stats, rev2_protocol, rev2_fpga, rev2_pass8, pass18, replay_interp):
+           rev2_stats, rev2_protocol, rev2_fpga, rev2_pass8, pass18, replay_interp, pass25, pass29):
     attempt(fn)
 for b in "AB":
     for fn in (linear, tproc_box, tproc_fir, boxcar_mr, tests, tproc_fir_earliest, tproc_thr):

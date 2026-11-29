@@ -1,0 +1,8 @@
+
+matched filter trained (15s)
+A: 99400 rows, NN_live 95.547, MF 95.498 (18s)
+B: 99400 rows, NN_live 95.616, MF 95.480 (21s)
+check: {'n': 19400, 'agree': 0.9924226804123711, 'fid_here': 95.32372338285774, 'fid_nn_axi_replay': 95.32881159762239}
+A {'NN_live': 95.547, 'NN_axi_model': 95.655, 'LDA_770': 95.656, 'MF': 95.498}
+B {'NN_live': 95.616, 'NN_axi_model': 95.672, 'LDA_770': 95.653, 'MF': 95.48}
+done (21s)

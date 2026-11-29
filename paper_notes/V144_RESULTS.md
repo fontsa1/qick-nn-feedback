@@ -5,7 +5,7 @@ which refuses any source that fails a build check. `--verify` fails if this file
 
 Build: `OG_build_v1.44.bit`, sha256 `986c861a83be8d01...`, banner `Nov  7 19:57:07 2026`.
 
-Status: **271 of 271 results filled, 0 pending.** A PENDING row has no value yet; its Source column names the file it is waiting for.
+Status: **285 of 285 results filled, 0 pending.** A PENDING row has no value yet; its Source column names the file it is waiting for.
 
 Evidence: **banner** = the v1.44 banner read from the board during that run; **bracketed** = banner logged before and after by the same uninterrupted runner; **build-file** = the report saved from the v1.44 build; **name+date** = named v1.44 and dated after the build, no banner (weakest).
 
@@ -373,6 +373,25 @@ Evidence: **banner** = the v1.44 banner read from the board during that run; **b
 | Result | Value | Evidence | Source |
 |---|---|---|---|
 | Holm over every p-value printed after pass 18: tests / survivors / largest surviving adjusted p (rounded up) | 59 / 22 / 0.0450 | name+date | `campaign_v144/final/analysis/stats/holm_pass18.json` |
+| Holm over every p-value printed after pass 25: tests / survivors / largest surviving adjusted p (rounded up) | 48 / 20 / 0.0344 | name+date | `campaign_v144/final/analysis/stats/holm_pass25.json` |
+| Holm-adjusted p after pass 25: board B in-loop vs gate-idle | 0.412 | name+date | `campaign_v144/final/analysis/stats/holm_pass25.json` |
+| Holm over every p-value printed after pass 29: tests / survivors / largest surviving adjusted p (rounded up) | 47 / 20 / 0.0332 | name+date | `campaign_v144/final/analysis/stats/holm_pass29.json` |
+| Holm-adjusted p after pass 29: board B in-loop vs gate-idle | 0.412 | name+date | `campaign_v144/final/analysis/stats/holm_pass29.json` |
+
+## Table II, replayed test split
+
+| Result | Value | Evidence | Source |
+|---|---|---|---|
+| Board A, matched filter, replayed test split, 99,400 | 95.50% [95.37, 95.63] | name+date | `campaign_v144/final/analysis/stats/table2_99400.json` |
+| Board A, LDA 770 samples, replayed test split, 99,400 | 95.66% [95.53, 95.78] | name+date | `campaign_v144/final/analysis/stats/table2_99400.json` |
+| Board A, NN_axi bit-accurate model, replayed test split, 99,400 | 95.65% [95.53, 95.78] | name+date | `campaign_v144/final/analysis/stats/table2_99400.json` |
+| Board A, NN_live vs LDA 770 samples, 99,400: difference, exact p | -0.109 points, exact p = 0.000518 | name+date | `campaign_v144/final/analysis/stats/table2_99400.json` |
+| Board B, matched filter, replayed test split, 99,400 | 95.48% [95.35, 95.61] | name+date | `campaign_v144/final/analysis/stats/table2_99400.json` |
+| Board B, LDA 770 samples, replayed test split, 99,400 | 95.65% [95.53, 95.78] | name+date | `campaign_v144/final/analysis/stats/table2_99400.json` |
+| Board B, NN_axi bit-accurate model, replayed test split, 99,400 | 95.67% [95.55, 95.80] | name+date | `campaign_v144/final/analysis/stats/table2_99400.json` |
+| Board B, NN_live vs LDA 770 samples, 99,400: difference, exact p | -0.037 points, exact p = 0.238 | name+date | `campaign_v144/final/analysis/stats/table2_99400.json` |
+| Board A, NN_live vs LDA 576 samples (FIR), 99,400: difference, exact p | +0.023 points, exact p = 0.355 | name+date | `campaign_v144/final/analysis/offline/lda_99400.json` |
+| Board B, NN_live vs LDA 576 samples (FIR), 99,400: difference, exact p | +0.050 points, exact p = 0.0322 | name+date | `campaign_v144/final/analysis/offline/lda_99400.json` |
 
 ## Variant builds
 
@@ -406,6 +425,7 @@ These carry no banner. Confirm them or re-measure before submission.
 
 - `campaign_v144/final/analysis/channel_noise_v144.json`
 - `campaign_v144/final/analysis/offline/keras_vs_hls4ml.json`
+- `campaign_v144/final/analysis/offline/lda_99400.json`
 - `campaign_v144/final/analysis/offline/lda_box_vs_fir.json`
 - `campaign_v144/final/analysis/offline/map_trainrows_s20260901.json`
 - `campaign_v144/final/analysis/offline/map_trainrows_s20260902.json`
@@ -420,12 +440,15 @@ These carry no banner. Confirm them or re-measure before submission.
 - `campaign_v144/final/analysis/s3/s3_live_window_lda.json`
 - `campaign_v144/final/analysis/stats/holm_pass11.json`
 - `campaign_v144/final/analysis/stats/holm_pass18.json`
+- `campaign_v144/final/analysis/stats/holm_pass25.json`
+- `campaign_v144/final/analysis/stats/holm_pass29.json`
 - `campaign_v144/final/analysis/stats/holm_pass7.json`
 - `campaign_v144/final/analysis/stats/holm_pass8.json`
 - `campaign_v144/final/analysis/stats/holm_pass9.json`
 - `campaign_v144/final/analysis/stats/holm_pass9b.json`
 - `campaign_v144/final/analysis/stats/t2346_paired.json`
 - `campaign_v144/final/analysis/stats/t5_estimators.json`
+- `campaign_v144/final/analysis/stats/table2_99400.json`
 - `campaign_v144/final/inloop/arms/arms_full_analysis.json`
 - `campaign_v144/final/latency/reloads/A_rv01.json`
 - `campaign_v144/final/tests/logit_check/d22_v144_logit.txt`

@@ -190,7 +190,7 @@ folder (`neural_net4_live576s/`, `neural_net4_tlast/`) and `scaling_study/` scri
 library is `qick` 0.2.414 (`requirements.txt`); the firmware is built from QICK's sources at `779dffa` (firmware
 version 0.2.420), and `host/nnqick_server.py` patches the library's metadata for the added blocks.
 
-## Reproducing the paper's numbers, figures and tables
+## Reproducing the paper's numbers
 
 From the repository root, with `PYTHON` set to your interpreter:
 1. **Data.** Fetch the dataset (see Data), then `python tools/make_test_subsets.py` (it will not overwrite the

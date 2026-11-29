@@ -3306,6 +3306,178 @@
    "note": ""
   },
   {
+   "section": "Round-2 statistics",
+   "key": "Holm over every p-value printed after pass 25: tests / survivors / largest surviving adjusted p (rounded up)",
+   "value": "48 / 20 / 0.0344",
+   "text": [
+    "48",
+    "0.035"
+   ],
+   "source": "campaign_v144/final/analysis/stats/holm_pass25.json",
+   "kind": "name+date",
+   "note": ""
+  },
+  {
+   "section": "Round-2 statistics",
+   "key": "Holm-adjusted p after pass 25: board B in-loop vs gate-idle",
+   "value": "0.412",
+   "text": [
+    "0.41"
+   ],
+   "source": "campaign_v144/final/analysis/stats/holm_pass25.json",
+   "kind": "name+date",
+   "note": ""
+  },
+  {
+   "section": "Round-2 statistics",
+   "key": "Holm over every p-value printed after pass 29: tests / survivors / largest surviving adjusted p (rounded up)",
+   "value": "47 / 20 / 0.0332",
+   "text": [
+    "47",
+    "0.034"
+   ],
+   "source": "campaign_v144/final/analysis/stats/holm_pass29.json",
+   "kind": "name+date",
+   "note": ""
+  },
+  {
+   "section": "Round-2 statistics",
+   "key": "Holm-adjusted p after pass 29: board B in-loop vs gate-idle",
+   "value": "0.412",
+   "text": [
+    "0.41"
+   ],
+   "source": "campaign_v144/final/analysis/stats/holm_pass29.json",
+   "kind": "name+date",
+   "note": ""
+  },
+  {
+   "section": "Table II, replayed test split",
+   "key": "Board A, matched filter, replayed test split, 99,400",
+   "value": "95.50% [95.37, 95.63]",
+   "text": [
+    "95.50",
+    "95.37",
+    "95.63"
+   ],
+   "source": "campaign_v144/final/analysis/stats/table2_99400.json",
+   "kind": "name+date",
+   "note": ""
+  },
+  {
+   "section": "Table II, replayed test split",
+   "key": "Board A, LDA 770 samples, replayed test split, 99,400",
+   "value": "95.66% [95.53, 95.78]",
+   "text": [
+    "95.66",
+    "95.53",
+    "95.78"
+   ],
+   "source": "campaign_v144/final/analysis/stats/table2_99400.json",
+   "kind": "name+date",
+   "note": ""
+  },
+  {
+   "section": "Table II, replayed test split",
+   "key": "Board A, NN_axi bit-accurate model, replayed test split, 99,400",
+   "value": "95.65% [95.53, 95.78]",
+   "text": [
+    "95.65",
+    "95.53",
+    "95.78"
+   ],
+   "source": "campaign_v144/final/analysis/stats/table2_99400.json",
+   "kind": "name+date",
+   "note": ""
+  },
+  {
+   "section": "Table II, replayed test split",
+   "key": "Board A, NN_live vs LDA 770 samples, 99,400: difference, exact p",
+   "value": "-0.109 points, exact p = 0.000518",
+   "text": [
+    "0.11",
+    "0.00052"
+   ],
+   "source": "campaign_v144/final/analysis/stats/table2_99400.json",
+   "kind": "name+date",
+   "note": ""
+  },
+  {
+   "section": "Table II, replayed test split",
+   "key": "Board B, matched filter, replayed test split, 99,400",
+   "value": "95.48% [95.35, 95.61]",
+   "text": [
+    "95.48",
+    "95.35",
+    "95.61"
+   ],
+   "source": "campaign_v144/final/analysis/stats/table2_99400.json",
+   "kind": "name+date",
+   "note": ""
+  },
+  {
+   "section": "Table II, replayed test split",
+   "key": "Board B, LDA 770 samples, replayed test split, 99,400",
+   "value": "95.65% [95.53, 95.78]",
+   "text": [
+    "95.65",
+    "95.53",
+    "95.78"
+   ],
+   "source": "campaign_v144/final/analysis/stats/table2_99400.json",
+   "kind": "name+date",
+   "note": ""
+  },
+  {
+   "section": "Table II, replayed test split",
+   "key": "Board B, NN_axi bit-accurate model, replayed test split, 99,400",
+   "value": "95.67% [95.55, 95.80]",
+   "text": [
+    "95.67",
+    "95.55",
+    "95.80"
+   ],
+   "source": "campaign_v144/final/analysis/stats/table2_99400.json",
+   "kind": "name+date",
+   "note": ""
+  },
+  {
+   "section": "Table II, replayed test split",
+   "key": "Board B, NN_live vs LDA 770 samples, 99,400: difference, exact p",
+   "value": "-0.037 points, exact p = 0.238",
+   "text": [
+    "0.04",
+    "0.24"
+   ],
+   "source": "campaign_v144/final/analysis/stats/table2_99400.json",
+   "kind": "name+date",
+   "note": ""
+  },
+  {
+   "section": "Table II, replayed test split",
+   "key": "Board A, NN_live vs LDA 576 samples (FIR), 99,400: difference, exact p",
+   "value": "+0.023 points, exact p = 0.355",
+   "text": [
+    "0.02",
+    "0.35"
+   ],
+   "source": "campaign_v144/final/analysis/offline/lda_99400.json",
+   "kind": "name+date",
+   "note": ""
+  },
+  {
+   "section": "Table II, replayed test split",
+   "key": "Board B, NN_live vs LDA 576 samples (FIR), 99,400: difference, exact p",
+   "value": "+0.050 points, exact p = 0.0322",
+   "text": [
+    "0.05",
+    "0.032"
+   ],
+   "source": "campaign_v144/final/analysis/offline/lda_99400.json",
+   "kind": "name+date",
+   "note": ""
+  },
+  {
    "section": "Variant builds",
    "key": "Build 1 (tProc core at 245.76 MHz): design WNS",
    "value": "-35 ps",
@@ -3955,6 +4127,22 @@
    "kind": "name+date",
    "sha256": "6064c9f596741fe4"
   },
+  "campaign_v144/final/analysis/stats/holm_pass25.json": {
+   "kind": "name+date",
+   "sha256": "b05674186c1c6cce"
+  },
+  "campaign_v144/final/analysis/stats/table2_99400.json": {
+   "kind": "name+date",
+   "sha256": "79063dbef5df2a1f"
+  },
+  "campaign_v144/final/analysis/offline/lda_99400.json": {
+   "kind": "name+date",
+   "sha256": "0a2db0b6f244089b"
+  },
+  "campaign_v144/final/analysis/stats/holm_pass29.json": {
+   "kind": "name+date",
+   "sha256": "d341f427d27b8e51"
+  },
   "campaign_v144/final/analysis/linear_v144_A.json": {
    "kind": "banner",
    "sha256": "4b86f785e5fef4f5"
@@ -4142,5 +4330,5 @@
  },
  "pending": 0,
  "waiting_for": [],
- "md_sha256": "01e97c871238c94ffc7ec2ac9c13dc0de7876648340f177936078c1549a28a08"
+ "md_sha256": "1bc12b03866c97aaa791ff5402f237490f0773c2cbabaf026f04af0dc28a3299"
 }

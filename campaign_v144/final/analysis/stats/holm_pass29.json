@@ -1,0 +1,523 @@
+{
+ "n": 47,
+ "n_before": 48,
+ "n_dropped": 4,
+ "n_added": 3,
+ "dropped": [
+  "NN_axi: Board A, vs NN_live run on the same rows",
+  "Linear baselines: LDA, window 576, run 1, 99,400 rows, vs NN_live on the same shots",
+  "Linear baselines: LDA, window 770, run 1, 99,400 rows, vs NN_live on the same shots",
+  "LDA fixed ridge 1e-2, 770 samples, vs NN_live, headline 99,400"
+ ],
+ "nominal": 29,
+ "survivors": 20,
+ "max_surviving_adjusted": 0.03318647991309548,
+ "board_b_inloop_vs_gate_idle_holm": 0.41228414002959196,
+ "survivor_tests": [
+  "seg_hgb vs LDA, loop20k",
+  "boxcar vs FIR, board B, 80,000 unused rows",
+  "NN_live vs LDA_live model, stored windows, headline 99,400",
+  "bin_gru trained on augmented data vs the deployed 4-unit network, board B replay, 16,000 shots",
+  "bin_gru trained on augmented data vs LDA, board A replay, 16,000",
+  "bin_gru vs LDA, loop20k",
+  "bin_mlp trained on augmented data vs LDA, board A replay, 16,000",
+  "seg_mlp trained on augmented data vs the deployed 4-unit network, board B replay, 16,000 shots",
+  "seg_mlp trained on augmented data vs LDA, board A replay, 16,000",
+  "bin_gru trained on augmented data vs the deployed 4-unit network, board A replay, 16,000 shots",
+  "NN_live vs LDA FIR-770, board A, 80,000 unused rows",
+  "bin_gru trained on augmented data vs LDA, board B replay, 16,000 shots",
+  "bin_mlp trained on augmented data vs the deployed 4-unit network, board A replay, 16,000 shots",
+  "bin_mlp trained on augmented data vs the deployed 4-unit network, board B replay, 16,000 shots",
+  "NN_axi (emulated) vs NN_live, board A, 99,400",
+  "map refit on training rows vs deployed map, kept seed, run-1 mix, 99,400",
+  "NN_live vs LDA FIR-770, board A, 99,400",
+  "boxcar vs FIR, board A, 80,000 unused rows",
+  "seg_mlp trained on augmented data vs the deployed 4-unit network, board A replay, 16,000 shots",
+  "seg_mlp trained on augmented data vs LDA, board B replay, 16,000 shots"
+ ],
+ "tests": [
+  {
+   "paragraphs": "P93, P194",
+   "printed": "p = 0.008",
+   "test": "Linear baselines: LDA, 576 vs 640 samples, board A",
+   "b": 35,
+   "c": 62,
+   "source": "paper_notes/V144_RESULTS.md",
+   "holm_all": 0.19898638556116707,
+   "p": 0.007959455422446682,
+   "holm": 0.19102693013872038
+  },
+  {
+   "paragraphs": "P93, P194",
+   "printed": "p = 0.19",
+   "test": "Linear baselines: LDA, 576 vs 640 samples, board B",
+   "b": 36,
+   "c": 49,
+   "source": "paper_notes/V144_RESULTS.md",
+   "holm_all": 1.0,
+   "p": 0.19276043534155876,
+   "holm": 1.0
+  },
+  {
+   "paragraphs": "P194",
+   "printed": "p = 0.31",
+   "test": "Linear baselines: LDA, 770 vs 640 samples, board A",
+   "b": 52,
+   "c": 64,
+   "source": "paper_notes/V144_RESULTS.md",
+   "holm_all": 1.0,
+   "p": 0.3070896636491835,
+   "holm": 1.0
+  },
+  {
+   "paragraphs": "P194",
+   "printed": "p = 0.76",
+   "test": "Linear baselines: LDA, 770 vs 640 samples, board B",
+   "b": 51,
+   "c": 47,
+   "source": "paper_notes/V144_RESULTS.md",
+   "holm_all": 1.0,
+   "p": 0.7620362195292433,
+   "holm": 1.0
+  },
+  {
+   "paragraphs": "P95",
+   "printed": "p >= 0.10 (bound)",
+   "test": "retrain of [16] vs our variant, exact_s32_lr0.001 vs ours_s20260901, 100,000 offline",
+   "b": 344,
+   "c": 364,
+   "source": "paper_tables/table2/table2_values.json",
+   "holm_all": 1.0,
+   "p": 0.47521335198825515,
+   "holm": 1.0
+  },
+  {
+   "paragraphs": "P95",
+   "printed": "p >= 0.10 (bound)",
+   "test": "retrain of [16] vs our variant, exact_s33_lr0.001 vs ours_s20260902, 100,000 offline",
+   "b": 426,
+   "c": 379,
+   "source": "paper_tables/table2/table2_values.json",
+   "holm_all": 1.0,
+   "p": 0.1048975097893018,
+   "holm": 1.0
+  },
+  {
+   "paragraphs": "P95",
+   "printed": "p >= 0.10 (bound)",
+   "test": "retrain of [16] vs our variant, exact_s34_lr0.001 vs ours_s20260903, 100,000 offline",
+   "b": 360,
+   "c": 349,
+   "source": "paper_tables/table2/table2_values.json",
+   "holm_all": 1.0,
+   "p": 0.707273866543828,
+   "holm": 1.0
+  },
+  {
+   "paragraphs": "P178",
+   "printed": "p = 0.84",
+   "test": "cnn1d vs LDA, loop20k",
+   "b": 109,
+   "c": 105,
+   "source": "campaign_v144/final/analysis/arch/arch_sweep2_src_v144.json",
+   "holm_all": 1.0,
+   "p": 0.8375731060432168,
+   "holm": 1.0
+  },
+  {
+   "paragraphs": "P178",
+   "printed": "p <= 0.002 (bound)",
+   "test": "seg_mlp trained on augmented data vs LDA, board A replay, 16,000",
+   "b": 73,
+   "c": 31,
+   "source": "campaign_v144/final/analysis/s2/arch_aug_v144.json",
+   "holm_all": 0.001303956351529048,
+   "p": 4.6569869697466e-05,
+   "holm": 0.0018162249182011741
+  },
+  {
+   "paragraphs": "P178",
+   "printed": "p <= 0.002 (bound)",
+   "test": "bin_mlp trained on augmented data vs LDA, board A replay, 16,000",
+   "b": 72,
+   "c": 27,
+   "source": "campaign_v144/final/analysis/s2/arch_aug_v144.json",
+   "holm_all": 0.00020012027348740205,
+   "p": 6.9006990857724845e-06,
+   "holm": 0.00028292866251667184
+  },
+  {
+   "paragraphs": "P178",
+   "printed": "p <= 0.002 (bound)",
+   "test": "bin_gru trained on augmented data vs LDA, board A replay, 16,000",
+   "b": 76,
+   "c": 28,
+   "source": "campaign_v144/final/analysis/s2/arch_aug_v144.json",
+   "holm_all": 8.210341769955157e-05,
+   "p": 2.7367805899850523e-06,
+   "holm": 0.00011768156536935725
+  },
+  {
+   "paragraphs": "P178",
+   "printed": "p <= 0.002 (bound)",
+   "test": "cnn1d trained on augmented data vs LDA, board A replay, 16,000",
+   "b": 57,
+   "c": 28,
+   "source": "campaign_v144/final/analysis/s2/arch_aug_v144.json",
+   "holm_all": 0.05706763160229541,
+   "p": 0.0021949089077805926,
+   "holm": 0.059262540510076
+  },
+  {
+   "paragraphs": "P201",
+   "printed": "p = 0.052",
+   "test": "NN_live: Boards A vs B, identical 99,400 traces",
+   "b": 560,
+   "c": 628,
+   "source": "paper_notes/V144_RESULTS.md",
+   "holm_all": 1.0,
+   "p": 0.051865749949687484,
+   "holm": 0.9335834990943748
+  },
+  {
+   "paragraphs": "P201",
+   "printed": "p = 0.31",
+   "test": "In the loop: Boards A vs B",
+   "b": 622,
+   "c": 586,
+   "source": "paper_notes/V144_RESULTS.md",
+   "holm_all": 1.0,
+   "p": 0.3139286500025151,
+   "holm": 1.0
+  },
+  {
+   "paragraphs": "P201",
+   "printed": "p = 0.24",
+   "test": "NN_axi: Boards A vs B",
+   "b": 127,
+   "c": 108,
+   "source": "paper_notes/V144_RESULTS.md",
+   "holm_all": 1.0,
+   "p": 0.24025633441844135,
+   "holm": 1.0
+  },
+  {
+   "paragraphs": "P201",
+   "printed": "p = 0.02",
+   "test": "In the loop: Board B, vs its gate-idle run",
+   "b": 539,
+   "c": 620,
+   "source": "paper_notes/V144_RESULTS.md",
+   "holm_all": 0.4497645163959185,
+   "p": 0.01874018818316327,
+   "holm": 0.41228414002959196
+  },
+  {
+   "paragraphs": "P201",
+   "printed": "p = 0.53",
+   "test": "In the loop: Board A, vs its gate-idle run",
+   "b": 617,
+   "c": 594,
+   "source": "paper_notes/V144_RESULTS.md",
+   "holm_all": 1.0,
+   "p": 0.5272769876293527,
+   "holm": 1.0
+  },
+  {
+   "paragraphs": "P201",
+   "printed": "p = 0.90",
+   "test": "In the loop: Board A, vs gate-idle, 19,400 subset",
+   "b": 132,
+   "c": 129,
+   "source": "paper_notes/V144_RESULTS.md",
+   "holm_all": 1.0,
+   "p": 0.9015070808432797,
+   "holm": 1.0
+  },
+  {
+   "paragraphs": "P201",
+   "printed": "p = 0.33",
+   "test": "In the loop: Board B, vs gate-idle, 19,400 subset",
+   "b": 113,
+   "c": 129,
+   "source": "paper_notes/V144_RESULTS.md",
+   "holm_all": 1.0,
+   "p": 0.3349399687352154,
+   "holm": 1.0
+  },
+  {
+   "paragraphs": "P178",
+   "printed": "pass 7",
+   "test": "NN_live vs LDA FIR-770, board A, 99,400",
+   "b": 422,
+   "c": 530,
+   "source": "campaign_v144/revision2/stats/t2346_paired.json",
+   "p": 0.0005180369309913827,
+   "holm": 0.01605914486073286
+  },
+  {
+   "paragraphs": "P149",
+   "printed": "pass 7",
+   "test": "NN_axi (emulated) vs NN_live, board A, 99,400",
+   "b": 476,
+   "c": 369,
+   "source": "campaign_v144/revision2/stats/t2346_paired.json",
+   "p": 0.0002612636495919709,
+   "holm": 0.00862170043653504
+  },
+  {
+   "paragraphs": "P149",
+   "printed": "pass 7",
+   "test": "NN_axi (emulated) vs NN_live, board B, 99,400",
+   "b": 435,
+   "c": 379,
+   "source": "campaign_v144/revision2/stats/t2346_paired.json",
+   "p": 0.05381959925661608,
+   "holm": 0.9335834990943748
+  },
+  {
+   "paragraphs": "P194",
+   "printed": "pass 7",
+   "test": "boxcar vs FIR, board A, 80,000 unused rows",
+   "b": 281,
+   "c": 204,
+   "source": "campaign_v144/revision2/stats/t2346_paired.json",
+   "p": 0.0005451948065884782,
+   "holm": 0.016355844197654346
+  },
+  {
+   "paragraphs": "P194",
+   "printed": "pass 7",
+   "test": "boxcar vs FIR, board B, 80,000 unused rows",
+   "b": 290,
+   "c": 180,
+   "source": "campaign_v144/revision2/stats/t2346_paired.json",
+   "p": 4.421089393246081e-07,
+   "holm": 2.0337011208931975e-05
+  },
+  {
+   "paragraphs": "P189",
+   "printed": "pass 7",
+   "test": "map refit on training rows vs deployed map, kept seed, run-1 mix, 99,400",
+   "b": 207,
+   "c": 289,
+   "source": "campaign_v144/revision2/protocol/task2_summary.json",
+   "p": 0.0002678580622417355,
+   "holm": 0.00862170043653504
+  },
+  {
+   "paragraphs": "P178",
+   "printed": "pass 8",
+   "test": "seg_hgb vs LDA, loop20k",
+   "b": 150,
+   "c": 334,
+   "source": "campaign_v144/final/analysis/arch/arch_sweep2_src_v144.json",
+   "p": 3.7240577219481694e-17,
+   "holm": 1.7503071293156397e-15
+  },
+  {
+   "paragraphs": "P178",
+   "printed": "pass 8",
+   "test": "bin_gru vs LDA, loop20k",
+   "b": 153,
+   "c": 247,
+   "source": "campaign_v144/final/analysis/arch/arch_sweep2_src_v144.json",
+   "p": 3.0064415075171103e-06,
+   "holm": 0.00012627054331571864
+  },
+  {
+   "paragraphs": "P152",
+   "printed": "pass 9",
+   "test": "NN_live vs LDA_live model, stored windows, headline 99,400",
+   "b": 398,
+   "c": 271,
+   "source": "campaign_v144/revision2/rebuilds/build2_lda_gate/lda_csim_score.json",
+   "p": 1.0321137163679888e-06,
+   "holm": 4.64451172365595e-05
+  },
+  {
+   "paragraphs": "P152",
+   "printed": "pass 9",
+   "test": "NN_live (v1.44 session) vs LDA_live on the board, headline 99,400",
+   "b": 712,
+   "c": 649,
+   "source": "campaign_v144/revision2/rebuilds/build2_lda_gate/board/live/check_board_lda.json",
+   "p": 0.09280544328602373,
+   "holm": 1.0
+  },
+  {
+   "paragraphs": "P194",
+   "printed": "pass 9b",
+   "test": "NN_live vs LDA FIR-770, board A, 80,000 unused rows",
+   "b": 328,
+   "c": 438,
+   "source": "campaign_v144/revision2/stats/t2346_paired.json",
+   "p": 7.993563337235942e-05,
+   "holm": 0.0029576184347772983
+  },
+  {
+   "paragraphs": "P194",
+   "printed": "pass 9b",
+   "test": "NN_live vs LDA FIR-770, board B, 80,000 unused rows",
+   "b": 342,
+   "c": 378,
+   "source": "campaign_v144/revision2/stats/t2346_paired.json",
+   "p": 0.19207041387422114,
+   "holm": 1.0
+  },
+  {
+   "paragraphs": "P178",
+   "printed": "pass 11",
+   "test": "seg_mlp trained on augmented data vs the deployed 4-unit network, board A replay, 16,000 shots",
+   "b": 73,
+   "c": 37,
+   "source": "campaign_v144/final/analysis/s2/arch_aug_v144.json",
+   "p": 0.0007689850065829599,
+   "holm": 0.022300565190905838
+  },
+  {
+   "paragraphs": "P178",
+   "printed": "pass 11",
+   "test": "bin_mlp trained on augmented data vs the deployed 4-unit network, board A replay, 16,000 shots",
+   "b": 72,
+   "c": 33,
+   "source": "campaign_v144/final/analysis/s2/arch_aug_v144.json",
+   "p": 0.0001783572223101363,
+   "holm": 0.006242502780854771
+  },
+  {
+   "paragraphs": "P178",
+   "printed": "pass 11",
+   "test": "bin_gru trained on augmented data vs the deployed 4-unit network, board A replay, 16,000 shots",
+   "b": 74,
+   "c": 32,
+   "source": "campaign_v144/final/analysis/s2/arch_aug_v144.json",
+   "p": 5.541979465701251e-05,
+   "holm": 0.002105952196966475
+  },
+  {
+   "paragraphs": "P178",
+   "printed": "pass 11",
+   "test": "cnn1d trained on augmented data vs the deployed 4-unit network, board A replay, 16,000 shots",
+   "b": 68,
+   "c": 45,
+   "source": "campaign_v144/final/analysis/s2/arch_aug_v144.json",
+   "p": 0.038018645582796384,
+   "holm": 0.7223542660731312
+  },
+  {
+   "paragraphs": "P201",
+   "printed": "pass 11",
+   "test": "nominal-gain arm vs gate-idle run 2, board A, 50,000 rows",
+   "b": 328,
+   "c": 269,
+   "source": "campaign_v144/final/inloop/arms/arms_full_analysis.json",
+   "p": 0.01753362134954614,
+   "holm": 0.4032732910395612
+  },
+  {
+   "paragraphs": "P396",
+   "printed": "pass 18",
+   "test": "seg_mlp trained on augmented data vs LDA, board B replay, 16,000 shots",
+   "b": 66,
+   "c": 33,
+   "source": "campaign_v144/final/analysis/s2/board_B/arch_aug_v144_B.json",
+   "p": 0.0011852314254676957,
+   "holm": 0.03318647991309548
+  },
+  {
+   "paragraphs": "P396",
+   "printed": "pass 18",
+   "test": "seg_mlp trained on augmented data vs the deployed 4-unit network, board B replay, 16,000 shots",
+   "b": 91,
+   "c": 42,
+   "source": "campaign_v144/final/analysis/s2/board_B/arch_aug_v144_B.json",
+   "p": 2.5896429596984333e-05,
+   "holm": 0.0010358571838793734
+  },
+  {
+   "paragraphs": "P396",
+   "printed": "pass 18",
+   "test": "bin_mlp trained on augmented data vs LDA, board B replay, 16,000 shots",
+   "b": 64,
+   "c": 36,
+   "source": "campaign_v144/final/analysis/s2/board_B/arch_aug_v144_B.json",
+   "p": 0.006637120515926126,
+   "holm": 0.16592801289815315
+  },
+  {
+   "paragraphs": "P396",
+   "printed": "pass 18",
+   "test": "bin_mlp trained on augmented data vs the deployed 4-unit network, board B replay, 16,000 shots",
+   "b": 92,
+   "c": 48,
+   "source": "campaign_v144/final/analysis/s2/board_B/arch_aug_v144_B.json",
+   "p": 0.0002507322053106202,
+   "holm": 0.008524894980561087
+  },
+  {
+   "paragraphs": "P396",
+   "printed": "pass 18",
+   "test": "bin_gru trained on augmented data vs LDA, board B replay, 16,000 shots",
+   "b": 74,
+   "c": 34,
+   "source": "campaign_v144/final/analysis/s2/board_B/arch_aug_v144_B.json",
+   "p": 0.00014909746812749586,
+   "holm": 0.005367508852589851
+  },
+  {
+   "paragraphs": "P396",
+   "printed": "pass 18",
+   "test": "bin_gru trained on augmented data vs the deployed 4-unit network, board B replay, 16,000 shots",
+   "b": 95,
+   "c": 39,
+   "source": "campaign_v144/final/analysis/s2/board_B/arch_aug_v144_B.json",
+   "p": 1.4408000378059127e-06,
+   "holm": 6.339520166346015e-05
+  },
+  {
+   "paragraphs": "P396",
+   "printed": "pass 18",
+   "test": "cnn1d trained on augmented data vs LDA, board B replay, 16,000 shots",
+   "b": 50,
+   "c": 30,
+   "source": "campaign_v144/final/analysis/s2/board_B/arch_aug_v144_B.json",
+   "p": 0.03299261842647618,
+   "holm": 0.6764051746610503
+  },
+  {
+   "paragraphs": "P396",
+   "printed": "pass 18",
+   "test": "cnn1d trained on augmented data vs the deployed 4-unit network, board B replay, 16,000 shots",
+   "b": 86,
+   "c": 50,
+   "source": "campaign_v144/final/analysis/s2/board_B/arch_aug_v144_B.json",
+   "p": 0.0025587348996300068,
+   "holm": 0.06652710739038017
+  },
+  {
+   "test": "NN_live vs LDA FIR-576, board A, 99,400",
+   "b": 294,
+   "c": 271,
+   "paragraphs": "VIII-C",
+   "p": 0.3546918166144983,
+   "holm": 1.0
+  },
+  {
+   "test": "NN_live vs LDA FIR-576, board B, 99,400",
+   "b": 287,
+   "c": 237,
+   "paragraphs": "VIII-C",
+   "p": 0.03220977022195478,
+   "holm": 0.6764051746610503
+  },
+  {
+   "test": "NN_live vs LDA FIR-770, board B, 99,400",
+   "b": 446,
+   "c": 483,
+   "paragraphs": "VIII-C",
+   "p": 0.23753780916730527,
+   "holm": 1.0
+  }
+ ]
+}

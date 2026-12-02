@@ -5,7 +5,7 @@ which refuses any source that fails a build check. `--verify` fails if this file
 
 Build: `OG_build_v1.44.bit`, sha256 `986c861a83be8d01...`, banner `Nov  7 19:57:07 2026`.
 
-Status: **285 of 285 results filled, 0 pending.** A PENDING row has no value yet; its Source column names the file it is waiting for.
+Status: **274 of 274 results filled, 0 pending.** A PENDING row has no value yet; its Source column names the file it is waiting for.
 
 Evidence: **banner** = the v1.44 banner read from the board during that run; **bracketed** = banner logged before and after by the same uninterrupted runner; **build-file** = the report saved from the v1.44 build; **name+date** = named v1.44 and dated after the build, no banner (weakest).
 
@@ -334,23 +334,17 @@ Evidence: **banner** = the v1.44 banner read from the board during that run; **b
 | Noise excess kurtosis, fit pool, pooled | -0.0108 | name+date | `campaign_v144/final/analysis/stats/t5_estimators.json` |
 | Noise s.d. per sample, largest deviation from its mean across the trace | ±1.57% | name+date | `campaign_v144/final/analysis/stats/t5_estimators.json` |
 | Common-mode offset vs white-noise prediction, both states pooled, I / Q | 1.546 / 1.801 | name+date | `campaign_v144/final/analysis/stats/t5_estimators.json` |
-| Holm over every p-value printed after pass 7: tests / survivors / largest surviving adjusted p | 36 / 9 / 0.0197 | name+date | `campaign_v144/final/analysis/stats/holm_pass7.json` |
-| Holm over every p-value printed after pass 8: tests / survivors / largest surviving adjusted p | 38 / 11 / 0.0197 | name+date | `campaign_v144/final/analysis/stats/holm_pass8.json` |
-| Holm over every p-value printed after pass 9: tests / survivors / largest surviving adjusted p | 42 / 12 / 0.0218 | name+date | `campaign_v144/final/analysis/stats/holm_pass9.json` |
-| Holm-adjusted p after pass 9: board B in-loop vs gate-idle; zero vs nominal gain, board A | 0.525; 0.660 | name+date | `campaign_v144/final/analysis/stats/holm_pass9.json` |
+| Holm over every p-value the paper prints: tests / survivors / largest surviving adjusted p (rounded up) | 47 / 20 / 0.0332 | name+date | `campaign_v144/final/analysis/stats/holm_paper.json` |
+| Holm-adjusted p: board B in-loop vs gate-idle | 0.412 | name+date | `campaign_v144/final/analysis/stats/holm_paper.json` |
 | NN_live vs LDA FIR-770, board A, the 80,000 unused rows | -0.138 points, 328 vs 438, exact p = 8e-05 | name+date | `campaign_v144/final/analysis/stats/t2346_paired.json` |
 | NN_live vs LDA FIR-770, board B, the 80,000 unused rows | -0.045 points, 342 vs 378, exact p = 0.19 | name+date | `campaign_v144/final/analysis/stats/t2346_paired.json` |
 | NN_live, board B − board A, 99,400 [95% CI] | +0.068 [+0.000, +0.136] | name+date | `campaign_v144/final/analysis/stats/t2346_paired.json` |
-| Holm over every p-value printed after pass 9b: tests / survivors / largest surviving adjusted p | 44 / 13 / 0.0225 | name+date | `campaign_v144/final/analysis/stats/holm_pass9b.json` |
-| Holm-adjusted p after pass 9b: board B in-loop vs gate-idle; zero vs nominal gain, board A | 0.543; 0.685 | name+date | `campaign_v144/final/analysis/stats/holm_pass9b.json` |
-| Holm over every p-value printed after pass 11: tests / survivors / largest surviving adjusted p | 51 / 17 / 0.0269 | name+date | `campaign_v144/final/analysis/stats/holm_pass11.json` |
-| Holm-adjusted p after pass 11: board B in-loop vs gate-idle; zero vs nominal gain, board A | 0.562; 0.709 | name+date | `campaign_v144/final/analysis/stats/holm_pass11.json` |
 
 ## Data protocol
 
 | Result | Value | Evidence | Source |
 |---|---|---|---|
-| Fixed leakage audit (verify_no_leakage_fixed.py): checks passed | 29 of 29 | name+date | `campaign_v144/final/analysis/protocol/logs/fixed_verify_no_leakage.log` |
+| Leakage audit (tools/verify_no_leakage.py): checks passed | 29 of 29 | name+date | `campaign_v144/final/analysis/verify_no_leakage.log` |
 | Map refit on training rows 300,000-300,599 vs the deployed map, deployed seed, run-1 mix, 99,400 | -0.082 points, 207 vs 289, exact p = 0.0003 | name+date | `campaign_v144/final/analysis/protocol/task2_summary.json` |
 | Map refit on the map's test rows of the v1.44 capture vs the deployed map, deployed seed, run-1 mix, 99,400 | -0.071 points, 217 vs 288, exact p = 0.002 | name+date | `campaign_v144/final/analysis/protocol/task2_summary.json` |
 | Row roles read from the scripts: baselines 0-199,999; retrain of [16] 900,000 rows; map refit 300,000-300,599; augmentation channel fit on subset rows 0-3,999 | design constants | name+date | `campaign_v144/final/analysis/protocol/REPORT.md` |
@@ -368,17 +362,7 @@ Evidence: **banner** = the v1.44 banner read from the board during that run; **b
 |---|---|---|---|
 | QICK stock front end inside S_fe (S_fe minus the boxcar path's 9 + 5 cycles), low / high group | 13.0 / 12.9 ns | banner | `campaign_v144/final/analysis/loop_groups_values_v144.json` |
 
-## Round-2 statistics
-
-| Result | Value | Evidence | Source |
-|---|---|---|---|
-| Holm over every p-value printed after pass 18: tests / survivors / largest surviving adjusted p (rounded up) | 59 / 22 / 0.0450 | name+date | `campaign_v144/final/analysis/stats/holm_pass18.json` |
-| Holm over every p-value printed after pass 25: tests / survivors / largest surviving adjusted p (rounded up) | 48 / 20 / 0.0344 | name+date | `campaign_v144/final/analysis/stats/holm_pass25.json` |
-| Holm-adjusted p after pass 25: board B in-loop vs gate-idle | 0.412 | name+date | `campaign_v144/final/analysis/stats/holm_pass25.json` |
-| Holm over every p-value printed after pass 29: tests / survivors / largest surviving adjusted p (rounded up) | 47 / 20 / 0.0332 | name+date | `campaign_v144/final/analysis/stats/holm_pass29.json` |
-| Holm-adjusted p after pass 29: board B in-loop vs gate-idle | 0.412 | name+date | `campaign_v144/final/analysis/stats/holm_pass29.json` |
-
-## Table II, replayed test split
+## Table 2, replayed test split
 
 | Result | Value | Evidence | Source |
 |---|---|---|---|
@@ -433,22 +417,15 @@ These carry no banner. Confirm them or re-measure before submission.
 - `campaign_v144/final/analysis/offline/map_trainrows_s20260904.json`
 - `campaign_v144/final/analysis/offline/map_trainrows_s20260905.json`
 - `campaign_v144/final/analysis/protocol/REPORT.md`
-- `campaign_v144/final/analysis/protocol/logs/fixed_verify_no_leakage.log`
 - `campaign_v144/final/analysis/protocol/task2_summary.json`
 - `campaign_v144/final/analysis/replay_interp_v144.json`
 - `campaign_v144/final/analysis/s2/board_B/arch_aug_v144_B.json`
 - `campaign_v144/final/analysis/s3/s3_live_window_lda.json`
-- `campaign_v144/final/analysis/stats/holm_pass11.json`
-- `campaign_v144/final/analysis/stats/holm_pass18.json`
-- `campaign_v144/final/analysis/stats/holm_pass25.json`
-- `campaign_v144/final/analysis/stats/holm_pass29.json`
-- `campaign_v144/final/analysis/stats/holm_pass7.json`
-- `campaign_v144/final/analysis/stats/holm_pass8.json`
-- `campaign_v144/final/analysis/stats/holm_pass9.json`
-- `campaign_v144/final/analysis/stats/holm_pass9b.json`
+- `campaign_v144/final/analysis/stats/holm_paper.json`
 - `campaign_v144/final/analysis/stats/t2346_paired.json`
 - `campaign_v144/final/analysis/stats/t5_estimators.json`
 - `campaign_v144/final/analysis/stats/table2_99400.json`
+- `campaign_v144/final/analysis/verify_no_leakage.log`
 - `campaign_v144/final/inloop/arms/arms_full_analysis.json`
 - `campaign_v144/final/latency/reloads/A_rv01.json`
 - `campaign_v144/final/tests/logit_check/d22_v144_logit.txt`

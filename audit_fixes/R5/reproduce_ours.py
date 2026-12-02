@@ -1,4 +1,4 @@
-"""R5: re-run the NN arm of analysis_scripts/analysis/task51_raw_reference.py (our reproduction, the
+"""Re-run the NN arm of analysis_scripts/analysis/task51_raw_reference.py (our reproduction, the
 number quoted as 96.00 +- 0.03%) and SAVE per-shot test probabilities, which the original run did not,
 so the exact-config model can be compared shot by shot (exact McNemar).
 

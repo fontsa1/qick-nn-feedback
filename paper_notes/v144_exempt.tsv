@@ -34,6 +34,7 @@ P88	90.84	ok	Table 1, row of Dillon [43]: value reported by [43]
 P91	22.8	ok	Table 1, row of Dillon [43]: value reported by [43]
 P95	94.8	ok	value reported by [20] (Vora et al.: 94.82%)
 P95	99.1	ok	Table 1, row of Vora [20]: value reported by [20]
+P103	48	ok	quoted from [19] (Reuer et al.): 48 ns decision time, including a 16 ns boxcar; Table 1
 P104	451	ok	Table 1, row of Reuer [19]: value reported by [19]
 P111	184	ok	Table 1, row of QICK [17]: sum of the parts [17] reports (round trip 90-117 ns + conditional evaluation 42 ns + next pulse 52 ns)
 P111	211	ok	Table 1, row of QICK [17]: sum of the parts [17] reports (round trip 90-117 ns + conditional evaluation 42 ns + next pulse 52 ns)
@@ -104,6 +105,7 @@ P270	63	ok	design constant: bit position in the result word layout
 P270	16	ok	design constant: bit position in the result word layout
 P270	15	ok	design constant: bit position in the result word layout
 P270	45	ok	design constant: bit position in the result word layout
+P270	44	ok	design constant: bit position in the result word layout
 P272	25	ok	arithmetic from design constants: boxcar path, (9 + 5) cycles at 552.96 MHz = 25.3 ns
 P272	120	ok	design constant: length of QICK's readout FIR
 P281	4423.68	ok	design constant: ADC sample rate of readout 0 in the v1.44 build
@@ -153,6 +155,7 @@ P379	1.2	ok	v1.44 latency study, per-shot s.d. of L_50 1.24-1.48 ns over the 14 
 P387	50	ok	the 50% point, a definition
 P387	25	ok	arithmetic from design constants: boxcar path, (9 + 5) cycles at 552.96 MHz = 25.3 ns
 P387	16.3	ok	arithmetic from design constants: 9 cycles at 552.96 MHz (NN_live's decision latency in RTL simulation)
+P387	38	ok	measured: S_fe of the two L_50 groups, 38.35 and 38.26 ns (campaign_v144/final/analysis/loop_groups_values_v144.json), rounded
 P388	575	ok	arithmetic: N - 1 for N = 576
 P389	245.76	ok	design constant: QICK's stock tProc core clock (qick_tprocv2_4x2_standard, commit 779dffa)
 P390	1.2	ok	v1.44 latency study, per-shot s.d. of L_50 1.24-1.48 ns over the 14 campaign loads (campaign_v144/final/latency/reloads and cold)

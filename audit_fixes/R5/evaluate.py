@@ -1,4 +1,4 @@
-"""R5: score every saved run (runs/<tag>/test_prob.npy) under our protocol.
+"""Score every saved run (runs/<tag>/test_prob.npy) under our protocol.
 
 Sets: full raw 100k test split (where the reproduction numbers are quoted), the 20k hardware
 subset test20k_real (= test split rows manifest.source_indices, raw data, no loopback) and its

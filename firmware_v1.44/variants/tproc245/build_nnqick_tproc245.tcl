@@ -1,6 +1,6 @@
 #################################################################
 # Implementation of the v1.43 design, for a project made by nnqick_from_qick.tcl (QICK's d_1 design plus our delta).
-# Same flow as vivado_scripts/v1.43/build_v1.43.tcl: the same checks, synthesis, pblock,
+# Same flow as archive/vivado_scripts_v1.43/build_v1.43.tcl: the same checks, synthesis, pblock,
 # implementation-only constraint on the dac_gate blank path, place/route/phys_opt directives and report set. Differences:
 # the block design name is read from the project instead of fixed to OG_build, and repository paths are relative to
 # this script. Outputs keep our names (OG_build_v1.43.bit / .hwh) so the host tools find them.

@@ -4,9 +4,9 @@ Inputs: box_live_capture.py chunks (rows of test20k_real_X) and the emulator fil
 check_live_bitexact.py --box --emu-out writes for the merged capture.
 
 Reports: window == boxcar buffer; bit-exact (sums, sigmoid, rule) counts; chip
-fidelity (balanced, as everywhere in this project) with a Wilson 95% CI on
+fidelity (balanced) with a Wilson 95% CI on
 accuracy; chip vs emulator McNemar; and NN_live (576-sample boxcar window) vs
-NN_axi v1.40 (770-sample FIR window, campaign_v140/aligned) on identical rows.
+NN_axi v1.40 (770-sample FIR window, archive/campaign_v140/aligned) on identical rows.
 Writes <capture>.stats.json.
 """
 import glob
@@ -47,7 +47,7 @@ def merge(out, parts):
 
 def axi_v140():
     idx, p, y = [], [], []
-    for f in glob.glob(str(ROOT / "campaign_v140" / "aligned" / "board*_*.npz")):
+    for f in glob.glob(str(ROOT / "archive" / "campaign_v140" / "aligned" / "board*_*.npz")):
         z = np.load(f, allow_pickle=True)
         idx.append(z["idx"]); p.append(z["probs"]); y.append(z["y"])
     idx = np.concatenate(idx); o = np.argsort(idx)

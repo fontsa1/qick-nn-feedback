@@ -3079,49 +3079,24 @@
   },
   {
    "section": "Paired statistics",
-   "key": "Holm over every p-value printed after pass 7: tests / survivors / largest surviving adjusted p",
-   "value": "36 / 9 / 0.0197",
+   "key": "Holm over every p-value the paper prints: tests / survivors / largest surviving adjusted p (rounded up)",
+   "value": "47 / 20 / 0.0332",
    "text": [
-    "36",
-    "0.02"
+    "47",
+    "0.034"
    ],
-   "source": "campaign_v144/final/analysis/stats/holm_pass7.json",
+   "source": "campaign_v144/final/analysis/stats/holm_paper.json",
    "kind": "name+date",
    "note": ""
   },
   {
    "section": "Paired statistics",
-   "key": "Holm over every p-value printed after pass 8: tests / survivors / largest surviving adjusted p",
-   "value": "38 / 11 / 0.0197",
+   "key": "Holm-adjusted p: board B in-loop vs gate-idle",
+   "value": "0.412",
    "text": [
-    "38",
-    "0.02"
+    "0.41"
    ],
-   "source": "campaign_v144/final/analysis/stats/holm_pass8.json",
-   "kind": "name+date",
-   "note": ""
-  },
-  {
-   "section": "Paired statistics",
-   "key": "Holm over every p-value printed after pass 9: tests / survivors / largest surviving adjusted p",
-   "value": "42 / 12 / 0.0218",
-   "text": [
-    "42",
-    "0.022"
-   ],
-   "source": "campaign_v144/final/analysis/stats/holm_pass9.json",
-   "kind": "name+date",
-   "note": ""
-  },
-  {
-   "section": "Paired statistics",
-   "key": "Holm-adjusted p after pass 9: board B in-loop vs gate-idle; zero vs nominal gain, board A",
-   "value": "0.525; 0.660",
-   "text": [
-    "0.52",
-    "0.66"
-   ],
-   "source": "campaign_v144/final/analysis/stats/holm_pass9.json",
+   "source": "campaign_v144/final/analysis/stats/holm_paper.json",
    "kind": "name+date",
    "note": ""
   },
@@ -3163,61 +3138,13 @@
    "note": ""
   },
   {
-   "section": "Paired statistics",
-   "key": "Holm over every p-value printed after pass 9b: tests / survivors / largest surviving adjusted p",
-   "value": "44 / 13 / 0.0225",
-   "text": [
-    "44",
-    "0.023"
-   ],
-   "source": "campaign_v144/final/analysis/stats/holm_pass9b.json",
-   "kind": "name+date",
-   "note": ""
-  },
-  {
-   "section": "Paired statistics",
-   "key": "Holm-adjusted p after pass 9b: board B in-loop vs gate-idle; zero vs nominal gain, board A",
-   "value": "0.543; 0.685",
-   "text": [
-    "0.54",
-    "0.68"
-   ],
-   "source": "campaign_v144/final/analysis/stats/holm_pass9b.json",
-   "kind": "name+date",
-   "note": ""
-  },
-  {
-   "section": "Paired statistics",
-   "key": "Holm over every p-value printed after pass 11: tests / survivors / largest surviving adjusted p",
-   "value": "51 / 17 / 0.0269",
-   "text": [
-    "51",
-    "0.027"
-   ],
-   "source": "campaign_v144/final/analysis/stats/holm_pass11.json",
-   "kind": "name+date",
-   "note": ""
-  },
-  {
-   "section": "Paired statistics",
-   "key": "Holm-adjusted p after pass 11: board B in-loop vs gate-idle; zero vs nominal gain, board A",
-   "value": "0.562; 0.709",
-   "text": [
-    "0.56",
-    "0.71"
-   ],
-   "source": "campaign_v144/final/analysis/stats/holm_pass11.json",
-   "kind": "name+date",
-   "note": ""
-  },
-  {
    "section": "Data protocol",
-   "key": "Fixed leakage audit (verify_no_leakage_fixed.py): checks passed",
+   "key": "Leakage audit (tools/verify_no_leakage.py): checks passed",
    "value": "29 of 29",
    "text": [
     "29"
    ],
-   "source": "campaign_v144/final/analysis/protocol/logs/fixed_verify_no_leakage.log",
+   "source": "campaign_v144/final/analysis/verify_no_leakage.log",
    "kind": "name+date",
    "note": ""
   },
@@ -3294,65 +3221,7 @@
    "note": ""
   },
   {
-   "section": "Round-2 statistics",
-   "key": "Holm over every p-value printed after pass 18: tests / survivors / largest surviving adjusted p (rounded up)",
-   "value": "59 / 22 / 0.0450",
-   "text": [
-    "59",
-    "0.046"
-   ],
-   "source": "campaign_v144/final/analysis/stats/holm_pass18.json",
-   "kind": "name+date",
-   "note": ""
-  },
-  {
-   "section": "Round-2 statistics",
-   "key": "Holm over every p-value printed after pass 25: tests / survivors / largest surviving adjusted p (rounded up)",
-   "value": "48 / 20 / 0.0344",
-   "text": [
-    "48",
-    "0.035"
-   ],
-   "source": "campaign_v144/final/analysis/stats/holm_pass25.json",
-   "kind": "name+date",
-   "note": ""
-  },
-  {
-   "section": "Round-2 statistics",
-   "key": "Holm-adjusted p after pass 25: board B in-loop vs gate-idle",
-   "value": "0.412",
-   "text": [
-    "0.41"
-   ],
-   "source": "campaign_v144/final/analysis/stats/holm_pass25.json",
-   "kind": "name+date",
-   "note": ""
-  },
-  {
-   "section": "Round-2 statistics",
-   "key": "Holm over every p-value printed after pass 29: tests / survivors / largest surviving adjusted p (rounded up)",
-   "value": "47 / 20 / 0.0332",
-   "text": [
-    "47",
-    "0.034"
-   ],
-   "source": "campaign_v144/final/analysis/stats/holm_pass29.json",
-   "kind": "name+date",
-   "note": ""
-  },
-  {
-   "section": "Round-2 statistics",
-   "key": "Holm-adjusted p after pass 29: board B in-loop vs gate-idle",
-   "value": "0.412",
-   "text": [
-    "0.41"
-   ],
-   "source": "campaign_v144/final/analysis/stats/holm_pass29.json",
-   "kind": "name+date",
-   "note": ""
-  },
-  {
-   "section": "Table II, replayed test split",
+   "section": "Table 2, replayed test split",
    "key": "Board A, matched filter, replayed test split, 99,400",
    "value": "95.50% [95.37, 95.63]",
    "text": [
@@ -3365,7 +3234,7 @@
    "note": ""
   },
   {
-   "section": "Table II, replayed test split",
+   "section": "Table 2, replayed test split",
    "key": "Board A, LDA 770 samples, replayed test split, 99,400",
    "value": "95.66% [95.53, 95.78]",
    "text": [
@@ -3378,7 +3247,7 @@
    "note": ""
   },
   {
-   "section": "Table II, replayed test split",
+   "section": "Table 2, replayed test split",
    "key": "Board A, NN_axi bit-accurate model, replayed test split, 99,400",
    "value": "95.65% [95.53, 95.78]",
    "text": [
@@ -3391,7 +3260,7 @@
    "note": ""
   },
   {
-   "section": "Table II, replayed test split",
+   "section": "Table 2, replayed test split",
    "key": "Board A, NN_live vs LDA 770 samples, 99,400: difference, exact p",
    "value": "-0.109 points, exact p = 0.000518",
    "text": [
@@ -3403,7 +3272,7 @@
    "note": ""
   },
   {
-   "section": "Table II, replayed test split",
+   "section": "Table 2, replayed test split",
    "key": "Board B, matched filter, replayed test split, 99,400",
    "value": "95.48% [95.35, 95.61]",
    "text": [
@@ -3416,7 +3285,7 @@
    "note": ""
   },
   {
-   "section": "Table II, replayed test split",
+   "section": "Table 2, replayed test split",
    "key": "Board B, LDA 770 samples, replayed test split, 99,400",
    "value": "95.65% [95.53, 95.78]",
    "text": [
@@ -3429,7 +3298,7 @@
    "note": ""
   },
   {
-   "section": "Table II, replayed test split",
+   "section": "Table 2, replayed test split",
    "key": "Board B, NN_axi bit-accurate model, replayed test split, 99,400",
    "value": "95.67% [95.55, 95.80]",
    "text": [
@@ -3442,7 +3311,7 @@
    "note": ""
   },
   {
-   "section": "Table II, replayed test split",
+   "section": "Table 2, replayed test split",
    "key": "Board B, NN_live vs LDA 770 samples, 99,400: difference, exact p",
    "value": "-0.037 points, exact p = 0.238",
    "text": [
@@ -3454,7 +3323,7 @@
    "note": ""
   },
   {
-   "section": "Table II, replayed test split",
+   "section": "Table 2, replayed test split",
    "key": "Board A, NN_live vs LDA 576 samples (FIR), 99,400: difference, exact p",
    "value": "+0.023 points, exact p = 0.355",
    "text": [
@@ -3466,7 +3335,7 @@
    "note": ""
   },
   {
-   "section": "Table II, replayed test split",
+   "section": "Table 2, replayed test split",
    "key": "Board B, NN_live vs LDA 576 samples (FIR), 99,400: difference, exact p",
    "value": "+0.050 points, exact p = 0.0322",
    "text": [
@@ -4083,13 +3952,9 @@
    "kind": "name+date",
    "sha256": "47a5badd5f0e2755"
   },
-  "campaign_v144/final/analysis/stats/holm_pass7.json": {
+  "campaign_v144/final/analysis/verify_no_leakage.log": {
    "kind": "name+date",
-   "sha256": "576814bb499d33f0"
-  },
-  "campaign_v144/final/analysis/protocol/logs/fixed_verify_no_leakage.log": {
-   "kind": "name+date",
-   "sha256": "a22db89134caf45b"
+   "sha256": "97d61a257ecadd79"
   },
   "campaign_v144/final/analysis/protocol/task2_summary.json": {
    "kind": "name+date",
@@ -4107,10 +3972,6 @@
    "kind": "name+date",
    "sha256": "31dbcd0b6390f45b"
   },
-  "campaign_v144/final/analysis/stats/holm_pass8.json": {
-   "kind": "name+date",
-   "sha256": "c60bb06a9d8a78a5"
-  },
   "campaign_v144/final/analysis/channel_noise_v144.json": {
    "kind": "name+date",
    "sha256": "c5c425bf99ec4d87"
@@ -4119,17 +3980,9 @@
    "kind": "name+date",
    "sha256": "927d09f408841f59"
   },
-  "campaign_v144/final/analysis/stats/holm_pass18.json": {
-   "kind": "name+date",
-   "sha256": "44ace741d9f60c3d"
-  },
   "campaign_v144/final/analysis/replay_interp_v144.json": {
    "kind": "name+date",
    "sha256": "6064c9f596741fe4"
-  },
-  "campaign_v144/final/analysis/stats/holm_pass25.json": {
-   "kind": "name+date",
-   "sha256": "b05674186c1c6cce"
   },
   "campaign_v144/final/analysis/stats/table2_99400.json": {
    "kind": "name+date",
@@ -4139,9 +3992,9 @@
    "kind": "name+date",
    "sha256": "0a2db0b6f244089b"
   },
-  "campaign_v144/final/analysis/stats/holm_pass29.json": {
+  "campaign_v144/final/analysis/stats/holm_paper.json": {
    "kind": "name+date",
-   "sha256": "d341f427d27b8e51"
+   "sha256": "591cc5df3a2fdeca"
   },
   "campaign_v144/final/analysis/linear_v144_A.json": {
    "kind": "banner",
@@ -4271,10 +4124,6 @@
    "kind": "name+date",
    "sha256": "8cd06a7fe7198e62"
   },
-  "campaign_v144/final/analysis/stats/holm_pass9.json": {
-   "kind": "name+date",
-   "sha256": "3f44807ffa47d398"
-  },
   "campaign_v144/final/board3/threshold/A_threshold.json": {
    "kind": "banner",
    "sha256": "fbdf9335f4c46dab"
@@ -4282,10 +4131,6 @@
   "campaign_v144/final/board3/threshold/B_threshold.json": {
    "kind": "banner",
    "sha256": "da32bd853041b6b4"
-  },
-  "campaign_v144/final/analysis/stats/holm_pass9b.json": {
-   "kind": "name+date",
-   "sha256": "aaf354b4d2ea4e98"
   },
   "campaign_v144/final/tests/spacing/A_spacing.log": {
    "kind": "banner",
@@ -4315,10 +4160,6 @@
    "kind": "name+date",
    "sha256": "721127e4bb613671"
   },
-  "campaign_v144/final/analysis/stats/holm_pass11.json": {
-   "kind": "name+date",
-   "sha256": "61a5349082f7e93f"
-  },
   "campaign_v144/final/latency/reloads/A_r2.json": {
    "kind": "banner",
    "sha256": "8ab63fde1f6d3b6d"
@@ -4330,5 +4171,5 @@
  },
  "pending": 0,
  "waiting_for": [],
- "md_sha256": "1bc12b03866c97aaa791ff5402f237490f0773c2cbabaf026f04af0dc28a3299"
+ "md_sha256": "f7039300922fbc10ca40a7c0a1582723cd5ac4613fd6e97688218806d6e91420"
 }

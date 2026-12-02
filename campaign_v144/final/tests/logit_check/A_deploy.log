@@ -1,6 +1,6 @@
 Logged in to board Jupyter server.
-Uploaded C:/qick_projects/v144d/OG_build_v1.44d.bit -> qick68.bit (34437473 bytes, server reports size=34437473)
-Uploaded C:/qick_projects/v144d/OG_build_v1.44d.hwh -> qick68.hwh (2138023 bytes, server reports size=2138023)
+Uploaded <work>/v144d/OG_build_v1.44d.bit -> qick68.bit (34437473 bytes, server reports size=34437473)
+Uploaded <work>/v144d/OG_build_v1.44d.hwh -> qick68.hwh (2138023 bytes, server reports size=2138023)
 --- current bitfile-load cell (index 0) ---
 #from qick.pyro import start_nameserver
 #start_nameserver(ns_port=8888)
@@ -685,10 +685,10 @@ start_server(
 )
 Patched start nameserver.ipynb to reference qick68.bit
 Traceback (most recent call last):
-  File "C:\Users\fonte\coding\qick_project\board_tools\deploy_and_verify.py", line 246, in <module>
+  File "<repo>\board_tools\deploy_and_verify.py", line 246, in <module>
     main()
-  File "C:\Users\fonte\coding\qick_project\board_tools\deploy_and_verify.py", line 236, in main
+  File "<repo>\board_tools\deploy_and_verify.py", line 236, in main
     deploy_new_bitstream(*args.deploy)
-  File "C:\Users\fonte\coding\qick_project\board_tools\deploy_and_verify.py", line 184, in deploy_new_bitstream
+  File "<repo>\board_tools\deploy_and_verify.py", line 184, in deploy_new_bitstream
     raise RuntimeError(
 RuntimeError: No running session found for start nameserver.ipynb -- is the nameserver notebook actually open on the board?

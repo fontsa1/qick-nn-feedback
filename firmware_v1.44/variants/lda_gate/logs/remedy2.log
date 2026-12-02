@@ -5,15 +5,15 @@
 # SharedData Build 3865790 on Sun May 07 13:33:03 MDT 2023
 # Start of session at: Mon Nov 16 14:24:45 2026
 # Process ID: 9024
-# Current directory: C:/qick_projects/r2_rebuilds/b2
-# Command line: vivado.exe -mode batch -nojournal -log remedy2.log -source C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/b2_remedy_physopt.tcl
-# Log file: C:/qick_projects/r2_rebuilds/b2/remedy2.log
+# Current directory: <work>/r2_rebuilds/b2
+# Command line: vivado.exe -mode batch -nojournal -log remedy2.log -source <repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/b2_remedy_physopt.tcl
+# Log file: <work>/r2_rebuilds/b2/remedy2.log
 # Journal file: 
 # Running On: Yugger, OS: Windows, CPU Frequency: 3294 MHz, CPU Physical cores: 16, Host memory: 29734 MB
 #-----------------------------------------------------------
-Sourcing tcl script 'C:/Users/fonte/AppData/Roaming/Xilinx/Vivado/Vivado_init.tcl'
+Sourcing tcl script '<home>/AppData/Roaming/Xilinx/Vivado/Vivado_init.tcl'
 Vivado_init.tcl: set general.maxThreads = 6
-source C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/b2_remedy_physopt.tcl
+source <repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/b2_remedy_physopt.tcl
 # set_param general.maxThreads 6
 # set T v1.44lda
 # open_checkpoint ${T}_routed.dcp
@@ -379,7 +379,7 @@ Writing XDEF routing.
 Writing XDEF routing logical nets.
 Writing XDEF routing special nets.
 Write XDEF Complete: Time (s): cpu = 00:04:26 ; elapsed = 00:01:53 . Memory (MB): peak = 14010.605 ; gain = 1.148
-INFO: [Common 17-1381] The checkpoint 'C:/qick_projects/r2_rebuilds/b2/v1.44ldar_round1.dcp' has been generated.
+INFO: [Common 17-1381] The checkpoint '<work>/r2_rebuilds/b2/v1.44ldar_round1.dcp' has been generated.
 write_checkpoint: Time (s): cpu = 00:05:09 ; elapsed = 00:02:41 . Memory (MB): peak = 14010.605 ; gain = 1.148
 REMEDY: round 1 did not improve (-0.094 vs -0.094); stopping
 # report_timing_summary -file ${T}r_routed_timing.rpt

@@ -3,7 +3,7 @@ Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanc
 | Tool Version : Vivado v.2023.1 (win64) Build 3865809 Sun May  7 15:05:29 MDT 2023
 | Date         : Mon Nov 16 00:57:08 2026
 | Host         : Yugger running 64-bit major release  (build 9200)
-| Command      : report_methodology -file C:/Users/fonte/coding/qick_project/campaign_v144/revision2/fpga/reports/v144_methodology.rpt
+| Command      : report_methodology -file <repo>/campaign_v144/revision2/fpga/reports/v144_methodology.rpt
 | Design       : d_1_wrapper
 | Device       : xczu48dr-ffvg1517-2-e
 | Speed File   : -2
@@ -485,13 +485,13 @@ Related violations: <none>
 XDCB-5#1 Warning
 Runtime inefficient way to find pin objects  
 The option '-through : [get_pins -hier -filter {name =~ */qick_processor_0/trig_*_o}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '77' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
-Current XDC: C:/qick_projects/fromqick_build/firmware/projects/qick_tprocv2_4x2_standard/timing.xdc (Line: 66)
+Current XDC: <work>/fromqick_build/firmware/projects/qick_tprocv2_4x2_standard/timing.xdc (Line: 66)
 Related violations: <none>
 
 XDCB-5#2 Warning
 Runtime inefficient way to find pin objects  
 The option '-through : [get_pins -hier -filter {name =~ */rst_dac2/peripheral_aresetn[0]}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '78' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
-Current XDC: C:/qick_projects/fromqick_build/firmware/projects/qick_tprocv2_4x2_standard/timing.xdc (Line: 69)
+Current XDC: <work>/fromqick_build/firmware/projects/qick_tprocv2_4x2_standard/timing.xdc (Line: 69)
 Related violations: <none>
 
 CLKC-56#1 Advisory
@@ -507,13 +507,13 @@ Related violations: <none>
 XDCB-6#1 Advisory
 Timing constraint pointing to hierarchical pins  
 A timing constraint 'set_false_path' has a single -through that points to hierarchical pins (see constraint position '77' in the Timing Constraint window in Vivado IDE). With such constraint, it is recommended to have a DONT_TOUCH or KEEP_HIERARCHY on the hierarchical module to avoid the risk of pin names changing during synthesis.
-Current XDC: C:/qick_projects/fromqick_build/firmware/projects/qick_tprocv2_4x2_standard/timing.xdc (Line: 66)
+Current XDC: <work>/fromqick_build/firmware/projects/qick_tprocv2_4x2_standard/timing.xdc (Line: 66)
 Related violations: <none>
 
 XDCB-6#2 Advisory
 Timing constraint pointing to hierarchical pins  
 A timing constraint 'set_false_path' has a single -through that points to hierarchical pins (see constraint position '78' in the Timing Constraint window in Vivado IDE). With such constraint, it is recommended to have a DONT_TOUCH or KEEP_HIERARCHY on the hierarchical module to avoid the risk of pin names changing during synthesis.
-Current XDC: C:/qick_projects/fromqick_build/firmware/projects/qick_tprocv2_4x2_standard/timing.xdc (Line: 69)
+Current XDC: <work>/fromqick_build/firmware/projects/qick_tprocv2_4x2_standard/timing.xdc (Line: 69)
 Related violations: <none>
 
 

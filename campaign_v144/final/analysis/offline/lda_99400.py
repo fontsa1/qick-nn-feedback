@@ -9,7 +9,7 @@ NN_live classified ('box'), plus NN_live's decision (live_rec[:, 7]). So LDA can
            hw_raw_transform, ridge chosen on rows [180k, 200k); windows E = 770 and 576.
   box LDA  the same recipe on NN_live's own training set (0528_X_train_box_calibrated.npy: the boxcar-path domain map
            applied to the deployed recipe's rows), window 576, scored on the 'box' stream NN_live classified: the
-           like-for-like linear discriminator (B05 Q8).
+           like-for-like linear discriminator.
 Sets: the headline mosaic (run 1: board A rows 0-49,999, board B rows 50,000-99,999, map rows 1000:1600 excluded = 99,400),
 and each board's full split (run 1 + run 2 = every row once on that board, 99,400). Development rows (0-19,999) and the
 80,000 fresh rows are also reported separately.

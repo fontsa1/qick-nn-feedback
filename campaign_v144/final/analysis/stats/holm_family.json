@@ -1,0 +1,269 @@
+{
+ "description": "The paired comparisons the paper prints whose discordant counts are taken as given here: test name, discordant counts b and c, and the paper section that prints it. holm_paper.py adds the three NN_live vs LDA FIR tests from offline/lda_99400.json.",
+ "tests": [
+  {
+   "test": "Linear baselines: LDA, 576 vs 640 samples, board A",
+   "b": 35,
+   "c": 62,
+   "source": "paper_notes/V144_RESULTS.md"
+  },
+  {
+   "test": "Linear baselines: LDA, 576 vs 640 samples, board B",
+   "b": 36,
+   "c": 49,
+   "source": "paper_notes/V144_RESULTS.md"
+  },
+  {
+   "test": "Linear baselines: LDA, 770 vs 640 samples, board A",
+   "b": 52,
+   "c": 64,
+   "source": "paper_notes/V144_RESULTS.md"
+  },
+  {
+   "test": "Linear baselines: LDA, 770 vs 640 samples, board B",
+   "b": 51,
+   "c": 47,
+   "source": "paper_notes/V144_RESULTS.md"
+  },
+  {
+   "test": "retrain of [16] vs our variant, exact_s32_lr0.001 vs ours_s20260901, 100,000 offline",
+   "b": 344,
+   "c": 364,
+   "source": "audit_fixes/R5/evaluate_results.json"
+  },
+  {
+   "test": "retrain of [16] vs our variant, exact_s33_lr0.001 vs ours_s20260902, 100,000 offline",
+   "b": 426,
+   "c": 379,
+   "source": "audit_fixes/R5/evaluate_results.json"
+  },
+  {
+   "test": "retrain of [16] vs our variant, exact_s34_lr0.001 vs ours_s20260903, 100,000 offline",
+   "b": 360,
+   "c": 349,
+   "source": "audit_fixes/R5/evaluate_results.json"
+  },
+  {
+   "test": "cnn1d vs LDA, loop20k",
+   "b": 109,
+   "c": 105,
+   "source": "campaign_v144/final/analysis/arch/arch_sweep2_src_v144.json"
+  },
+  {
+   "test": "seg_mlp trained on augmented data vs LDA, board A replay, 16,000",
+   "b": 73,
+   "c": 31,
+   "source": "campaign_v144/final/analysis/s2/arch_aug_v144.json"
+  },
+  {
+   "test": "bin_mlp trained on augmented data vs LDA, board A replay, 16,000",
+   "b": 72,
+   "c": 27,
+   "source": "campaign_v144/final/analysis/s2/arch_aug_v144.json"
+  },
+  {
+   "test": "bin_gru trained on augmented data vs LDA, board A replay, 16,000",
+   "b": 76,
+   "c": 28,
+   "source": "campaign_v144/final/analysis/s2/arch_aug_v144.json"
+  },
+  {
+   "test": "cnn1d trained on augmented data vs LDA, board A replay, 16,000",
+   "b": 57,
+   "c": 28,
+   "source": "campaign_v144/final/analysis/s2/arch_aug_v144.json"
+  },
+  {
+   "test": "NN_live: Boards A vs B, identical 99,400 traces",
+   "b": 560,
+   "c": 628,
+   "source": "paper_notes/V144_RESULTS.md"
+  },
+  {
+   "test": "In the loop: Boards A vs B",
+   "b": 622,
+   "c": 586,
+   "source": "paper_notes/V144_RESULTS.md"
+  },
+  {
+   "test": "NN_axi: Boards A vs B",
+   "b": 127,
+   "c": 108,
+   "source": "paper_notes/V144_RESULTS.md"
+  },
+  {
+   "test": "In the loop: Board B, vs its gate-idle run",
+   "b": 539,
+   "c": 620,
+   "source": "paper_notes/V144_RESULTS.md"
+  },
+  {
+   "test": "In the loop: Board A, vs its gate-idle run",
+   "b": 617,
+   "c": 594,
+   "source": "paper_notes/V144_RESULTS.md"
+  },
+  {
+   "test": "In the loop: Board A, vs gate-idle, 19,400 subset",
+   "b": 132,
+   "c": 129,
+   "source": "paper_notes/V144_RESULTS.md"
+  },
+  {
+   "test": "In the loop: Board B, vs gate-idle, 19,400 subset",
+   "b": 113,
+   "c": 129,
+   "source": "paper_notes/V144_RESULTS.md"
+  },
+  {
+   "test": "NN_live vs LDA FIR-770, board A, 99,400",
+   "b": 422,
+   "c": 530,
+   "source": "campaign_v144/final/analysis/stats/t2346_paired.json"
+  },
+  {
+   "test": "NN_axi (emulated) vs NN_live, board A, 99,400",
+   "b": 476,
+   "c": 369,
+   "source": "campaign_v144/final/analysis/stats/t2346_paired.json"
+  },
+  {
+   "test": "NN_axi (emulated) vs NN_live, board B, 99,400",
+   "b": 435,
+   "c": 379,
+   "source": "campaign_v144/final/analysis/stats/t2346_paired.json"
+  },
+  {
+   "test": "boxcar vs FIR, board A, 80,000 unused rows",
+   "b": 281,
+   "c": 204,
+   "source": "campaign_v144/final/analysis/stats/t2346_paired.json"
+  },
+  {
+   "test": "boxcar vs FIR, board B, 80,000 unused rows",
+   "b": 290,
+   "c": 180,
+   "source": "campaign_v144/final/analysis/stats/t2346_paired.json"
+  },
+  {
+   "test": "map refit on training rows vs deployed map, kept seed, run-1 mix, 99,400",
+   "b": 207,
+   "c": 289,
+   "source": "campaign_v144/final/analysis/protocol/task2_summary.json"
+  },
+  {
+   "test": "seg_hgb vs LDA, loop20k",
+   "b": 150,
+   "c": 334,
+   "source": "campaign_v144/final/analysis/arch/arch_sweep2_src_v144.json"
+  },
+  {
+   "test": "bin_gru vs LDA, loop20k",
+   "b": 153,
+   "c": 247,
+   "source": "campaign_v144/final/analysis/arch/arch_sweep2_src_v144.json"
+  },
+  {
+   "test": "NN_live vs LDA_live model, stored windows, headline 99,400",
+   "b": 398,
+   "c": 271,
+   "source": "firmware_v1.44/variants/lda_gate/lda_csim_score.json"
+  },
+  {
+   "test": "NN_live (v1.44 session) vs LDA_live on the board, headline 99,400",
+   "b": 712,
+   "c": 649,
+   "source": "firmware_v1.44/variants/lda_gate/board/live/check_board_lda.json"
+  },
+  {
+   "test": "NN_live vs LDA FIR-770, board A, 80,000 unused rows",
+   "b": 328,
+   "c": 438,
+   "source": "campaign_v144/final/analysis/stats/t2346_paired.json"
+  },
+  {
+   "test": "NN_live vs LDA FIR-770, board B, 80,000 unused rows",
+   "b": 342,
+   "c": 378,
+   "source": "campaign_v144/final/analysis/stats/t2346_paired.json"
+  },
+  {
+   "test": "seg_mlp trained on augmented data vs the deployed 4-unit network, board A replay, 16,000 shots",
+   "b": 73,
+   "c": 37,
+   "source": "campaign_v144/final/analysis/s2/arch_aug_v144.json"
+  },
+  {
+   "test": "bin_mlp trained on augmented data vs the deployed 4-unit network, board A replay, 16,000 shots",
+   "b": 72,
+   "c": 33,
+   "source": "campaign_v144/final/analysis/s2/arch_aug_v144.json"
+  },
+  {
+   "test": "bin_gru trained on augmented data vs the deployed 4-unit network, board A replay, 16,000 shots",
+   "b": 74,
+   "c": 32,
+   "source": "campaign_v144/final/analysis/s2/arch_aug_v144.json"
+  },
+  {
+   "test": "cnn1d trained on augmented data vs the deployed 4-unit network, board A replay, 16,000 shots",
+   "b": 68,
+   "c": 45,
+   "source": "campaign_v144/final/analysis/s2/arch_aug_v144.json"
+  },
+  {
+   "test": "nominal-gain arm vs gate-idle run 2, board A, 50,000 rows",
+   "b": 328,
+   "c": 269,
+   "source": "campaign_v144/final/inloop/arms/arms_full_analysis.json"
+  },
+  {
+   "test": "seg_mlp trained on augmented data vs LDA, board B replay, 16,000 shots",
+   "b": 66,
+   "c": 33,
+   "source": "campaign_v144/final/analysis/s2/board_B/arch_aug_v144_B.json"
+  },
+  {
+   "test": "seg_mlp trained on augmented data vs the deployed 4-unit network, board B replay, 16,000 shots",
+   "b": 91,
+   "c": 42,
+   "source": "campaign_v144/final/analysis/s2/board_B/arch_aug_v144_B.json"
+  },
+  {
+   "test": "bin_mlp trained on augmented data vs LDA, board B replay, 16,000 shots",
+   "b": 64,
+   "c": 36,
+   "source": "campaign_v144/final/analysis/s2/board_B/arch_aug_v144_B.json"
+  },
+  {
+   "test": "bin_mlp trained on augmented data vs the deployed 4-unit network, board B replay, 16,000 shots",
+   "b": 92,
+   "c": 48,
+   "source": "campaign_v144/final/analysis/s2/board_B/arch_aug_v144_B.json"
+  },
+  {
+   "test": "bin_gru trained on augmented data vs LDA, board B replay, 16,000 shots",
+   "b": 74,
+   "c": 34,
+   "source": "campaign_v144/final/analysis/s2/board_B/arch_aug_v144_B.json"
+  },
+  {
+   "test": "bin_gru trained on augmented data vs the deployed 4-unit network, board B replay, 16,000 shots",
+   "b": 95,
+   "c": 39,
+   "source": "campaign_v144/final/analysis/s2/board_B/arch_aug_v144_B.json"
+  },
+  {
+   "test": "cnn1d trained on augmented data vs LDA, board B replay, 16,000 shots",
+   "b": 50,
+   "c": 30,
+   "source": "campaign_v144/final/analysis/s2/board_B/arch_aug_v144_B.json"
+  },
+  {
+   "test": "cnn1d trained on augmented data vs the deployed 4-unit network, board B replay, 16,000 shots",
+   "b": 86,
+   "c": 50,
+   "source": "campaign_v144/final/analysis/s2/board_B/arch_aug_v144_B.json"
+  }
+ ]
+}

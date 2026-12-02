@@ -5,15 +5,15 @@
 # SharedData Build 3865790 on Sun May 07 13:33:03 MDT 2023
 # Start of session at: Mon Nov 16 12:54:51 2026
 # Process ID: 81656
-# Current directory: C:/qick_projects/r2_rebuilds/b1
-# Command line: vivado.exe -mode batch -nojournal -log remedy1.log -source C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build1_tproc245/b1_remedy_physopt.tcl
-# Log file: C:/qick_projects/r2_rebuilds/b1/remedy1.log
+# Current directory: <work>/r2_rebuilds/b1
+# Command line: vivado.exe -mode batch -nojournal -log remedy1.log -source <repo>/campaign_v144/revision2/rebuilds/build1_tproc245/b1_remedy_physopt.tcl
+# Log file: <work>/r2_rebuilds/b1/remedy1.log
 # Journal file: 
 # Running On: Yugger, OS: Windows, CPU Frequency: 3294 MHz, CPU Physical cores: 16, Host memory: 29734 MB
 #-----------------------------------------------------------
-Sourcing tcl script 'C:/Users/fonte/AppData/Roaming/Xilinx/Vivado/Vivado_init.tcl'
+Sourcing tcl script '<home>/AppData/Roaming/Xilinx/Vivado/Vivado_init.tcl'
 Vivado_init.tcl: set general.maxThreads = 6
-source C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build1_tproc245/b1_remedy_physopt.tcl
+source <repo>/campaign_v144/revision2/rebuilds/build1_tproc245/b1_remedy_physopt.tcl
 # set_param general.maxThreads 6
 # set T v1.44t245
 # open_checkpoint ${T}_routed.dcp
@@ -391,7 +391,7 @@ Writing XDEF routing.
 Writing XDEF routing logical nets.
 Writing XDEF routing special nets.
 Write XDEF Complete: Time (s): cpu = 00:03:42 ; elapsed = 00:01:30 . Memory (MB): peak = 13941.445 ; gain = 2.000
-INFO: [Common 17-1381] The checkpoint 'C:/qick_projects/r2_rebuilds/b1/v1.44t245r_round1.dcp' has been generated.
+INFO: [Common 17-1381] The checkpoint '<work>/r2_rebuilds/b1/v1.44t245r_round1.dcp' has been generated.
 write_checkpoint: Time (s): cpu = 00:04:27 ; elapsed = 00:02:18 . Memory (MB): peak = 13941.445 ; gain = 2.000
 STEP: round 2 phys_opt_design -directive AggressiveExplore
 Command: phys_opt_design -directive AggressiveExplore
@@ -610,7 +610,7 @@ Writing XDEF routing.
 Writing XDEF routing logical nets.
 Writing XDEF routing special nets.
 Write XDEF Complete: Time (s): cpu = 00:03:45 ; elapsed = 00:01:30 . Memory (MB): peak = 14372.523 ; gain = 0.000
-INFO: [Common 17-1381] The checkpoint 'C:/qick_projects/r2_rebuilds/b1/v1.44t245r_round2.dcp' has been generated.
+INFO: [Common 17-1381] The checkpoint '<work>/r2_rebuilds/b1/v1.44t245r_round2.dcp' has been generated.
 write_checkpoint: Time (s): cpu = 00:04:32 ; elapsed = 00:02:22 . Memory (MB): peak = 14372.523 ; gain = 0.000
 REMEDY: round 2 did not improve (-0.026 vs -0.026); stopping
 # report_timing_summary -file ${T}r_routed_timing.rpt

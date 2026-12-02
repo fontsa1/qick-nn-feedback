@@ -14,7 +14,7 @@
 #   - our RTL (module references in the block design) and the CDC constraint are added
 #   - nnqick_bd_delta.tcl edits the block design: removes the time tagger, reconfigures six QICK blocks, adds our blocks,
 #     rewires, and sets the v1.43 address map.
-# Then implement with vivado_scripts/v1.43/build_v1.43.tcl (see the README for the two names it expects).
+# Then implement with firmware_v1.44/variants/lda_gate/build_nnqick_lda11.tcl.
 #################################################################
 # Everything runs inside a proc: global variables in a sourced script can collide with Vivado's own BD scripts.
 proc nnq_main {here argv} {

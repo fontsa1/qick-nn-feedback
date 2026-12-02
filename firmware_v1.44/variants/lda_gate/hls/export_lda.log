@@ -12,13 +12,13 @@ NOTE: Using modified tcl85t.dll from https://gitenterprise.xilinx.com/ACT/vitis_
 source C:/embedded-software/Vitis_HLS/2023.1/scripts/vitis_hls/hls.tcl -notrace
 INFO: [HLS 200-10] Running 'C:/embedded-software/Vitis_HLS/2023.1/bin/unwrapped/win64.o/vitis_hls.exe'
 INFO: [HLS 200-10] For user 'fonte' on host 'yugger' (Windows NT_amd64 version 6.2) on Mon Nov 16 13:02:51 -0700 2026
-INFO: [HLS 200-10] In directory 'C:/qick_projects/r2_rebuilds/hls_lda11'
-Sourcing Tcl script 'C:\Users\fonte\coding\qick_project\campaign_v144\revision2\rebuilds\build2_lda_gate\hls\export_lda.tcl'
+INFO: [HLS 200-10] In directory '<work>/r2_rebuilds/hls_lda11'
+Sourcing Tcl script '<repo>\campaign_v144\revision2\rebuilds\build2_lda_gate\hls\export_lda.tcl'
 INFO: [HLS 200-1510] Running: open_project LDA_live_prj 
-INFO: [HLS 200-10] Opening project 'C:/qick_projects/r2_rebuilds/hls_lda11/LDA_live_prj'.
+INFO: [HLS 200-10] Opening project '<work>/r2_rebuilds/hls_lda11/LDA_live_prj'.
 INFO: [HLS 200-1510] Running: set_top LDA_live 
 INFO: [HLS 200-1510] Running: open_solution solution1 
-INFO: [HLS 200-10] Opening solution 'C:/qick_projects/r2_rebuilds/hls_lda11/LDA_live_prj/solution1'.
+INFO: [HLS 200-10] Opening solution '<work>/r2_rebuilds/hls_lda11/LDA_live_prj/solution1'.
 INFO: [SYN 201-201] Setting up clock 'default' with a period of 1.808ns.
 INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 0.226ns.
 INFO: [HLS 200-1611] Setting target device to 'xczu48dr-ffvg1517-2-e'
@@ -43,7 +43,7 @@ ECHO is off.
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 
-Sourcing tcl script 'C:/Users/fonte/AppData/Roaming/Xilinx/Vivado/Vivado_init.tcl'
+Sourcing tcl script '<home>/AppData/Roaming/Xilinx/Vivado/Vivado_init.tcl'
 Vivado_init.tcl: set general.maxThreads = 6
 source run_ippack.tcl -notrace
 ipx::create_core: Time (s): cpu = 00:00:18 ; elapsed = 00:00:20 . Memory (MB): peak = 462.641 ; gain = 157.125

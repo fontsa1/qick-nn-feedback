@@ -40,7 +40,7 @@ EXPECT_NS = dict(
     l50_minus_counter=(-0.9, 0.6),              # half a sample, from a threshold at 50% on a sampled edge
 )
 THR_FRACTION = (0.5, 0.03)                      # seg threshold / |I|+|Q| plateau
-RES_MINUS_LAST = int(os.environ.get("QICK_RES_MINUS_LAST", "9"))   # R2 build2 copy: NN_live 9, LDA_live 8 (tb_lda.sv); was fixed at 9
+RES_MINUS_LAST = int(os.environ.get("QICK_RES_MINUS_LAST", "9"))   # NN_live 9; LDA_live 1.0 8, 1.1 9 (tb_lda.sv)
 
 def sha(path):
     try:

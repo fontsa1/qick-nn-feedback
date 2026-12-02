@@ -1,8 +1,9 @@
-"""S2 inputs: one board's NN_axi session on v1.44 (the 20,000 replayed traces of replay20k_<board>.npy, in row order), its
-labels, and the chip's own probabilities (the deployed ternary 4-unit network) as arch_aug.py's clean reference.
+"""Inputs of the replay-channel augmentation study: one board's NN_axi session on v1.44 (the 20,000 replayed traces of
+replay20k_<board>.npy, in row order), its labels, and the chip's own probabilities (the deployed ternary 4-unit network)
+as arch_aug.py's clean reference.
 
-  python campaign_v144/final/analysis/s2/s2_prep_v144.py [A|B]     (default A; B added 2026-11-23)
-Board A writes A_axi_probs20k.npy and y20k.npy (the 2026-11-14 names); board B writes B_axi_probs20k.npy and y20k_B.npy.
+  python campaign_v144/final/analysis/s2/s2_prep_v144.py [A|B]     (default A)
+Board A writes A_axi_probs20k.npy and y20k.npy; board B writes B_axi_probs20k.npy and y20k_B.npy.
 """
 import sys
 import glob

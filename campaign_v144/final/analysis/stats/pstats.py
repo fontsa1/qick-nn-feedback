@@ -1,4 +1,4 @@
-"""Paired-comparison helpers for the revision2 statistics (balanced fidelity F = 1 - (P(1|0) + P(0|1))/2, in points).
+"""Paired-comparison helpers for the paired statistics (balanced fidelity F = 1 - (P(1|0) + P(0|1))/2, in points).
 
 paired_cmp(okA, okB, y)    A - B on the same shots: discordant counts, exact McNemar p (two-sided binomial), the paper's
                            normal interval (paired variance within each class, as r3_stats.paired), and a class-stratified

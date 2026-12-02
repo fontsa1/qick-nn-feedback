@@ -1,10 +1,10 @@
-"""The P189 training-row domain-map refit, re-scored per board.
+"""The training-row domain-map refit, re-scored per board.
 
 campaign_v144/final/analysis/offline/map_trainrows.py fit NN_live's boxcar-path map on the v1.44 replay of 600
 never-used TRAINING rows (0528_X_train_0_770[300000:300600], both boards, 1,200 shots), retrained the deployed recipe
 for five seeds on each map, and scored the float models on ONE evaluation set: the run-1 "mosaic" (board A rows
 0..49,999 + board B rows 50,000..99,999, rows 1000:1600 removed; the 95.60 % headline of V144_RESULTS.md). It saved
-predictions on that mosaic only, so per-board numbers (P201: 95.55 % A, 95.62 % B, all 99,400 traces on each board)
+predictions on that mosaic only, so per-board numbers (95.55 % A, 95.62 % B, all 99,400 traces on each board)
 cannot be derived from its files.
 
 This script repeats the same training (same code path: build_box_training_set.{cz,ma,fshift,fit},

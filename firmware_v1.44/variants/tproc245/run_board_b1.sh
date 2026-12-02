@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# R2 build 1 (tProc core at QICK's stock 245.76 MHz): one board session. NOT RUN YET.
+# Build 1 (tProc core at QICK's stock 245.76 MHz): one board session.
 # Uses the board only with BOARD_APPROVED=1:   BOARD_APPROVED=1 bash run_board_b1.sh A|B
 # One board per process; A and B may run in parallel (calibration is serialised by the lock, as run_6_3.sh does).
-# Steps (BOARD_PLAN.md): deploy qick68 + banner, functional (core 245.76), calibrate, tproc_decision, box_probe +
+# Steps: deploy qick68 + banner, functional (core 245.76), calibrate, tproc_decision, box_probe +
 # latency_protocol (gate loop must be unchanged), tProc path on boxcar and FIR (wider margin sweep), QICK threshold
 # feedback (read_and_jump), then restore v1.44 (qick67) and recalibrate.
 set -u

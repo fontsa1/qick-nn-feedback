@@ -1,7 +1,7 @@
 """Generates paper_notes/V144_RESULTS.md and v144_results.json: the only list of results the paper may call v1.44.
 
-Lists the same results in the same order as campaign_v143/final/analysis/make_v143_ledger.py, so the two ledgers can be
-compared row by row.
+Lists the results in the order of the row template campaign_v143/final/analysis/v143_results.json, the ledger of the
+earlier build v1.43, so the two can be compared row by row.
 
 The rules that keep other results out:
   1. Nobody edits the .md. It is written here, and --verify fails if it or any source file has changed since.
@@ -522,8 +522,8 @@ def s5_linear():
 # ----------------------------------------------------------------------- measurements added after the main campaign
 
 
-def rev_reloads():
-    """#26: 20 further bitstream loads per board; L_50 per load from the protocol summary."""
+def further_loads():
+    """20 further bitstream loads per board; L_50 per load from the protocol summary."""
     loads = {}
     q = src("campaign_v144/final/latency/reloads/summary_A.md", "banner")      # the last summary written; it holds both boards' tables
     for part in re.split(r"^## ", Path(q).read_text(encoding="utf-8"), flags=re.M)[1:]:
@@ -542,8 +542,8 @@ def rev_reloads():
         ["40", str(len(lo)), str(len(hi)), f"{min(lo):.2f}", f"{max(lo):.2f}", f"{min(hi):.2f}", f"{max(hi):.2f}", f"{min(hi) - max(lo):.2f}"], q)
 
 
-def rev_stability():
-    """#78: one load per board measured 20 times over about 110 min."""
+def stability():
+    """One load per board measured 20 times over about 110 min."""
     for b in "AB":
         v, t = [], []
         for f in sorted(glob.glob(f"campaign_v144/final/latency/stability/{b}_st*.json")):
@@ -556,8 +556,8 @@ def rev_stability():
             [f"{span:.0f}", f"{np.mean(v):.2f}", f"{np.std(v, ddof=1):.2f}"], q)
 
 
-def rev_arms():
-    """#27: in-loop fidelity with the conditional pulse at gain 0, 0.6 (nominal), 1.0 and with the gate off."""
+def pulse_gain_arms():
+    """In-loop fidelity with the conditional pulse at gain 0, 0.6 (nominal), 1.0 and with the gate off."""
     q = src("campaign_v144/final/inloop/arms/arms_analysis.json", "banner")
     J = json.load(open(q))
     for b in "AB":
@@ -569,8 +569,8 @@ def rev_arms():
             [f"{v:.2f}" for v in f.values()] + ([f"{min(ps):.2f}"] if ps else []) + [f"{J[b]['n']:,}"], q)
 
 
-def rev_carrier_jitter_spacing():
-    """#39 converter latency vs carrier; #66 capture jitter; #75 minimum clean shot period."""
+def carrier_jitter_spacing():
+    """Converter latency vs carrier; capture jitter; minimum clean shot period."""
     for b in "AB":
         q = src(f"campaign_v144/final/latency/carrier/{b}_carrier.json", "banner"); J = json.load(open(q))
         d = [abs(r["minus_50MHz_ns"]) for r in J["runs"].values()]
@@ -586,8 +586,8 @@ def rev_carrier_jitter_spacing():
             [f"{min(clean):.1f}"], q)
 
 
-def rev_logit():
-    """#22: the chip's logit and decision against an integer reference on every v1.44 capture."""
+def logit_check():
+    """The chip's logit and decision against an integer reference on every v1.44 capture."""
     q = src("campaign_v144/final/tests/logit_check/d22_v144_logit.txt", "name+date")
     S = json.loads(re.search(r"SUMMARY (\{.*\})", Path(q).read_text(encoding="utf-8")).group(1))
     assert S["logit_mismatch"] == 0 and S["decision_mismatch"] == 0
@@ -595,8 +595,8 @@ def rev_logit():
         [f"{S['shots']:,}"], q)
 
 
-def rev_keras():
-    """#71: the floating-point Keras model against the chip, on the chip's own input windows (headline, 99,400 shots)."""
+def keras_vs_chip():
+    """The floating-point Keras model against the chip, on the chip's own input windows (headline, 99,400 shots)."""
     q = src("campaign_v144/final/analysis/offline/keras_vs_hls4ml.json", "name+date"); H = json.load(open(q))["headline"]
     row("NN_live", "Floating-point model's decisions equal to the chip's, same rule (logit >= 1/64), headline shots",
         f"{H['float_vs_chip_decisions_agree']:,}/{H['n']:,}", [f"{H['float_vs_chip_decisions_agree']:,}", f"{H['n']:,}"], q)
@@ -604,8 +604,8 @@ def rev_keras():
         f"{H['prob_absdiff_max']:.3f}", [f"{H['prob_absdiff_max']:.3f}"], q)
 
 
-def rev_map_trainrows():
-    """#13: the boxcar domain map refit on 600 training rows; deployed recipe retrained with each map, 5 seeds."""
+def map_trainrows():
+    """The boxcar domain map refit on 600 training rows; deployed recipe retrained with each map, 5 seeds."""
     d = []
     for f in sorted(glob.glob("campaign_v144/final/analysis/offline/map_trainrows_s2026090[1-5].json")):
         q = src(f.replace("\\", "/"), "name+date")
@@ -615,8 +615,8 @@ def rev_map_trainrows():
         [f"{np.mean(d):+.3f}"[1:], f"{np.std(d, ddof=1):.3f}"], q)
 
 
-def rev_live_window():
-    """#12 (S3): LDA on raw traces at live-readout window lengths (100,000 test rows)."""
+def live_window():
+    """LDA on raw traces at live-readout window lengths (100,000 test rows)."""
     q = src(D + "analysis/s3/s3_live_window_lda.json", "name+date"); J = json.load(open(q))
     for n in ("320", "576"):
         r = J["points"][n]
@@ -624,8 +624,8 @@ def rev_live_window():
             [f"{r['test']['fid']:.2f}", f"{r['qubit_time_us']:.2f}"], q)
 
 
-# ----------------------------------------------------------------------- offline checks added with text pass 7
-def rev2_stats():
+# ----------------------------------------------------------------------- statistics, data protocol, FPGA checks
+def paired_stats():
     """Paired statistics (campaign_v144/final/analysis/stats/): per-board NN_live vs LDA, NN_axi emulated on the full split, the 80,000 unused rows."""
     q = src("campaign_v144/final/analysis/stats/t2346_paired.json", "name+date"); J = json.load(open(q))
     g = lambda p: functools.reduce(lambda d, k: d[k], p.split("/"), J)
@@ -650,18 +650,14 @@ def rev2_stats():
     row("Paired statistics", "Noise s.d. per sample, largest deviation from its mean across the trace", f"±{dev:.2f}%", [f"{dev:.1f}"], q)
     row("Paired statistics", "Common-mode offset vs white-noise prediction, both states pooled, I / Q", f"{o['O2_P20_pooled_I']:.3f} / {o['O2_P20_pooled_Q']:.3f}",
         [f"{o['O2_P20_pooled_I']:.1f}", f"{o['O2_P20_pooled_Q']:.1f}"], q)
-    q = src("campaign_v144/final/analysis/stats/holm_pass7.json", "name+date"); H = json.load(open(q))
-    mh = max(t["holm"] for t in H["tests"] if t["holm"] < 0.05)
-    row("Paired statistics", "Holm over every p-value printed after pass 7: tests / survivors / largest surviving adjusted p", f"{H['n']} / {H['survivors']} / {mh:.4f}",
-        [H["n"], f"{math.ceil(mh * 100) / 100:.2f}"], q)
 
 
-def rev2_protocol():
+def data_protocol():
     """Data protocol (campaign_v144/final/analysis/protocol/REPORT.md): the fixed audit, the per-board map refit, the row roles."""
-    q = src("campaign_v144/final/analysis/protocol/logs/fixed_verify_no_leakage.log", "name+date")
+    q = src("campaign_v144/final/analysis/verify_no_leakage.log", "name+date")
     m = re.search(r"VERDICT: (\d+)/(\d+) checks passed, 0 failed, 0 blocked", Path(q).read_text(encoding="utf-8", errors="ignore"))
     assert m and m[1] == m[2]
-    row("Data protocol", "Fixed leakage audit (verify_no_leakage_fixed.py): checks passed", f"{m[1]} of {m[2]}", [m[1]], q)
+    row("Data protocol", "Leakage audit (tools/verify_no_leakage.py): checks passed", f"{m[1]} of {m[2]}", [m[1]], q)
     q = src("campaign_v144/final/analysis/protocol/task2_summary.json", "name+date"); T = json.load(open(q))
     for arm, lab in (("trainrow", "training rows 300,000-300,599"), ("v144testrow", "the map's test rows of the v1.44 capture")):
         s = T["mosaic"][arm]["vs_deployed_selected_models"]
@@ -673,7 +669,7 @@ def rev2_protocol():
         "design constants", ["199,999", "900,000", "300,000", "300,599", "3,999"], q)
 
 
-def rev2_fpga():
+def fpga_checks():
     """FPGA checks (firmware_v1.44/reports/): decision-path slack, out-of-context scaling margins."""
     q = src("firmware_v1.44/reports/v144_decision_path_slack.tsv", "name+date")
     T = {(c[0], c[1]): float(c[2]) for c in (l.split("\t") for l in Path(q).read_text().splitlines()[1:])}
@@ -688,8 +684,8 @@ def rev2_fpga():
     row("Implementation", "Integration cost: OOC N = 1 margin minus the worst NN_live-path slack in v1.44", f"at least {pen:.3f} ns", [f"{pen:.2f}"], f)
 
 
-def rev2_pass8():
-    """Numbers pass 8 adds: shot spacing, the stock front end's share of S_fe, the Holm recount after pass 8."""
+def spacing_and_front_end():
+    """Shot spacing and the stock front end's share of S_fe."""
     for b in "AB":
         q = src(f"campaign_v144/final/tests/spacing/{b}_spacing.json", "name+date")
         J = json.load(open(q)); bad = [p["period_us_nominal"] for p in J["points"] if not p["clean"]]
@@ -697,15 +693,11 @@ def rev2_pass8():
     q = src(D + "analysis/loop_groups_values_v144.json", "name+date"); J = json.load(open(q)); box = (9 + 5) / 552.96e-3
     v = [J[g]["segs"]["S_fe"] - box for g in ("low", "high")]
     row("Feed-forward loop", "QICK stock front end inside S_fe (S_fe minus the boxcar path's 9 + 5 cycles), low / high group", f"{v[0]:.1f} / {v[1]:.1f} ns", [f"{round(v[0]):.0f}"], q)
-    q = src("campaign_v144/final/analysis/stats/holm_pass8.json", "name+date"); H = json.load(open(q))
-    mh = max(t["holm"] for t in H["tests"] if t["holm"] < 0.05)
-    row("Paired statistics", "Holm over every p-value printed after pass 8: tests / survivors / largest surviving adjusted p", f"{H['n']} / {H['survivors']} / {mh:.4f}",
-        [H["n"], f"{math.ceil(mh * 100) / 100:.2f}"], q)
 
 
-def rev2_board():
+def variant_boards():
     """Board runs of the variant builds (firmware_v1.44/variants/RESULTS_BOARD_2026-11-18.md): tProc at 245.76 MHz (build 1), the LDA core through
-    the gate (build 2b), the pulse-gain arms on the full split, the Holm recount after pass 9."""
+    the gate (build 2b), and the pulse-gain arms on the full split."""
     B1, B2 = "firmware_v1.44/variants/tproc245/", "firmware_v1.44/variants/lda_gate/"
     q = src(B1 + "reports/v1.44t245_routed_timing.rpt", "name+date"); t = Path(q).read_text(encoding="utf-8", errors="ignore")
     wns = float(re.search(r"WNS\(ns\).*\n.*\n\s+([-\d.]+)", t)[1])
@@ -754,19 +746,13 @@ def rev2_board():
             f"{z['dF']:+.3f} [{z['dF_ci'][0]:+.3f}, {z['dF_ci'][1]:+.3f}], p = {z['p_exact']:.3f}",
             [f"{abs(z['dF']):.2f}", f"{z['p_exact']:.3f}" if z["p_exact"] < 0.1 else f"{z['p_exact']:.2f}",
              f"{abs(z['dF_ci'][0]):.2f}", f"{abs(z['dF_ci'][1]):.2f}"], q)
-    q = src("campaign_v144/final/analysis/stats/holm_pass9.json", "name+date"); H = json.load(open(q))
-    mh = max(t["holm"] for t in H["tests"] if t["holm"] < 0.05)
-    adj = {t["test"]: t["holm"] for t in H["tests"]}
-    row("Paired statistics", "Holm over every p-value printed after pass 9: tests / survivors / largest surviving adjusted p", f"{H['n']} / {H['survivors']} / {mh:.4f}",
-        [H["n"], f"{math.ceil(mh * 1000) / 1000:.3f}"], q)
-    a1, a2 = adj["In the loop: Board B, vs its gate-idle run"], adj["zero vs nominal pulse gain, board A, 99,400"]
-    row("Paired statistics", "Holm-adjusted p after pass 9: board B in-loop vs gate-idle; zero vs nominal gain, board A", f"{a1:.3f}; {a2:.3f}", [f"{a1:.2f}", f"{a2:.2f}"], q)
 
 
-def pass9b():
-    """Numbers text pass 9b adds from results already on hand."""
+def readout_and_baselines():
+    """Readout edge scatter, NN_axi LUT split, the threshold feedback's port correlation, LDA on all 770 samples, NN_live
+    vs LDA on the unused rows, and the board difference."""
     sd = []
-    for b in "AB":   # P68: edge scatter at the 500 and 1,500 MHz carriers
+    for b in "AB":   # edge scatter at the 500 and 1,500 MHz carriers
         q = src(f"campaign_v144/final/latency/carrier/{b}_carrier.json", "banner"); J = json.load(open(q))
         sd += [(J["runs"][c]["edge_sd"], J["runs"][c]["edge_sd"] * 1e3 / J["fs_decimated_mhz"]) for c in ("500.0", "1500.0")]
     lo, hi = min(sd), max(sd)
@@ -799,22 +785,16 @@ def pass9b():
     d = J["B_minus_A"]["NN_live"]["all"]
     row("Paired statistics", "NN_live, board B − board A, 99,400 [95% CI]", f"{d['dF']:+.3f} [{d['ci95_normal'][0]:+.3f}, {d['ci95_normal'][1]:+.3f}]",
         [f"{d['dF']:.2f}", f"{d['ci95_normal'][0]:.2f}", f"{d['ci95_normal'][1]:.2f}"], q)
-    q = src("campaign_v144/final/analysis/stats/holm_pass9b.json", "name+date"); H = json.load(open(q))
-    mh = max(t["holm"] for t in H["tests"] if t["holm"] < 0.05)
-    row("Paired statistics", "Holm over every p-value printed after pass 9b: tests / survivors / largest surviving adjusted p", f"{H['n']} / {H['survivors']} / {mh:.4f}",
-        [H["n"], f"{math.ceil(mh * 1000) / 1000:.3f}"], q)
-    adj = {t["test"]: t["holm"] for t in H["tests"]}
-    a1, a2 = adj["In the loop: Board B, vs its gate-idle run"], adj["zero vs nominal pulse gain, board A, 99,400"]
-    row("Paired statistics", "Holm-adjusted p after pass 9b: board B in-loop vs gate-idle; zero vs nominal gain, board A", f"{a1:.3f}; {a2:.3f}", [f"{a1:.2f}", f"{a2:.2f}"], q)
 
 
 # ----------------------------------------------------------------------- run every group
 assert sha(BIT) == BIT_SHA
 for fn in (nn_live, replay_decisions, inloop, axi, timing_checks, emulator, leak, gate_saving, swap_phase, phrst, box_vs_fir, synthetic, nonlinear, channel, fig7, implementation, scaling, latency, fig8b):
     attempt(fn)
-def pass11():
-    """Numbers text pass 11 adds, from results already on hand."""
-    # P128, P156, P181, P184: shot spacing; board B's fine sweep is the only one between 6.5 and 11.5 us
+def loop_details():
+    """Shot spacing and rate, the boxcar path's cost, the tProc routes at both core clocks, leaked energy, the largest L_50
+    shift, the fixed-ridge LDA and augmented models, the first LDA build, and the session shift of the LDA."""
+    # shot spacing; board B's fine sweep is the only one between 6.5 and 11.5 us
     per = {}
     for b, f in (("A", "A_spacing.log"), ("B", "B_spacing_fine.log")):
         q = src(f"campaign_v144/final/tests/spacing/{f}", "banner"); t = Path(q).read_text(encoding="utf-8", errors="ignore")
@@ -828,13 +808,13 @@ def pass11():
         rate.append(float(re.findall(r"([\d.]+) shots/s", Path(q).read_text(encoding="utf-8", errors="ignore"))[-1]))
     row("In the loop", "In-loop campaign: shot rate A / B; time between shots", f"{rate[0]:.2f} / {rate[1]:.2f} shots/s; {1 / max(rate):.3f}–{1 / min(rate):.3f} s",
         [f"{1 / (sum(rate) / 2):.2f}"], src(f"{D}inloop/A_inloop_0_100000.log", "banner"))
-    # P139: the boxcar path's cost, to NN_live and to LDA at 576 samples
+    # the boxcar path's cost, to NN_live and to LDA at 576 samples
     q = src(D + "analysis/box_vs_fir_v144.json", "name+date"); dF = json.load(open(q))["all99400"]["paired"]["dF"]
     row("Readout path", "Boxcar minus FIR path, NN_live, board A, 99,400 rows (unrounded)", f"{dF:+.4f} points", [f"{dF:.2f}"], q)
     q = src("campaign_v144/final/analysis/offline/lda_box_vs_fir.json", "name+date"); r = json.load(open(q))["headline_mosaic"]["box576-fir576"]
     row("Linear baselines", "LDA at 576 samples, boxcar minus FIR path, headline 99,400; exact p", f"{r['dF']:+.4f} points, {r['a_only']} vs {r['b_only']}, p = {r['p_exact']:.2g}",
         [f"{abs(r['dF']):.2f}", f"{r['p_exact']:.0e}".replace("e-0", "e-"), "576"], q)
-    # P152, P179, P182, P185: the tProc routes at both core clocks, earliest margin with every shot fresh
+    # the tProc routes at both core clocks, earliest margin with every shot fresh
     B1 = "firmware_v1.44/variants/tproc245/board/"
 
     def first(q, v):
@@ -869,7 +849,7 @@ def pass11():
     q = src(f"{B1}B_threshold_t245.json", "name+date"); t245 = json.load(open(q))["threshold"]["fir"]["earliest_clean"]["L_median"]
     row("Variant builds", "QICK threshold feedback over both tProc clocks and both boards: lowest; highest (earliest clean margins)",
         f"{t245:.1f}; 521.8 ns", [f"{t245:.0f}", "522"], q)
-    # P156, P198: leaked energy, DELAY from the 2000-amplitude crossing, over the three leads of the measurement
+    # leaked energy, DELAY from the 2000-amplitude crossing, over the three leads of the measurement
     fr, ub = [], []
     for b in "AB":
         q = src(f"{D}leak_energy/{b}_v144_leak_thr2000.json", "banner"); J = json.load(open(q))
@@ -877,7 +857,7 @@ def pass11():
             fr.append(100 * J["leads"][k]["frac_mean"]); ub.append(100 * J["leads"][k]["frac_ci"][1])
     row("Safety and tests", "Leaked energy, DELAY from the 2000-amplitude crossing, leads 2-4, both boards: mean range; largest upper 95% bound",
         f"{min(fr):.3f}–{max(fr):.3f}%; {max(ub):.3f}%", [f"{min(fr):.2f}", f"{max(fr):.2f}", f"{max(ub):.2f}"], src(f"{D}leak_energy/B_v144_leak_thr2000.json", "banner"))
-    # P163: the largest L_50 shift over every sensitivity set (gain, phase, no stimulus) of the reloads and cold starts
+    # the largest L_50 shift over every sensitivity set (gain, phase, no stimulus) of the reloads and cold starts
     sh = []
     for f in sorted(glob.glob("campaign_v144/final/latency/reloads/*.json")) + sorted(glob.glob(D + "latency/cold/*.json")):
         s = json.load(open(f)).get("sensitivity") or {}
@@ -885,7 +865,7 @@ def pass11():
             sh += [(abs(v["L_50"]["mean"] - s["base"]["L_50"]["mean"]), f.replace("\\", "/"), k) for k, v in s.items() if k != "base" and isinstance(v, dict) and "L_50" in v]
     m = max(sh); q = src(m[1], "name+date")
     row("Loop latency", "Largest L_50 shift over all sensitivity sets (gain, carrier phase, no stimulus)", f"{m[0]:.3f} ns ({Path(m[1]).name}, {m[2]})", [f"{m[0]:.1f}"], q)
-    # P178: the fixed-ridge LDA on all 770 samples; the augmented models against the deployed network
+    # the fixed-ridge LDA on all 770 samples; the augmented models against the deployed network
     q = src(D + "analysis/s5_linear_99400_v144.json", "name+date"); r = json.load(open(q))["headline"]["LDA_ridge0.01"]
     row("Linear baselines", "LDA, fixed ridge 1e-2, 770 samples, run 1, 99,400 rows, vs NN_live on the same shots",
         f"{r['fid']['fid']:.2f}%, {r['vs_NN_live']['dF']:+.3f} points, exact p = {r['vs_NN_live']['p_exact']:.2g}",
@@ -895,11 +875,11 @@ def pass11():
     row("Linear baselines", "Augmented models vs the deployed 4-unit network, board A replay, 16,000 shots: gain range; largest p",
         f"{min(x['delta'] for x in dd):.3f}–{max(x['delta'] for x in dd):.3f} points; p ≤ {max(x['p'] for x in dd):.3f}",
         [f"{min(x['delta'] for x in dd):.2f}", f"{max(x['delta'] for x in dd):.2f}", f"{math.ceil(max(x['p'] for x in dd) * 100) / 100:.2f}"], q)
-    # P180: the first LDA build (weights in logic)
+    # the first LDA build (weights in logic)
     q = src("firmware_v1.44/variants/lda_gate/reports/v1.44lda_routed_timing.rpt", "name+date")
     wns = float(re.search(r"WNS\(ns\).*\n.*\n\s+([-\d.]+)", Path(q).read_text(encoding="utf-8", errors="ignore"))[1])
     row("Variant builds", "Build 2 (LDA_live 1.0, weights in logic): design WNS", f"{wns * 1000:.0f} ps", [f"{-wns * 1000:.0f}"], q)
-    # P152, P201: the session shift of the same bit-exact LDA; board A's nominal arm against its gate-idle run 2
+    # the session shift of the same bit-exact LDA; board A's nominal arm against its gate-idle run 2
     a = json.load(open(src("firmware_v1.44/variants/lda_gate/lda_csim_score.json", "name+date")))["sets"]["headline_mosaic"]["LDA_fixed_csim"]["fid"]
     q = src("firmware_v1.44/variants/lda_gate/board/live/check_board_lda.json", "name+date")
     b_ = json.load(open(q))["sets"]["headline_mosaic"]["LDA_live_board"]["fid"]
@@ -908,15 +888,10 @@ def pass11():
     pr = r["paired"]["nominal"]
     row("Variant builds", "Board A, nominal-gain arm vs gate-idle run 2 (rows 50,000-99,999): difference, exact p",
         f"{pr['dF']:+.3f}, p = {pr['p_exact']:.3f}, n = {r['n']:,}", [f"{pr['dF']:.2f}", f"{pr['p_exact']:.2f}", f"{r['n']:,}"], q)
-    q = src("campaign_v144/final/analysis/stats/holm_pass11.json", "name+date"); H = json.load(open(q))
-    row("Paired statistics", "Holm over every p-value printed after pass 11: tests / survivors / largest surviving adjusted p",
-        f"{H['n']} / {H['survivors']} / {H['max_surviving_adjusted']:.4f}", [H["n"], f"{math.ceil(H['max_surviving_adjusted'] * 1000) / 1000:.3f}"], q)
-    a1, a2 = H["adj_p201"]["boardB_inloop"], H["adj_p201"]["boardA_zero"]
-    row("Paired statistics", "Holm-adjusted p after pass 11: board B in-loop vs gate-idle; zero vs nominal gain, board A", f"{a1:.3f}; {a2:.3f}", [f"{a1:.2f}", f"{a2:.2f}"], q)
 
 
-def pass12():
-    """Numbers the paper quotes since its twelfth revision: the per-shot spread of the tProc routes, the failing
+def spread_and_tails():
+    """The per-shot spread of the tProc routes, the failing
     endpoints of the 245.76 MHz build, the LDA core's block RAM and per-board counts, the loop's per-shot tail, the
     2000-crossing leak as pulse area, and L_50 one slack step later."""
     sd = []
@@ -977,8 +952,8 @@ def pass12():
         "leak taken as the pulse's leading part")
 
 
-def pass18():
-    """Pass 18 (2026-11-23): numbers the comment replies put into the text."""
+def channel_and_augmentation():
+    """Pulses in the further loads, the replay channel's SNR and added noise, and the augmented models on board B."""
     q = src("campaign_v144/final/latency/reloads/summary_A.md", "banner")
     pulses = [(int(a), int(b)) for a, b in re.findall(r"^\| rv\d+ \| pass \| (\d+)/(\d+) \|", Path(q).read_text(encoding="utf-8"), re.M)]
     assert len(pulses) == 40 and all(a == b for a, b in pulses), pulses
@@ -999,10 +974,6 @@ def pass18():
         row("Replay-channel augmentation", f"{arm} trained on augmented data vs LDA / vs the chip's 4-unit network, board B replay, 16,000 shots",
             f"{r['loop16k']:.2f}%, {v['delta']:+.2f} points (p = {pv(v['p'])}); {t['delta']:+.2f} points (p = {pv(t['p'])})",
             [f"{r['loop16k']:.2f}", f"{abs(v['delta']):.2f}", pv(v["p"]), f"{abs(t['delta']):.2f}", pv(t["p"])], q)
-    q2 = src("campaign_v144/final/analysis/stats/holm_pass18.json", "name+date"); H = json.load(open(q2))
-    mh = -(-H["max_surviving_adjusted"] * 1000 // 1) / 1000
-    row("Round-2 statistics", "Holm over every p-value printed after pass 18: tests / survivors / largest surviving adjusted p (rounded up)",
-        f"{H['n']} / {H['survivors']} / {H['max_surviving_adjusted']:.4f}", [str(H["n"]), f"{mh:.3f}"], q2)
     row("Replay-channel augmentation", "Board B: deployed 4-unit network, chip (clean) / retrained on augmented data; LDA", f"{J['t4_clean']:.2f}% / {J['t4_aug']:.2f}%; {J['lda_clean']:.2f}%",
         [f"{J['t4_clean']:.2f}", f"{J['t4_aug']:.2f}", f"{J['lda_clean']:.2f}"], q)
 
@@ -1026,55 +997,45 @@ def replay_interp():
             f"{r['noise_power_ratio']:.3f} ({r['noise_power_ratio_dB']:+.2f} dB)", [f"{100 * (r['noise_power_ratio'] - 1):.0f}"], q)
 
 
-def pass25():
-    """Pass 25 (2026-11-25): the Holm family after the authors' length cuts stop printing 11 p-values (holm_pass25.py)."""
-    q = src("campaign_v144/final/analysis/stats/holm_pass25.json", "name+date"); H = json.load(open(q))
-    mh = -(-H["max_surviving_adjusted"] * 1000 // 1) / 1000
-    row("Round-2 statistics", "Holm over every p-value printed after pass 25: tests / survivors / largest surviving adjusted p (rounded up)",
-        f"{H['n']} / {H['survivors']} / {H['max_surviving_adjusted']:.4f}", [str(H["n"]), f"{mh:.3f}"], q)
-    g = H["board_b_inloop_vs_gate_idle_holm"]
-    row("Round-2 statistics", "Holm-adjusted p after pass 25: board B in-loop vs gate-idle", f"{g:.3f}", [f"{g:.2f}"], q)
-
-
-def pass29():
-    """Pass 29 (2026-11-26): Table II on the replayed test split, every classifier per board on the same 99,400 shots
-    (table2_99400.py), and the Holm family after the move (holm_pass29.py)."""
+def table2_and_holm():
+    """Table 2 on the replayed test split, every classifier per board on the same 99,400 shots (table2_99400.py), and
+    the Holm correction over the p-values the paper prints (stats/holm_paper.py)."""
     q = src("campaign_v144/final/analysis/stats/table2_99400.json", "name+date"); T2 = json.load(open(q))
     for b in "AB":
         r = T2["boards"][b]
         for k, lab in (("MF", "matched filter"), ("LDA_770", "LDA 770 samples"), ("NN_axi_model", "NN_axi bit-accurate model")):
             s = r[k]; ci = s.get("fid_ci") or s.get("ci95")
-            row("Table II, replayed test split", f"Board {b}, {lab}, replayed test split, 99,400",
+            row("Table 2, replayed test split", f"Board {b}, {lab}, replayed test split, 99,400",
                 f"{s['fid']:.2f}% [{ci[0]:.2f}, {ci[1]:.2f}]", [f"{s['fid']:.2f}", f"{ci[0]:.2f}", f"{ci[1]:.2f}"], q)
         for k, lab in (("NN_live_vs_LDA_770", "NN_live vs LDA 770 samples"),):
             p = r[k]
-            row("Table II, replayed test split", f"Board {b}, {lab}, 99,400: difference, exact p",
+            row("Table 2, replayed test split", f"Board {b}, {lab}, 99,400: difference, exact p",
                 f"{p['dF']:+.3f} points, exact p = {p['p_exact']:.3g}", [f"{abs(p['dF']):.2f}", f"{p['p_exact']:.2g}"], q)
     lq = src("campaign_v144/final/analysis/offline/lda_99400.json", "name+date"); L = json.load(open(lq))["sets"]
     for b in "AB":
         p = L[f"{b}_full"]["NN_live_vs_fir576"]; d = L[f"{b}_full"]["NN_live"]["fid"] - L[f"{b}_full"]["fir576"]["fid"]
-        row("Table II, replayed test split", f"Board {b}, NN_live vs LDA 576 samples (FIR), 99,400: difference, exact p",
+        row("Table 2, replayed test split", f"Board {b}, NN_live vs LDA 576 samples (FIR), 99,400: difference, exact p",
             f"{d:+.3f} points, exact p = {p['p_exact']:.3g}", [f"{abs(d):.2f}", f"{p['p_exact']:.2g}"], lq)
-    q = src("campaign_v144/final/analysis/stats/holm_pass29.json", "name+date"); H = json.load(open(q))
+    q = src("campaign_v144/final/analysis/stats/holm_paper.json", "name+date"); H = json.load(open(q))
     mh = -(-H["max_surviving_adjusted"] * 1000 // 1) / 1000
-    row("Round-2 statistics", "Holm over every p-value printed after pass 29: tests / survivors / largest surviving adjusted p (rounded up)",
+    row("Paired statistics", "Holm over every p-value the paper prints: tests / survivors / largest surviving adjusted p (rounded up)",
         f"{H['n']} / {H['survivors']} / {H['max_surviving_adjusted']:.4f}", [str(H["n"]), f"{mh:.3f}"], q)
     g = H["board_b_inloop_vs_gate_idle_holm"]
-    row("Round-2 statistics", "Holm-adjusted p after pass 29: board B in-loop vs gate-idle", f"{g:.3f}", [f"{g:.2f}"], q)
+    row("Paired statistics", "Holm-adjusted p: board B in-loop vs gate-idle", f"{g:.3f}", [f"{g:.2f}"], q)
 
 
-for fn in (s2_aug, s5_linear, rev_reloads, rev_stability, rev_arms, rev_carrier_jitter_spacing, rev_logit, rev_keras, rev_map_trainrows, rev_live_window,
-           rev2_stats, rev2_protocol, rev2_fpga, rev2_pass8, pass18, replay_interp, pass25, pass29):
+for fn in (s2_aug, s5_linear, further_loads, stability, pulse_gain_arms, carrier_jitter_spacing, logit_check, keras_vs_chip, map_trainrows, live_window,
+           paired_stats, data_protocol, fpga_checks, spacing_and_front_end, channel_and_augmentation, replay_interp, table2_and_holm):
     attempt(fn)
 for b in "AB":
     for fn in (linear, tproc_box, tproc_fir, boxcar_mr, tests, tproc_fir_earliest, tproc_thr):
         attempt(fn, b)
 for h, b in HOSTS:
     attempt(drift, h, b)
-attempt(rev2_board)
-attempt(pass9b)
-attempt(pass11)
-attempt(pass12)
+attempt(variant_boards)
+attempt(readout_and_baselines)
+attempt(loop_details)
+attempt(spread_and_tails)
 for t, lab in (("A_own", "Board A, own calibration"), ("B_own", "Board B, own calibration"), ("B_on_A_calibration", "Board B on board A's calibration")):
     attempt(swap, t, lab)
 

@@ -1,6 +1,6 @@
 """What the boxcar readout path costs LDA, against QICK's FIR path, at NN_live's 576-sample window.
 
-Question: P139 says the boxcar path "costs no fidelity" (true for NN_live) and P152 compares NN_live with an LDA core
+Question: the paper says the boxcar path "costs no fidelity" (true for NN_live) and compares NN_live with an LDA core
 on the boxcar path. How much of that LDA core's deficit is the path rather than the classifier?
 
 Reads the per-shot LDA decisions of lda_99400.py (lda_99400_preds.npz beside this script; in DATA_MANIFEST.csv) and scores, on the same shots:

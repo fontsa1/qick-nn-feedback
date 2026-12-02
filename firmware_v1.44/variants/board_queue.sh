@@ -2,7 +2,7 @@
 # Board session for the variant builds on one board, strictly sequential:
 #   1. build 1 (tProc at 245.76 MHz): run_board_b1.sh, which ends back on v1.44 and recalibrated
 #   2. pulse-gain arms on the full split (v1.44): nominal (gain 0.6) vs zero (gain 0), all 100,000 rows, resumable
-#   3. build 2b (LDA_live 1.1) once its bitstream exists: run_board_b2.sh core live1 latency restore
+#   3. build 2b (LDA_live 1.1): run_board_b2.sh core live1 latency restore
 #   BOARD_APPROVED=1 bash firmware_v1.44/variants/board_queue.sh A|B [steps]   (steps default "b1 arms lda")
 set -u
 [ "${BOARD_APPROVED:-0}" = 1 ] || { echo "board time not approved"; exit 2; }

@@ -1,4 +1,4 @@
-"""R5: train the reference paper's exact released NN configuration and score it on the full test split.
+"""Train the reference paper's exact released NN configuration and score it on the full test split.
 
 Configuration copied from ml-quantum-readout-ref/final/train.ipynb (cells 0, 4, 8, 10, 11):
   * keras.utils.set_random_seed(32)                         (cell 0)

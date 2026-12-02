@@ -29,6 +29,6 @@ B  res_o vs lda_model.py        : 0 mismatches (of 24)
    results seen 36 of 36 windows
 LATENCY gate TLAST beat -> res_o_ap_vld (logit + decision): 8..8 cycles = 14.5..14.5 ns at 552.96 MHz
 RESULT: PASS
-$finish called at time : 99900136 ps : File "C:/Users/fonte/coding/qick_project/firmware_v1.44/variants/lda_gate/rtl_sim/tb_lda.sv" Line 208
+$finish called at time : 99900136 ps : File "<repo>/firmware_v1.44/variants/lda_gate/rtl_sim/tb_lda.sv" Line 208
 exit
 INFO: [Common 17-206] Exiting xsim at Mon Nov 16 00:51:07 2026...

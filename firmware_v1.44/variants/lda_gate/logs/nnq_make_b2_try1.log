@@ -5,17 +5,17 @@
 # SharedData Build 3865790 on Sun May 07 13:33:03 MDT 2023
 # Start of session at: Mon Nov 16 00:51:41 2026
 # Process ID: 16952
-# Current directory: C:/qick_projects/r2_rebuilds/b2log
-# Command line: vivado.exe -mode batch -nojournal -log nnq_make_b2_try1.log -source C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/nnqick_from_qick_lda.tcl -tclargs C:/qick_projects/r2_rebuilds/q2/projects/qick_tprocv2_4x2_standard/top/top.xpr C:/qick_projects/r2_rebuilds/b2
-# Log file: C:/qick_projects/r2_rebuilds/b2log/nnq_make_b2_try1.log
+# Current directory: <work>/r2_rebuilds/b2log
+# Command line: vivado.exe -mode batch -nojournal -log nnq_make_b2_try1.log -source <repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/nnqick_from_qick_lda.tcl -tclargs <work>/r2_rebuilds/q2/projects/qick_tprocv2_4x2_standard/top/top.xpr <work>/r2_rebuilds/b2
+# Log file: <work>/r2_rebuilds/b2log/nnq_make_b2_try1.log
 # Journal file: 
 # Running On: Yugger, OS: Windows, CPU Frequency: 3294 MHz, CPU Physical cores: 16, Host memory: 29734 MB
 #-----------------------------------------------------------
-Sourcing tcl script 'C:/Users/fonte/AppData/Roaming/Xilinx/Vivado/Vivado_init.tcl'
+Sourcing tcl script '<home>/AppData/Roaming/Xilinx/Vivado/Vivado_init.tcl'
 Vivado_init.tcl: set general.maxThreads = 6
-source C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/nnqick_from_qick_lda.tcl
+source <repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/nnqick_from_qick_lda.tcl
 # proc nnq_main {here argv} {
-#     set repo C:/Users/fonte/coding/qick_project   ;# R2 rebuild copy: repo root fixed
+#     set repo <repo>   ;# R2 rebuild copy: repo root fixed
 #     if {[llength $argv] != 2} { puts "usage: -tclargs <QICK top.xpr> <new project folder>"; exit 1 }
 #     lassign $argv qick_xpr outdir
 #     set outdir [file normalize $outdir]
@@ -83,21 +83,21 @@ source C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build
 #     puts "NNQICK_PROJECT_DONE $outdir/nnqick.xpr"
 # }
 # nnq_main [file dirname [file normalize [info script]]] $argv
-STEP: opening QICK project C:/qick_projects/r2_rebuilds/q2/projects/qick_tprocv2_4x2_standard/top/top.xpr
-INFO: [Project 1-313] Project file moved from 'C:/qick_projects/fromqick_build/firmware/projects/qick_tprocv2_4x2_standard/top' since last save.
+STEP: opening QICK project <work>/r2_rebuilds/q2/projects/qick_tprocv2_4x2_standard/top/top.xpr
+INFO: [Project 1-313] Project file moved from '<work>/fromqick_build/firmware/projects/qick_tprocv2_4x2_standard/top' since last save.
 Scanning sources...
 Finished scanning sources
 INFO: [IP_Flow 19-234] Refreshing IP repositories
-INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/qick_projects/r2_rebuilds/q2/ip'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository '<work>/r2_rebuilds/q2/ip'.
 INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/embedded-software/Vivado/2023.1/data/ip'.
 WARNING: [filemgmt 56-443] The ECC Algorithm string is empty. Setting the Memory Map to default ECC value to ECC_NONE.
 WARNING: [filemgmt 56-443] The ECC Algorithm string is empty. Setting the Memory Map to default ECC value to ECC_NONE.
 open_project: Time (s): cpu = 00:00:40 ; elapsed = 00:00:55 . Memory (MB): peak = 607.395 ; gain = 310.051
-STEP: saving it as C:/qick_projects/r2_rebuilds/b2/nnqick.xpr (the QICK project is left as it was)
+STEP: saving it as <work>/r2_rebuilds/b2/nnqick.xpr (the QICK project is left as it was)
 WARNING: [filemgmt 56-443] The ECC Algorithm string is empty. Setting the Memory Map to default ECC value to ECC_NONE.
 WARNING: [filemgmt 56-443] The ECC Algorithm string is empty. Setting the Memory Map to default ECC value to ECC_NONE.
 save_project_as: Time (s): cpu = 00:00:03 ; elapsed = 00:00:06 . Memory (MB): peak = 607.395 ; gain = 0.000
-Reading block design file <C:/qick_projects/r2_rebuilds/b2/nnqick.srcs/sources_1/bd/d_1/d_1.bd>...
+Reading block design file <<work>/r2_rebuilds/b2/nnqick.srcs/sources_1/bd/d_1/d_1.bd>...
 Adding component instance block -- xilinx.com:ip:axi_intc:4.1 - axi_intc_0
 Adding component instance block -- QICK:QICK:axis_cdcsync_v1:1.0 - axis_cdcsync_v1_0
 Adding component instance block -- QICK:QICK:axis_dyn_readout_v1:1.0 - axis_dyn_readout_v1_0
@@ -181,19 +181,19 @@ Excluding slave segment /zynq_ultra_ps_e_0/SAXIGP0/HPC0_DDR_HIGH from address sp
 Excluding slave segment /zynq_ultra_ps_e_0/SAXIGP0/HPC0_LPS_OCM from address space /axi_dma_tproc/Data_S2MM.
 Excluding slave segment /zynq_ultra_ps_e_0/SAXIGP0/HPC0_DDR_HIGH from address space /axi_dma_tt/Data_S2MM.
 Excluding slave segment /zynq_ultra_ps_e_0/SAXIGP0/HPC0_LPS_OCM from address space /axi_dma_tt/Data_S2MM.
-Successfully read diagram <d_1> from block design file <C:/qick_projects/r2_rebuilds/b2/nnqick.srcs/sources_1/bd/d_1/d_1.bd>
+Successfully read diagram <d_1> from block design file <<work>/r2_rebuilds/b2/nnqick.srcs/sources_1/bd/d_1/d_1.bd>
 open_bd_design: Time (s): cpu = 00:00:03 ; elapsed = 00:00:10 . Memory (MB): peak = 712.074 ; gain = 87.574
 STEP: installing NN_live 1.5 and NN_axi 1.41
 INFO: [IP_Flow 19-234] Refreshing IP repositories
-INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/qick_projects/r2_rebuilds/q2/ip'.
-INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/qick_projects/r2_rebuilds/b2/nnqick_ip'.
-INFO: [IP_Flow 19-949] Unzipped 'C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/ip/xilinx_com_hls_LDA_live_1_0.zip' into repository 'c:/qick_projects/r2_rebuilds/b2/nnqick_ip'.
-INFO: [IP_Flow 19-725] Reloaded user IP repository 'c:/qick_projects/r2_rebuilds/b2/nnqick_ip'
-INFO: [IP_Flow 19-949] Unzipped 'C:/Users/fonte/coding/qick_project/neural_net4_tlast/NN_axi_prj/solution1/impl/ip/xilinx_com_hls_NN_axi_1_41.zip' into repository 'c:/qick_projects/r2_rebuilds/b2/nnqick_ip'.
-INFO: [IP_Flow 19-725] Reloaded user IP repository 'c:/qick_projects/r2_rebuilds/b2/nnqick_ip'
+INFO: [IP_Flow 19-1700] Loaded user IP repository '<work>/r2_rebuilds/q2/ip'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository '<work>/r2_rebuilds/b2/nnqick_ip'.
+INFO: [IP_Flow 19-949] Unzipped '<repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/ip/xilinx_com_hls_LDA_live_1_0.zip' into repository '<work>/r2_rebuilds/b2/nnqick_ip'.
+INFO: [IP_Flow 19-725] Reloaded user IP repository '<work>/r2_rebuilds/b2/nnqick_ip'
+INFO: [IP_Flow 19-949] Unzipped '<repo>/neural_net4_tlast/NN_axi_prj/solution1/impl/ip/xilinx_com_hls_NN_axi_1_41.zip' into repository '<work>/r2_rebuilds/b2/nnqick_ip'.
+INFO: [IP_Flow 19-725] Reloaded user IP repository '<work>/r2_rebuilds/b2/nnqick_ip'
 INFO: [IP_Flow 19-234] Refreshing IP repositories
-INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/qick_projects/r2_rebuilds/q2/ip'.
-INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/qick_projects/r2_rebuilds/b2/nnqick_ip'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository '<work>/r2_rebuilds/q2/ip'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository '<work>/r2_rebuilds/b2/nnqick_ip'.
 STEP: adding our RTL and constraint
 STEP: editing the block design
 ## proc nnq_disconnect_net {o} { set n [get_bd_nets -quiet -of_objects $o]; if {$n ne ""} { disconnect_bd_net $n $o } }
@@ -1142,7 +1142,7 @@ WARNING: [BD 41-597] NET <rst_ps8_0_99M_peripheral_aresetn> has no source
 WARNING: [BD 41-597] NET <rst_tproc_peripheral_aresetn> has no source
 WARNING: [BD 41-597] NET <usp_rf_data_converter_0_clk_dac2> has no source
 WARNING: [BD 41-597] NET <zynq_ultra_ps_e_0_pl_clk0> has no source
-Wrote  : <C:\qick_projects\r2_rebuilds\b2\nnqick.srcs\sources_1\bd\d_1\d_1.bd> 
+Wrote  : <<work>\r2_rebuilds\b2\nnqick.srcs\sources_1\bd\d_1\d_1.bd> 
 save_bd_design: Time (s): cpu = 00:00:08 ; elapsed = 00:00:11 . Memory (MB): peak = 2425.664 ; gain = 5.441
-NNQICK_PROJECT_DONE C:/qick_projects/r2_rebuilds/b2/nnqick.xpr
+NNQICK_PROJECT_DONE <work>/r2_rebuilds/b2/nnqick.xpr
 INFO: [Common 17-206] Exiting Vivado at Mon Nov 16 00:56:58 2026...

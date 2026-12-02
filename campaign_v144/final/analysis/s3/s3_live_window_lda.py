@@ -1,4 +1,4 @@
-"""S3: what a live readout would see with the deployed window. Replay plays the recorded traces
+"""What a live readout would see with the deployed window. Replay plays the recorded traces
 1.80x fast (3.25 ns recorded, 1.808 ns replayed per sample), so the deployed 576-sample window covers 1.87 us of recorded
 readout but only 1.04 us of a live one at this decimation, i.e. the first 320 recorded samples.
 

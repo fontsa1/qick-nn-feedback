@@ -45,7 +45,8 @@ Third-party files in this repository
    neural_net4_tlast/firmware/NN_axi.cpp, NN_axi.h and neural_net4_tlast/NN_axi_test.cpp are derived from its NN_axi
    wrapper and test bench (same interface pattern and loop structure; our changes are listed in the header of
    NN_axi.cpp). The network family of models/ and analysis_scripts/acquisition/export_signed_domain_model.py follows
-   its models.
+   its models. The repository carries no licence file; G. Di Guglielmo, its corresponding author, gave permission for
+   this use.
 
 Tool output
 

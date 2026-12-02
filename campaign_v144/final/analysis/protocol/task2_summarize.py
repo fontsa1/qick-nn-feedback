@@ -1,7 +1,7 @@
 """Summary: reads task2_results.json + task2_preds_*.npz (this folder) and the earlier map_trainrows files
 (campaign_v144/final/analysis/offline/map_trainrows_s*.json, map_trainrows_preds_s*.npz), and writes task2_summary.json:
   - reproduction: this run's mosaic predictions vs the earlier ones, shot by shot, per seed and arm
-  - P189's number re-derived from the earlier jsons (mean +- SD over five seeds of the paired difference)
+  - the five-seed refit difference re-derived from the earlier jsons (mean +- SD over five seeds of the paired difference)
   - per board (A, B) and mosaic: each arm's fidelity per seed, mean +- SD, and the paired difference to the deployed-map
     arm per seed (exact McNemar, 95 % CI), seed mean +- SD; and the deployed recipe's own selection (lowest val_loss)
 """

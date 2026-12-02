@@ -24,4 +24,4 @@ McNemar exact_s32_lr0.0001 vs ours_s20260901 [sub19400]: dF +0.114  a-only 91  b
 McNemar exact_s32_lr0.0001 vs exact_s32_lr0.001 [test100k]: dF +0.012  a-only 146  b-only 134  p_exact 0.511  decision agreement 99.72%
 McNemar exact_s32_lr0.0001 vs exact_s32_lr0.001 [sub20k]: dF +0.060  a-only 35  b-only 23  p_exact 0.148  decision agreement 99.71%
 McNemar exact_s32_lr0.0001 vs exact_s32_lr0.001 [sub19400]: dF +0.041  a-only 31  b-only 23  p_exact 0.341  decision agreement 99.72%
-saved C:\Users\fonte\coding\qick_project\audit_fixes\R5\evaluate_results.json
+saved <repo>\audit_fixes\R5\evaluate_results.json

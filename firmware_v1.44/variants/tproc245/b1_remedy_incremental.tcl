@@ -1,8 +1,8 @@
 # Build 1 timing remedy, step 2 (incremental compile guided by a known-good placement):
 # re-place and re-route v1.44t245_post_opt.dcp with v1.44's routed checkpoint (read-only) as the incremental reference.
-# The netlist differs from v1.44 only in clk_core's MMCM settings, so reuse should be high. Known gotcha: with high
-# reuse Vivado overrides the route directive and route_design has hung for hours in "Leaf Clock Prog Delay Opt" on large
-# netlist deltas; watch log growth (30 min rule) and kill by PID only. Writes v1.44t245i_* and, only if setup and hold
+# The netlist differs from v1.44 only in clk_core's MMCM settings, so reuse should be high. With high
+# reuse Vivado overrides the route directive, and route_design can stall in "Leaf Clock Prog Delay Opt" on large
+# netlist deltas. Writes v1.44t245i_* and, only if setup and hold
 # are met, OG_build_v1.44t245i.bit (+ hwh copy; banner unchanged: Nov 16 00:41:12).
 # Run from the build folder ($QICK_WORK/b1):  vivado -mode batch -source <this> -log remedy_incr.log
 set_param general.maxThreads 6

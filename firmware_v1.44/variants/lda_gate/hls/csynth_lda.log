@@ -12,13 +12,13 @@ NOTE: Using modified tcl85t.dll from https://gitenterprise.xilinx.com/ACT/vitis_
 source C:/embedded-software/Vitis_HLS/2023.1/scripts/vitis_hls/hls.tcl -notrace
 INFO: [HLS 200-10] Running 'C:/embedded-software/Vitis_HLS/2023.1/bin/unwrapped/win64.o/vitis_hls.exe'
 INFO: [HLS 200-10] For user 'fonte' on host 'yugger' (Windows NT_amd64 version 6.2) on Mon Nov 16 13:02:10 -0700 2026
-INFO: [HLS 200-10] In directory 'C:/qick_projects/r2_rebuilds/hls_lda11'
-Sourcing Tcl script 'C:\Users\fonte\coding\qick_project\campaign_v144\revision2\rebuilds\build2_lda_gate\hls\csynth_lda.tcl'
+INFO: [HLS 200-10] In directory '<work>/r2_rebuilds/hls_lda11'
+Sourcing Tcl script '<repo>\campaign_v144\revision2\rebuilds\build2_lda_gate\hls\csynth_lda.tcl'
 INFO: [HLS 200-1510] Running: open_project LDA_live_prj 
-INFO: [HLS 200-10] Opening project 'C:/qick_projects/r2_rebuilds/hls_lda11/LDA_live_prj'.
+INFO: [HLS 200-10] Opening project '<work>/r2_rebuilds/hls_lda11/LDA_live_prj'.
 INFO: [HLS 200-1510] Running: set_top LDA_live 
 INFO: [HLS 200-1510] Running: open_solution solution1 
-INFO: [HLS 200-10] Opening solution 'C:/qick_projects/r2_rebuilds/hls_lda11/LDA_live_prj/solution1'.
+INFO: [HLS 200-10] Opening solution '<work>/r2_rebuilds/hls_lda11/LDA_live_prj/solution1'.
 INFO: [SYN 201-201] Setting up clock 'default' with a period of 1.808ns.
 INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 0.226ns.
 INFO: [HLS 200-1611] Setting target device to 'xczu48dr-ffvg1517-2-e'
@@ -33,22 +33,22 @@ INFO: [HLS 200-1464] Running solution command: config_export -vendor=xilinx.com
 INFO: [HLS 200-1464] Running solution command: config_export -version=1.0
 INFO: [HLS 200-1510] Running: csynth_design 
 INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.263 seconds; current allocated memory: 105.133 MB.
-INFO: [HLS 200-10] Analyzing design file 'C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.cpp' ... 
-WARNING: [HLS 207-5559] unexpected pragma argument 'softmax', expects function/operation (C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/nnet_utils/nnet_activation.h:402:36)
-WARNING: [HLS 207-5292] unused parameter 'keep' (C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/nnet_utils/nnet_helpers.h:285:99)
+INFO: [HLS 200-10] Analyzing design file '<repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.cpp' ... 
+WARNING: [HLS 207-5559] unexpected pragma argument 'softmax', expects function/operation (<repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/nnet_utils/nnet_activation.h:402:36)
+WARNING: [HLS 207-5292] unused parameter 'keep' (<repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/nnet_utils/nnet_helpers.h:285:99)
 INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 17.503 seconds; current allocated memory: 109.875 MB.
 INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
-INFO: [HLS 214-291] Loop 'VITIS_LOOP_114_1' is marked as complete unroll implied by the pipeline pragma (C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/nnet_utils/nnet_activation.h:114:23)
-INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_114_1' (C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/nnet_utils/nnet_activation.h:114:23) in function 'nnet::sigmoid<ap_fixed<16, 6, (ap_q_mode)5, (ap_o_mode)0, 0>, ap_fixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, sigmoid_config8>' completely with a factor of 1 (C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/nnet_utils/nnet_activation.h:95:0)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_114_1' is marked as complete unroll implied by the pipeline pragma (<repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/nnet_utils/nnet_activation.h:114:23)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_114_1' (<repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/nnet_utils/nnet_activation.h:114:23) in function 'nnet::sigmoid<ap_fixed<16, 6, (ap_q_mode)5, (ap_o_mode)0, 0>, ap_fixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, sigmoid_config8>' completely with a factor of 1 (<repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/nnet_utils/nnet_activation.h:95:0)
 INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 6.489 seconds; current allocated memory: 110.469 MB.
 INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.001 seconds; current allocated memory: 110.473 MB.
 INFO: [HLS 200-10] Starting code transformations ...
 INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.215 seconds; current allocated memory: 117.812 MB.
 INFO: [HLS 200-10] Checking synthesizability ...
 INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.116 seconds; current allocated memory: 120.746 MB.
-INFO: [XFORM 203-102] Partitioning array 'l8' (C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.cpp:99) automatically.
-INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/nnet_utils/nnet_activation.h:95:21) to (C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/nnet_utils/nnet_activation.h:123:1) in function 'nnet::sigmoid<ap_fixed<16, 6, (ap_q_mode)5, (ap_o_mode)0, 0>, ap_fixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, sigmoid_config8>'... converting 3 basic blocks.
-INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.cpp:43:10) to (C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.cpp:75:24) in function 'LDA_live'... converting 3 basic blocks.
+INFO: [XFORM 203-102] Partitioning array 'l8' (<repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.cpp:99) automatically.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (<repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/nnet_utils/nnet_activation.h:95:21) to (<repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/nnet_utils/nnet_activation.h:123:1) in function 'nnet::sigmoid<ap_fixed<16, 6, (ap_q_mode)5, (ap_o_mode)0, 0>, ap_fixed<18, 8, (ap_q_mode)5, (ap_o_mode)3, 0>, sigmoid_config8>'... converting 3 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (<repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.cpp:43:10) to (<repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.cpp:75:24) in function 'LDA_live'... converting 3 basic blocks.
 INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.287 seconds; current allocated memory: 144.586 MB.
 INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.204 seconds; current allocated memory: 165.719 MB.
 INFO: [HLS 200-10] Starting hardware synthesis ...

@@ -23,7 +23,8 @@ Stefanazzi et al., Rev. Sci. Instrum. 93, 044709, 2022) and hls4ml ([fastmachine
   reading, TLAST restart, capture mode, a ring buffer of results, counters).
 
 Run every script from this folder's root; paths in the scripts are relative to it. Some folder names are historical
-(`campaign_v140L1/`, `campaign_v143/`, `audit_fixes/`). The paths below say what each one holds.
+(`campaign_v140L1/`, `campaign_v143/`, `audit_fixes/`); the `R<n>` in `audit_fixes/R<n>/` is only a folder label. The
+paths below say what each one holds. `archive/` holds material no result of the paper depends on (see its README).
 
 
 ## Paper → repository
@@ -58,7 +59,6 @@ listed in `DATA_MANIFEST.csv`, not in the repository.
 | `neural_net4_live576s/` | NN_live HLS source (`firmware/NN_live.cpp`), C testbench and vectors, Vitis HLS scripts, hls4ml config, ROM generator; packaged core `NN_live 1.5` (zip) with its C-sim and synthesis logs |
 | `neural_net4_tlast/` | NN_axi HLS source (hls4ml network + wrapper), testbench, scripts, synthesis reports; packaged core `NN_axi 1.41` (zip) |
 | `vivado_scripts/v1.43/from_qick/` | Building our design from QICK's: `nnqick_from_qick.tcl`, the block-design delta, and the implementation script. These made v1.44 |
-| `vivado_scripts/v1.43/` | The same design built earlier in our own project (v1.43): block-design edit (stage 1) and implementation with the full report set (stage 2). Kept for reference |
 | `audit_fixes/RB_prep/sim/`, `audit_fixes/RB_prep/hls/rtl_sim/` | RTL simulation: custom blocks against reference models (`final_regression.sh`), and window gate + NN_live kernel on a continuous stream (`run_tb.sh`) and on a stream with gaps, one valid sample in 2 or 3 cycles or a random half (`run_tb_gap.sh`), with logs |
 | `scaling_study/` | Multi-classifier resource count (`resource_scaling.py`) and out-of-context timing runs (`run_ooc*.tcl`, `rtl/`); findings |
 | `host/` | Board-side server: `nnqick_server.py` (same as `start_nameserver.ipynb`). This holds the QICK metadata patches for the added blocks, the `NNQickSoc` class and the Pyro server |
@@ -78,12 +78,11 @@ listed in `DATA_MANIFEST.csv`, not in the repository.
 | `audit_fixes/R18_full/` | The in-loop analysis on all 99,400 rows per board (`analyze_full.py`; its six per-shot inputs are in `DATA_MANIFEST.csv`) |
 | `audit_fixes/R5/` | The retrain of [16]'s released network: `train_exact.py` (its header lists every setting taken from [16]'s `train.ipynb`: seed, window [100, 500), architecture, optimizer, early stopping, all 900,000 training rows), our recipe rerun on raw data (`reproduce_ours.py`), [16]'s released checkpoints scored on the same split (`eval_ref_checkpoints.py`, needs a clone of [16]'s code), the scoring (`evaluate.py` → `evaluate_results.json`), the run order (`run_all.py`), the per-run logs and outputs (`logs/`, `runs/`) |
 | `audit_fixes/R14/`, `audit_fixes/R8_R1/` | Stored results that generators read: the noise-model separations quoted in Appendix B (`R14/noise_model_table.json`), the matched-filter truncation curves (`R8_R1/out/`) |
-| `audit_fixes/R13/` | Classifies the failing setup endpoints of an earlier build (v1.40L10) from a Vivado dump that is not shipped; kept as the method, not used for any v1.44 number |
-| `campaign_v140/` | Aligned captures of the v1.40 runs, read by `campaign_v140L1/live20k_stats.py` for the earlier builds' scored sets |
 | `analysis_scripts/acquisition/` | Training-set construction (domain maps) and model training/export (`export_signed_domain_model.py`) |
-| `models/` | The three deployed networks: NN_live on the boxcar path (`..._w576_box`), NN_live on the FIR path (`..._w576`), NN_axi (`model_v140_200k_...`); and `model_v140L3_w576_seed20260904.h5`, the name under which `campaign_v140L1/check_live_bitexact.py --l3` reads the FIR-path network (the same file as `..._w576`, byte for byte, kept under the name that script and its logs use) |
+| `models/` | The three deployed networks: NN_live on the boxcar path (`..._w576_box`), NN_live on the FIR path (`..._w576`), NN_axi (`model_v140_200k_...`) |
 | `campaign_v144/final/analysis/` | Analysis of the v1.44 data, and the results ledger: `make_v144_ledger.py` writes `paper_notes/V144_RESULTS.md`, `check_paper_v144.py` checks a draft's numbers against it |
-| `campaign_v143/` | Files of the v1.43 campaign that the v1.44 scripts still read, among them the results ledger's row template (`final/analysis/v143_results.json`). The v1.43 ledger scripts here are kept for reference; most of their inputs are not shipped, so they do not run |
+| `campaign_v143/` | The results ledger's row template (`final/analysis/v143_results.json`), which sets the rows and their order |
+| `archive/` | Material no result of the paper depends on: the v1.43 campaign and build scripts, draft-editing tools, the earlier Holm families, and earlier-build captures |
 
 ## Environment
 
@@ -148,7 +147,7 @@ of Vivado 2023.1), `QICK_SRC` (a QICK checkout at commit `779dffa`) and, for the
    `nnqick_bd_delta.tcl` to the block design. Use forward slashes in both paths.
 3. **Implementation.** From `<new folder>`, run
    `vivado -mode batch -source <repo>/vivado_scripts/v1.43/from_qick/build_nnqick.tcl`. It's the flow we ran
-   (`vivado_scripts/v1.43/build_v1.43.tcl`), with the same checks, constraints, directives and reports, adapted to
+   (`archive/vivado_scripts_v1.43/build_v1.43.tcl`), with the same checks, constraints, directives and reports, adapted to
    QICK's design name. It writes `OG_build_v1.43.bit` and `.hwh`.
 
 These three steps made the paper's firmware, v1.44: the script's outputs, renamed `OG_build_v1.44`. The scripts sit in
@@ -228,7 +227,7 @@ From the repository root, with `PYTHON` set to your interpreter:
    The paired statistics are in `campaign_v144/final/analysis/stats/` (run order in `campaign_v144/final/README.md`).
 4. **Results ledger.** `python campaign_v144/final/analysis/make_v144_ledger.py` writes `paper_notes/V144_RESULTS.md`
    (it overwrites the shipped copy); `--verify` is the read-only check against its sources. Without the board
-   captures of `DATA_MANIFEST.csv` it rechecks 271 of the 285 results and lists the rest as not rechecked.
+   captures of `DATA_MANIFEST.csv` it rechecks 260 of the 274 results and lists the rest as not rechecked.
    `check_paper_v144.py <draft.txt>` checks a draft's numbers against it.
 
 Other READMEs: `campaign_v144/README.md` (running the campaign, cold starts), `campaign_v144/final/README.md` (what

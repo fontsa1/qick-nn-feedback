@@ -1,4 +1,4 @@
-"""R5: extract the reference window [100, 500) (800 interleaved I/Q values) as float32.
+"""Extract the reference window [100, 500) (800 interleaved I/Q values) as float32.
 
 Streams the float64 0528 files in chunks (memmap) so peak RAM stays small.
 Outputs (new files, in audit_fixes/R5/data/):

@@ -1,6 +1,6 @@
 """Does the fixed-point network on the chip decide like the floating-point Keras model it was converted from?
 
-P92 says the hls4ml default type is "overridden layer by layer so that the hardware matches the floating-point model".
+The paper says the hls4ml default type is "overridden layer by layer so that the hardware matches the floating-point model".
 This scores both on the chip's own input: for every replayed shot of the v1.44 NN_live campaign the per-shot files hold
 the 576-sample window NN_live classified ('live_words') and its recorded decision (live_rec[:, 7]). Each window goes
 through

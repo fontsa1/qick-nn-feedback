@@ -1,6 +1,6 @@
 """Is the per-shot capture-delay jitter a property of the replay, or of the trigger/capture path?
 
-P68/P190 report that replayed traces arrive with a per-shot time shift of up to one decimated sample. This probe removes
+The paper reports that replayed traces arrive with a per-shot time shift of up to one decimated sample. This probe removes
 the replay: a fixed const pulse (sharp edge, no recorded trace, no predistortion) is played and its rising edge captured
 on readout 0, and the edge's 50% crossing is interpolated per shot. Two pacings:
   host   one acquire per shot (as the replay campaigns run: the tProc program is restarted for every shot)

@@ -1,6 +1,6 @@
 Logged in to board Jupyter server.
-Uploaded C:/qick_projects/top/OG_build_v1.44.bit -> qick67.bit (34437473 bytes, server reports size=34437473)
-Uploaded C:/qick_projects/top/OG_build_v1.44.hwh -> qick67.hwh (2138023 bytes, server reports size=2138023)
+Uploaded <work>/top/OG_build_v1.44.bit -> qick67.bit (34437473 bytes, server reports size=34437473)
+Uploaded <work>/top/OG_build_v1.44.hwh -> qick67.hwh (2138023 bytes, server reports size=2138023)
 --- current bitfile-load cell (index 0) ---
 #from qick.pyro import start_nameserver
 #start_nameserver(ns_port=8888)

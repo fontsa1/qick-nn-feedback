@@ -22,7 +22,7 @@ Changes against the release script:
   R2-102 every input is checked up front; a check whose inputs are missing is recorded BLOCKED, not a traceback.
 
 ==========================================================================
-planted: {7: ('test rows through the same map', 5), 12345: ('raw test rows', 77)} in C:\Users\fonte\coding\qick_project\campaign_v144\revision2\protocol\tmp\corrupted_box_train_head20000.npy
+planted: {7: ('test rows through the same map', 5), 12345: ('raw test rows', 77)} in <repo>\campaign_v144\revision2\protocol\tmp\corrupted_box_train_head20000.npy
      D3 corrupted copy (fixed D3): 20000 training rows searched against test rows through the same map (100000 rows), raw test rows (100000 rows); tol 0.001; 26 candidate pairs after fingerprints; 2 hits
   [**FAIL**] D3 corrupted_box_train_head20000.npy (deliberately corrupted): no row equals a test row, raw or through the same map  -- 2 hits: [(7, 'test rows through the same map', 5, 0.0), (12345, 'raw test rows', 77, 0.0)]
            tests: the fixed D3 itself, run on the corrupted copy: it must FAIL here

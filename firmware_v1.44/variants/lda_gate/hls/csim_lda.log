@@ -12,17 +12,17 @@ NOTE: Using modified tcl85t.dll from https://gitenterprise.xilinx.com/ACT/vitis_
 source C:/embedded-software/Vitis_HLS/2023.1/scripts/vitis_hls/hls.tcl -notrace
 INFO: [HLS 200-10] Running 'C:/embedded-software/Vitis_HLS/2023.1/bin/unwrapped/win64.o/vitis_hls.exe'
 INFO: [HLS 200-10] For user 'fonte' on host 'yugger' (Windows NT_amd64 version 6.2) on Mon Nov 16 12:56:04 -0700 2026
-INFO: [HLS 200-10] In directory 'C:/qick_projects/r2_rebuilds/hls_lda11'
-Sourcing Tcl script 'C:\Users\fonte\coding\qick_project\campaign_v144\revision2\rebuilds\build2_lda_gate\hls\csim_lda.tcl'
+INFO: [HLS 200-10] In directory '<work>/r2_rebuilds/hls_lda11'
+Sourcing Tcl script '<repo>\campaign_v144\revision2\rebuilds\build2_lda_gate\hls\csim_lda.tcl'
 INFO: [HLS 200-1510] Running: open_project -reset LDA_live_prj 
-INFO: [HLS 200-10] Creating and opening project 'C:/qick_projects/r2_rebuilds/hls_lda11/LDA_live_prj'.
+INFO: [HLS 200-10] Creating and opening project '<work>/r2_rebuilds/hls_lda11/LDA_live_prj'.
 INFO: [HLS 200-1510] Running: set_top LDA_live 
-INFO: [HLS 200-1510] Running: add_files C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.cpp -cflags -std=c++14 -IC:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware 
-INFO: [HLS 200-10] Adding design file 'C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.cpp' to the project
-INFO: [HLS 200-1510] Running: add_files -tb C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/LDA_live_test.cpp -cflags -std=c++14 -Wno-unknown-pragmas -IC:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls -IC:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware 
-INFO: [HLS 200-10] Adding test bench file 'C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/LDA_live_test.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files <repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.cpp -cflags -std=c++14 -I<repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware 
+INFO: [HLS 200-10] Adding design file '<repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb <repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/LDA_live_test.cpp -cflags -std=c++14 -Wno-unknown-pragmas -I<repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls -I<repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware 
+INFO: [HLS 200-10] Adding test bench file '<repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/LDA_live_test.cpp' to the project
 INFO: [HLS 200-1510] Running: open_solution -reset solution1 -flow_target vivado 
-INFO: [HLS 200-10] Creating and opening solution 'C:/qick_projects/r2_rebuilds/hls_lda11/LDA_live_prj/solution1'.
+INFO: [HLS 200-10] Creating and opening solution '<work>/r2_rebuilds/hls_lda11/LDA_live_prj/solution1'.
 INFO: [HLS 200-10] Cleaning up the solution database.
 INFO: [HLS 200-1505] Using flow_target 'vivado'
 Resolution: For help on HLS 200-1505 see www.xilinx.com/cgi-bin/docs/rdoc?v=2023.1;t=hls+guidance;d=200-1505.html
@@ -50,7 +50,7 @@ In file included from C:/embedded-software/Vitis_HLS/2023.1/include/floating_poi
                  from C:/embedded-software/Vitis_HLS/2023.1/include/etc/ap_common.h:666,
                  from C:/embedded-software/Vitis_HLS/2023.1/include/ap_int.h:10,
                  from C:/embedded-software/Vitis_HLS/2023.1/include/ap_axi_sdata.h:42,
-                 from C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.h:8,
+                 from <repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.h:8,
                  from ../../../../../../../Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/LDA_live_test.cpp:18:
 C:/embedded-software/Vitis_HLS/2023.1/include/gmp.h:58:0: warning: "__GMP_LIBGMP_DLL" redefined
  #define __GMP_LIBGMP_DLL  0
@@ -62,7 +62,7 @@ In file included from C:/embedded-software/Vitis_HLS/2023.1/include/hls_fpo.h:14
                  from C:/embedded-software/Vitis_HLS/2023.1/include/etc/ap_common.h:666,
                  from C:/embedded-software/Vitis_HLS/2023.1/include/ap_int.h:10,
                  from C:/embedded-software/Vitis_HLS/2023.1/include/ap_axi_sdata.h:42,
-                 from C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.h:8,
+                 from <repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.h:8,
                  from ../../../../../../../Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/LDA_live_test.cpp:18:
 C:/embedded-software/Vitis_HLS/2023.1/include/floating_point_v7_1_bitacc_cmodel.h:141:0: note: this is the location of the previous definition
  #define __GMP_LIBGMP_DLL 1
@@ -75,7 +75,7 @@ In file included from C:/embedded-software/Vitis_HLS/2023.1/include/floating_poi
                  from C:/embedded-software/Vitis_HLS/2023.1/include/etc/ap_common.h:666,
                  from C:/embedded-software/Vitis_HLS/2023.1/include/ap_int.h:10,
                  from C:/embedded-software/Vitis_HLS/2023.1/include/ap_axi_sdata.h:42,
-                 from C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.h:8,
+                 from <repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.h:8,
                  from ../../../../../../../Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.cpp:16:
 C:/embedded-software/Vitis_HLS/2023.1/include/gmp.h:58:0: warning: "__GMP_LIBGMP_DLL" redefined
  #define __GMP_LIBGMP_DLL  0
@@ -87,7 +87,7 @@ In file included from C:/embedded-software/Vitis_HLS/2023.1/include/hls_fpo.h:14
                  from C:/embedded-software/Vitis_HLS/2023.1/include/etc/ap_common.h:666,
                  from C:/embedded-software/Vitis_HLS/2023.1/include/ap_int.h:10,
                  from C:/embedded-software/Vitis_HLS/2023.1/include/ap_axi_sdata.h:42,
-                 from C:/Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.h:8,
+                 from <repo>/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.h:8,
                  from ../../../../../../../Users/fonte/coding/qick_project/campaign_v144/revision2/rebuilds/build2_lda_gate/hls/firmware/LDA_live.cpp:16:
 C:/embedded-software/Vitis_HLS/2023.1/include/floating_point_v7_1_bitacc_cmodel.h:141:0: note: this is the location of the previous definition
  #define __GMP_LIBGMP_DLL 1

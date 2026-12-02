@@ -13,6 +13,6 @@ source xsim.dir/sim_ph114_skew4060/xsim_script.tcl
 Time resolution is 1 ps
 run -all
 OFF_PS 114 M_PS 2034 SKEW_PS 4060 TOG_PS 0: sent 3000 received 3000 corrupted 0
-$finish called at time : 244463523 ps : File "C:/Users/fonte/coding/qick_project/campaign_v144/revision2/fpga/sim/tb_cdc_skew_phase.sv" Line 34
+$finish called at time : 244463523 ps : File "<repo>/campaign_v144/revision2/fpga/sim/tb_cdc_skew_phase.sv" Line 34
 exit
 INFO: [Common 17-206] Exiting xsim at Mon Nov 16 00:22:35 2026...

@@ -7,7 +7,7 @@ against v1.43's centre. All other closure checks passed on all 14 loads.
   that `box_probe.py` measures on the same load. It catches a wrong advance setting (0.1078 us reads about
   7 ns).
 - **Centre.** 3.2 ns comes from v1.43's boxcar path (115.1 ns). On v1.44 the path is 113.3 ns,
-  one 552.96 MHz sample shorter, as on v1.42 (113.24 ns). The path moves between place-and-route runs. All 14 v1.44
+  one 552.96 MHz sample shorter. The path moves between place-and-route runs. All 14 v1.44
   loads read 1.33 to 1.54 ns.
 - **What it affects.** Not L_50 or its segments: those are measured from the window's last sample to the returning
   pulse and do not use the path term. The path term enters only L_buf, the buffer-based cross-check, which tracked it on

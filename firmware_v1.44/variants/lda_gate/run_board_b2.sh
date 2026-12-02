@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# R2 build 2 (LDA_live through the same gate): one board session. NOT RUN YET.
+# Build 2 or 2b (LDA_live through the same gate): one board session.
 # Uses the board only with BOARD_APPROVED=1:   BOARD_APPROVED=1 B2_BANNER='...' bash run_board_b2.sh A|B [phases]
 # phases (default "core live1 latency"): any of
 #   core     deploy check, functional, safety (binding fault, fail-safe, tProc decision, leak energy), gate slack sweep,

@@ -1,6 +1,6 @@
 {
  "new": {
-  "dir": "C:\\qick_projects\\r2_rebuilds\\b1",
+  "dir": "<work>\\r2_rebuilds\\b1",
   "tag": "v1.44t245",
   "design_timing": {
    "wns": -0.035,
@@ -789,9 +789,9 @@
     "pct": 12.69
    }
   },
-  "bit": "C:\\qick_projects\\r2_rebuilds\\b1\\OG_build_v1.44t245.bit",
+  "bit": "<work>\\r2_rebuilds\\b1\\OG_build_v1.44t245.bit",
   "bit_sha256": "0b5c89e82cc09944530e20914cf98983c8135e38930db42b561dae5482c79346",
-  "hwh": "C:\\qick_projects\\r2_rebuilds\\b1\\OG_build_v1.44t245.hwh",
+  "hwh": "<work>\\r2_rebuilds\\b1\\OG_build_v1.44t245.hwh",
   "hwh_sha256": "d25b2e4ff913ce6b5ca28c5c04b6a56f6a727ac2e2c68b0789ba95d8fce15a78",
   "hwh_timestamp": "Mon Nov 16 00:41:12 2026",
   "log_lines": [
@@ -821,7 +821,7 @@
   ]
  },
  "v144": {
-  "dir": "C:\\qick_projects\\fromqick_build\\nnq",
+  "dir": "<work>\\fromqick_build\\nnq",
   "tag": "v1.43",
   "design_timing": {
    "wns": 0.0,
@@ -1610,9 +1610,9 @@
     "pct": 12.69
    }
   },
-  "bit": "C:\\qick_projects\\fromqick_build\\nnq\\OG_build_v1.43.bit",
+  "bit": "<work>\\fromqick_build\\nnq\\OG_build_v1.43.bit",
   "bit_sha256": "986c861a83be8d01d72db967af894e3d01de2b1c861021d1b5821bc183d7b7c6",
-  "hwh": "C:\\qick_projects\\fromqick_build\\nnq\\OG_build_v1.43.hwh",
+  "hwh": "<work>\\fromqick_build\\nnq\\OG_build_v1.43.hwh",
   "hwh_sha256": "ac710beae920ca1adea95a1b8b3783973a03a99dbc63bfeb5511a379bc6d4714",
   "hwh_timestamp": "Sat Nov  7 19:57:07 2026",
   "log_lines": [

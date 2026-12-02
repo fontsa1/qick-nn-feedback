@@ -3,7 +3,7 @@ Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanc
 | Tool Version : Vivado v.2023.1 (win64) Build 3865809 Sun May  7 15:05:29 MDT 2023
 | Date         : Mon Nov 16 00:48:31 2026
 | Host         : Yugger running 64-bit major release  (build 9200)
-| Command      : report_utilization -hierarchical -hierarchical_depth 3 -file C:/Users/fonte/coding/qick_project/campaign_v144/revision2/fpga/reports/v144_util_hier_d3.rpt
+| Command      : report_utilization -hierarchical -hierarchical_depth 3 -file <repo>/campaign_v144/revision2/fpga/reports/v144_util_hier_d3.rpt
 | Design       : d_1_wrapper
 | Device       : xczu48dr-ffvg1517-2-e
 | Speed File   : -2

@@ -13,3 +13,9 @@ Read it with these notes:
 - **Blocked without the captures:** C5 and G5 read the per-shot captures listed in `DATA_MANIFEST.csv`; without them
   the audit reports those checks BLOCKED.
 - **P-numbers** in the report are paragraphs of our draft of that date.
+- **"Paper statements these runs contradict"** lists wording of that draft, not of the paper. Every item was corrected
+  before the paper was finished. Appendix B gives the rows each model trains on and lists the choices made on test rows,
+  including the augmentation channel fit on rows 0–3,999. The map refit is given as −0.016 ± 0.042 points (mean ±
+  s.d., five seeds), with the deployed seed's −0.08 points beside it.
+- **"What the release would need to ship"** was the to-do list for this repository. Its scripts and logs are shipped,
+  and its data files are shipped or listed in `DATA_MANIFEST.csv`.

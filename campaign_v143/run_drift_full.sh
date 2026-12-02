@@ -44,9 +44,9 @@ calibrate() {
   [ $rc -eq 0 ] || { say "calibration $ph FAILED rc=$rc"; return 1; }
   cp calib/k_$H.npy $D/calib/${B}_${ph}_k.npy; cp calib/c_$H.npy $D/calib/${B}_${ph}_c.npy
   $PY - "$B" "$H" "$ph" > $D/calib/${B}_${ph}.json <<'EOF'
-import datetime, hashlib, json, subprocess, sys
+import datetime, hashlib, json, os, subprocess, sys
 print(json.dumps(dict(board=sys.argv[1], host=sys.argv[2], phase=sys.argv[3], time=datetime.datetime.now().isoformat(),
-    bit_sha256=hashlib.sha256(open("C:/qick_projects/top/OG_build_v1.43.bit", "rb").read()).hexdigest(),
+    bit_sha256=hashlib.sha256(open(os.path.join(os.environ["QICK_V143_DIR"], "OG_build_v1.43.bit"), "rb").read()).hexdigest(),
     git_head=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()), indent=1))
 EOF
   say "calibrated for $ph: $(grep -E 'k ?=|\|k\|' "$log" | tail -1 | cut -c1-100)"

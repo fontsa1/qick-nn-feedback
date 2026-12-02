@@ -1,5 +1,5 @@
 """The tProc-programmed feed-forward path on v1.43: the program waits for NN_live's result, reads it, and plays the conditional
-pulse itself, with no gate. The gate's counterpart is L_50 (Fig. 8).
+pulse itself, with no gate. The gate's counterpart is L_50 (Fig. 7).
 
 Same measurement as latency_loop.l_buf and gate_probe.one: window's last sample to the pulse's 50% point, both on readout 0's
 (FIR) time base. Boxcar path (the deployed one, --path box): NN_live's trigger and t_dec move earlier by nn_adv, as in

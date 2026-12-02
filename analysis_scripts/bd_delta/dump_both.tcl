@@ -1,7 +1,9 @@
 # Dumps two block designs with dump_bd: QICK's qick_tprocv2_4x2_standard (commit 779dffa, rebuilt in this script's
-# folder from proj.tcl) and our v1.43 project (opened read-only). Edit these two paths. Keep this folder's path short on Windows (260-character limit).
-set QICK_PROJ C:/qick/firmware/projects/qick_tprocv2_4x2_standard
-set OUR_XPR C:/qick_projects/top/top.xpr
+# folder from proj.tcl) and our v1.43 project (opened read-only). Set QICK_SRC to a QICK checkout at commit 779dffa and
+# QICK_V143_DIR to the v1.43 Vivado project folder. Keep this folder's path short on Windows (260-character limit).
+foreach v {QICK_SRC QICK_V143_DIR} { if {![info exists ::env($v)]} { error "set $v" } }
+set QICK_PROJ $::env(QICK_SRC)/firmware/projects/qick_tprocv2_4x2_standard
+set OUR_XPR $::env(QICK_V143_DIR)/top.xpr
 set here [file dirname [file normalize [info script]]]
 source $here/dump_bd.tcl
 set_param general.maxThreads 2

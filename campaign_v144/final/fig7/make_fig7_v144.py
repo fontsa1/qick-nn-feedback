@@ -1,4 +1,4 @@
-"""Fig. 7: the low-latency readout path (boxcar_tap) vs QICK's readout FIR, measured on board A (v1.44).
+"""Fig. 6: the low-latency readout path (boxcar_tap) vs QICK's readout FIR, measured on board A (v1.44).
 (a) Rising edge of a 50 MHz const pulse through both paths on the same shots: mean |z| of 20 shots, each path
     normalised to its plateau. Buffer 1 (boxcar) is triggered through trig_sync, 3 cycles after buffer 0 (FIR), so
     its samples sit at (n + 3)/fs on the shared time axis; t = 0 is the FIR's 50% crossing.

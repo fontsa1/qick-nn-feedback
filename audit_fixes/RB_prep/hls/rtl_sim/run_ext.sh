@@ -2,7 +2,7 @@
 # tb_live_ext.sv (extreme inputs) against an HLS syn/verilog dir. From hls/rtl_sim:
 #   ./run_ext.sh <syn/verilog dir> <tag> [EXPECT_WRAP]
 HLSV=$1; TAG=$2; DEF=${3:+-d $3}
-V=/c/embedded-software/Vivado/2023.1/bin
+V="${VIVADO_BIN:?set VIVADO_BIN to the bin folder of Vivado 2023.1}"
 rm -f *.dat; cp -f $HLSV/*.dat .
 cmd.exe //c "$(cygpath -w $V/xvlog.bat)" --sv $DEF tb_live_ext.sv $HLSV/*.v > xvlog_ext_$TAG.txt 2>&1 || { echo XVLOG FAILED; tail xvlog_ext_$TAG.txt; exit 1; }
 cmd.exe //c "$(cygpath -w $V/xelab.bat)" -debug off -timescale 1ps/1ps tb_live_ext -s tb_live_ext_sim > xelab_ext_$TAG.txt 2>&1 || { echo XELAB FAILED; exit 1; }

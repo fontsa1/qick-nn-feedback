@@ -1,4 +1,4 @@
-"""Fig. 4 data: the replay apparatus. Prints panels (a)-(e) and writes fig2_lags_v144.json (per-shot capture delay).
+"""Fig. 2 data: the replay apparatus. Prints panels (a)-(e) and writes fig2_lags_v144.json (per-shot capture delay).
 (a) fidelity of a FIXED linear discriminator vs a rotation of the replayed traces (2-fold on the 19,400 headline
     rows of loopback20k_real: fit on one half, score the other half rotated by theta, then swap), plus a gain sweep;
 (b) per-shot probe phase (= arg k) on 4 bitstream loads, no phrst vs phrst on generator and readout

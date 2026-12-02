@@ -5,7 +5,7 @@ The replay plays the 3.25 ns recorded samples at the 1.808 ns readout rate (x1.8
 samples are 1.04 us of readout, i.e. the information of ~320 recorded samples (576 * 1.808 / 3.25 = 320.4).
 This script measures the fidelity cost of that shorter window with the paper's LDA recipe (window_tradeoff arm, ridge
 chosen on validation rows, window = the first E complex samples), for E on a grid that reaches below the swept range of
-Fig. 5 (384..770):
+Fig. 4 (384..770):
   raw     trained on raw training rows, scored on the raw (recorded, not replayed) test rows: what a live system with no
           replay channel would see, at the recorded sample spacing
   replay  trained through (k2, c2) as linear_v144.py, scored on the FIR stream of the v1.44 replays (headline mosaic,

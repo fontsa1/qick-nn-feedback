@@ -2,7 +2,7 @@
 # Main data campaign on v1.43, one board per process, boards as loaded (no redeploy).
 #   bash campaign_v143/run_6_3.sh A|B
 # Order: calibrate + 20-shot in-loop smoke (stops the board's run unless 20/20 on the v1.43 banner), in-loop on the full
-# split, NN_live run 1, NN_live run 2 (halves swapped), NN_axi TLAST on the 20k set, Fig. 7 capture and sweep, drift check.
+# split, NN_live run 1, NN_live run 2 (halves swapped), NN_axi TLAST on the 20k set, Fig. 6 capture and sweep, drift check.
 # Recalibrated before each phase. Rerunning resumes: finished chunks are skipped, the in-loop run uses its checkpoint.
 # Watchdog: a log silent for 15 min has its python process tree killed, then a retry.
 set -u
@@ -46,9 +46,9 @@ calibrate() {
   [ $rc -eq 0 ] || { say "calibration $ph FAILED rc=$rc"; return 1; }
   cp calib/k_$H.npy $D/calib/${B}_${ph}_k.npy; cp calib/c_$H.npy $D/calib/${B}_${ph}_c.npy
   $PY - "$B" "$H" "$ph" > $D/calib/${B}_${ph}.json <<'EOF'
-import datetime, hashlib, json, subprocess, sys
+import datetime, hashlib, json, os, subprocess, sys
 print(json.dumps(dict(board=sys.argv[1], host=sys.argv[2], phase=sys.argv[3], time=datetime.datetime.now().isoformat(),
-    bit_sha256=hashlib.sha256(open("C:/qick_projects/top/OG_build_v1.43.bit", "rb").read()).hexdigest(),
+    bit_sha256=hashlib.sha256(open(os.path.join(os.environ["QICK_V143_DIR"], "OG_build_v1.43.bit"), "rb").read()).hexdigest(),
     git_head=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()), indent=1))
 EOF
   say "calibrated for $ph: $(grep -E 'k ?=|\|k\|' "$log" | tail -1 | cut -c1-100)"
@@ -110,7 +110,7 @@ for ((s = 0; s < 20000; s += 2000)); do
 done
 say "axi done"
 
-# ---- Fig. 7, then the drift check
+# ---- Fig. 6, then the drift check
 watch $D/logs/${B}_fig7_capture.log $PY -u $DG/box_probe_fig7.py --board $B; say "fig7 capture rc=$?"
 watch $D/logs/${B}_fig7_sweep.log $PY -u $DG/box_sweep_fig7.py --board $B; say "fig7 sweep rc=$?"
 calibrate drift

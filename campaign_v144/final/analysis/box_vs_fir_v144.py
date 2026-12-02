@@ -1,6 +1,7 @@
 """Boxcar vs FIR readout path on v1.44: each path's own 576-sample network, bit-accurate emulator, on the captures of the same
 shots (box_live_capture saves both buffers per shot). Same method as audit_fixes/R10/r10_score.py. Board A.
 Writes campaign_v144/final/analysis/box_vs_fir_v144.json."""
+import tempfile
 import glob, json, os, re, sys
 from pathlib import Path
 os.environ.update(KERAS_BACKEND="tensorflow", TF_USE_LEGACY_KERAS="1", TF_CPP_MIN_LOG_LEVEL="3", OMP_NUM_THREADS="2", TF_NUM_INTRAOP_THREADS="2")
@@ -11,7 +12,7 @@ from qkeras.utils import load_qmodel
 import fixed_point_emulator as F, task33_three_way_comparison as T
 from r3_stats import fstats, paired, calmask
 def emu(name):
-    return F.fixed_point_model(load_qmodel(name, compile=False), Path(os.environ["TEMP"]) / "hls4ml_fixed_point_emulator" / Path(name).stem)
+    return F.fixed_point_model(load_qmodel(name, compile=False), Path(tempfile.gettempdir()) / "hls4ml_fixed_point_emulator" / Path(name).stem)
 mb, mf = emu("models/model_signed_domain_seed20260901_w576_box.h5"), emu("models/model_signed_domain_seed20260901_w576.h5")
 R, Y, PB, PF, DC = [], [], [], [], []
 for f in sorted(glob.glob("campaign_v144/final/live/A_run*_*.npz"), key=lambda f: int(re.findall(r"_(\d+)_\d+\.npz", f)[0])):

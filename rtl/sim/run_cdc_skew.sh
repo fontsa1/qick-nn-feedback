@@ -1,7 +1,7 @@
 #!/bin/sh
 # Rerun of audit_fixes/RB_prep/sim/tb_cdc_skew.sv (copied here unchanged, with live_res_cdc_skew.v) under xsim 2023.1.
 # Full xvlog/xelab/xsim logs per case in logs/. Run from this folder:  sh run_cdc_skew.sh
-V=/c/embedded-software/Vivado/2023.1/bin
+V="${VIVADO_BIN:?set VIVADO_BIN to the bin folder of Vivado 2023.1}"
 mkdir -p logs
 W() { cmd.exe //c "$(cygpath -w $V/$1.bat)" "${@:2}"; }
 W xvlog --sv tb_cdc_skew.sv live_res_cdc_skew.v > logs/xvlog.log 2>&1 || { echo XVLOG FAIL; exit 1; }

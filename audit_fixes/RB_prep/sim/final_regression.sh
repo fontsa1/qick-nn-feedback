@@ -1,7 +1,7 @@
 #!/bin/sh
 # Final regression on the deliverable sources (rtl/, orig/). Run from sim/: ./final_regression.sh > logs/final_regression.txt
 f() { echo "=== $1"; shift; TAG=final ./run.sh "$@" | grep -i "RESULT\|tb_box_diff:\|mismatches\|latency\|OLD\|NEW\|phase\|records\|windows (buffer)\|== \|^A\|^B\|^C\|^D\|^E\|magic\|ERROR" ; }
-md5sum ../rtl/*.v ../orig/*.v ../xdc/*.xdc
+md5sum ../rtl/*.v ../orig/*.v ../../../rtl/constraints/*.xdc
 f box_diff   tb_box_diff tb_box_diff.sv ref/boxcar_tap_ref.v ../rtl/boxcar_tap.v
 f boxcar     tb_boxcar tb_boxcar.sv ../rtl/boxcar_tap.v
 f box_fault  tb_box_fault tb_box_fault.sv ref/boxcar_tap_ref.v ../rtl/boxcar_tap.v

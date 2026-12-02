@@ -26,6 +26,28 @@ Run every script from this folder's root; paths in the scripts are relative to i
 (`campaign_v140L1/`, `campaign_v143/`, `audit_fixes/`). The paths below say what each one holds.
 
 
+## Paper → repository
+
+Every hardware and analysis number in the paper's text is a row of the results ledger, `paper_notes/V144_RESULTS.md`,
+which names its source file (see "Reproducing the paper's numbers"). The figures and tables are not shipped as images
+or LaTeX; this table names the shipped script and values file behind each one. A file marked (manifest) is a capture
+listed in `DATA_MANIFEST.csv`, not in the repository.
+
+| Float | Script | Values and inputs |
+|---|---|---|
+| Fig. 1, system overview | (diagram) | none |
+| Fig. 2, replay apparatus | `campaign_v144/final/analysis/fig4_lags_v144.py` | `fig4_lags.log`; (a), (c) read `replay20k_A.npy` and `data/test20k_real_X.npy` (both manifest), `data/test20k_real_y.npy` and `calibration/k2_loopback.npy`, `c2_loopback.npy`; (b) `campaign_v144/final/board2/A_phrst_probe_v144.json` |
+| Fig. 3, recorded data and noise | `campaign_v144/final/analysis/fig3_data_noise.py` | `fig3_data_noise.npz`, `fig3_values.json`; reads the public dataset |
+| Fig. 4, window length vs fidelity | `campaign_v144/final/analysis/linear_v144.py` | `linear_v144_A.json` (window trade-off); reads `replay20k_A.npy` (manifest) |
+| Fig. 5, NN_live | (diagram) | segment times from `campaign_v144/final/analysis/loop_groups_values_v144.json` |
+| Fig. 6, low-latency readout path | `campaign_v144/final/fig7/make_fig7_v144.py` | `fig7_values_v144.json`, `fig7_capture_{A,B}_v144.npz`; (b) markers read `fig7_sweep_{A,B}_v144.npz` (manifest) |
+| Fig. 7(a), loop segments | `campaign_v144/final/analysis/loop_groups_data_v144.py` | `loop_groups_values_v144.json`; reads `campaign_v144/final/latency/{reloads,cold}/` |
+| Fig. 7(b), slack sweep | `campaign_v144/final/fig8b/make_fig8b_v144.py` | `fig8b_values_v144.json`, `{A,B}_gate_probe_box.npz` |
+| Table 1, related systems | none | this work's row comes from ledger rows; the other rows are quoted from the cited works |
+| Table 2, fidelity | `campaign_v144/final/analysis/stats/table2_99400.py` | replay rows: `table2_99400.json`, `v144_stats.json`; offline rows: `audit_fixes/R5/evaluate_results.json`, `results/task51_raw_reference.json` |
+| Table 3, resources and latency | none | `firmware_v1.44/reports/v1.44_routed_util_hier.rpt`, `v1.44_routed_utilization.rpt`, `v1.44_routed_timing.rpt` |
+
+
 ## Layout
 
 | Path | What it holds |
@@ -102,6 +124,10 @@ use QICK's IP unmodified, together with its `qick_tprocv2_4x2_standard` constrai
 
 Our design is QICK's standard tProc v2 design for the RFSoC 4x2 with our blocks added. You build QICK's design with
 QICK's own scripts, and then one script of ours turns it into ours.
+
+The simulation and build helper scripts read the tool locations from the environment: `VIVADO_BIN` (the `bin` folder
+of Vivado 2023.1), `QICK_SRC` (a QICK checkout at commit `779dffa`) and, for the scripts of the earlier v1.43 build,
+`QICK_V143_DIR` (that build's Vivado project folder). A script stops and names the setting it needs when one is unset.
 
 1. **QICK's project.** Check out QICK at commit `779dffa`, then run its project script:
    ```
@@ -199,10 +225,11 @@ From the repository root, with `PYTHON` set to your interpreter:
 2. **Leakage audit.** `python tools/verify_no_leakage.py`. It lists every check and what it tests; a check whose
    inputs are missing is reported BLOCKED. The run behind the paper is `campaign_v144/final/analysis/verify_no_leakage.log`.
 3. **Analyses of the campaign data.** `bash campaign_v144/run_analyses.sh` (log in `campaign_v144/final/analysis/`).
-   The paired statistics are in `campaign_v144/final/analysis/stats/` (run order in its README).
-4. **Results ledger.** `python campaign_v144/final/analysis/make_v144_ledger.py` writes `paper_notes/V144_RESULTS.md`;
+   The paired statistics are in `campaign_v144/final/analysis/stats/` (run order in `campaign_v144/final/README.md`).
+4. **Results ledger.** `python campaign_v144/final/analysis/make_v144_ledger.py` writes `paper_notes/V144_RESULTS.md`
    (it overwrites the shipped copy); `--verify` is the read-only check against its sources. Without the board
-   captures of `DATA_MANIFEST.csv` it rechecks 250 of the 264 results and lists the rest as not rechecked. `check_paper_v144.py <draft.txt>` checks a draft's numbers against it.
+   captures of `DATA_MANIFEST.csv` it rechecks 271 of the 285 results and lists the rest as not rechecked.
+   `check_paper_v144.py <draft.txt>` checks a draft's numbers against it.
 
 Other READMEs: `campaign_v144/README.md` (running the campaign, cold starts), `campaign_v144/final/README.md` (what
 each result folder holds), `campaign_v144/final/latency/README.md`,

@@ -1,6 +1,7 @@
 """Loop latency by load group, from latency_protocol.py runs (v1.44): 10 reloads + 4 cold starts, both boards.
 L_50 falls in two groups set at bitstream load.
-Values per group: mean over loads of each load's mean. Run alone to write loop_groups_values_v144.json."""
+Values per group: mean over loads of each load's mean. Only the campaign loads are read (?_r1-r5, ?_c1-c2); the
+sensitivity reloads ?_rv* in the same folder are left out. Run alone to write loop_groups_values_v144.json."""
 import glob
 import json
 import re
@@ -31,7 +32,7 @@ def closure(p, r):
 def loads():
     out = []
     for sub in ("reloads", "cold"):
-        for p in sorted(glob.glob(str(ROOT / "campaign_v144" / "final" / "latency" / sub / "?_*.json"))):
+        for p in sorted(glob.glob(str(ROOT / "campaign_v144" / "final" / "latency" / sub / "?_[rc][0-9]*.json"))):
             r = json.load(open(p))
             if "settings" not in r:
                 continue

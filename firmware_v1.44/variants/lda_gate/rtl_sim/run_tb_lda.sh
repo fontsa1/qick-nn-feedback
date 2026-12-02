@@ -6,7 +6,7 @@ SD="$(cd "$(dirname "$0")" && pwd)"
 R=${QICK_WORK:?set QICK_WORK}/rtl_sim_lda
 HLSV=${1:-${QICK_WORK:?set QICK_WORK}/hls_lda}/LDA_live_prj/solution1/syn/verilog
 TAG=${2:-lda}
-V=/c/embedded-software/Vivado/2023.1/bin
+V="${VIVADO_BIN:?set VIVADO_BIN to the bin folder of Vivado 2023.1}"
 GATE="${QICK_REPO:?set QICK_REPO}/rtl/live_window_gate.v"
 QBUF="${QICK_SRC:?set QICK_SRC to a QICK checkout at commit 779dffa}"/firmware/ip/axis_avg_buffer/src/buffer.sv
 cd $R

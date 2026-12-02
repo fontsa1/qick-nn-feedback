@@ -1,6 +1,6 @@
 """Readers for the v1.44 routed Vivado reports in this folder (v1.44_routed_*.rpt, copied from the build's report
 folder; Vivado 2023.1, xczu48dr-ffvg1517-2-e). Used by the results ledger, the resource-scaling study and the
-rebuild summaries. table3_reference() gives the paper's Table III numbers, computed from these reports."""
+rebuild summaries. table3_reference() gives the paper's Table 3 numbers, computed from these reports."""
 import re
 from pathlib import Path
 
@@ -55,7 +55,7 @@ _HIER0, _FLAT0, _TIMING0 = HIER, FLAT, TIMING
 
 
 def table3_reference():
-    """Table III's numbers from the routed reports in this folder (whatever HIER, FLAT and TIMING point at now):
+    """Table 3's numbers from the routed reports in this folder (whatever HIER, FLAT and TIMING point at now):
     NN_live, NN_axi, the loop logic (its six blocks and their sum), whole-design totals and timing."""
     global HIER, FLAT, TIMING
     cur = HIER, FLAT, TIMING

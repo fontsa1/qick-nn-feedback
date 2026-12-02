@@ -13,7 +13,8 @@ Both boards ran `firmware_v1.44/variants/board_queue.sh` (b1, arms, lda) to comp
 | A | 95.611 | 95.532 | −0.078 [−0.146, −0.011] | 0.024 |
 | B | 95.573 | 95.575 | +0.002 [−0.066, +0.070] | 0.98 |
 
-- **Board B:** the pulse makes no difference, so it does not explain board B's in-loop vs gate-idle deficit (P201).
+- **Board B:** the pulse makes no difference, so it does not explain board B's in-loop vs gate-idle deficit (paper
+  Appendix C).
 - **Board A:** the difference runs the other way, with zero gain worse. It is one more test for the Holm family and is not
   adjusted here.
 - **Against the gate-idle v1.44 captures of the same rows:** the nominal arm differs by
@@ -44,12 +45,12 @@ The fixed-point C-sim of the same LDA scores 95.473 on the headline mosaic (`lda
 
 - **Board A's two FAILs** (`path_minus_adv` 2.86 vs 1.4 ± 1.0 ns; `op_lbuf_minus_l50` +1.89 vs 2.86 ± 0.85 ns) both
   follow from the boxcar path. It measured 1.3 ns longer on this load than on board B, which is the load-dependent
-  converter step of P163.
+  step in the DAC, cable and ADC segment (paper Sec. IX-C).
 - **Board A's other checks** pass: segment sum = counter, 9 cycles result − last, and 100/100 pulses.
 - **Board A's L_50 is still usable**, but it is from a single load.
 
-## Build-1 remedy (incremental route of build 1 at 245.76 MHz)
+## Build 1: incremental re-route
 
-- **Stopped:** at 05:25 after 31 min of log silence in route phase 11, under the hang rule.
-- **Not usable anyway:** its intermediate WNS was −0.311 ns, worse than build 1's −0.035 ns.
-- **Build 1** stays as built, and its board results stand.
+An incremental place and route of build 1 (`tproc245/b1_remedy_incremental.tcl`) was stopped before it finished. Its
+intermediate WNS, −0.311 ns, was worse than build 1's −0.035 ns, so build 1 stays as built and its board results
+stand.

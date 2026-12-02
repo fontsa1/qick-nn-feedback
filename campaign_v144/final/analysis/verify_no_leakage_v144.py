@@ -1,6 +1,6 @@
-"""The leakage audit's scored-set checks (C, G) and map checks (F) on the v1.44 files. tools/verify_no_leakage.py's
-checks C and G read the v1.40/v1.41 per-shot files and its checks D/F the FIR-path map (k2, c2); this adds what the
-v1.44 numbers rest on. Run it after tools/verify_no_leakage.py, whose checks A, B and E do not depend on the build.
+"""An independent second pass of the leakage audit's scored-set checks (C, G) and map checks (F) over the v1.44 files,
+written separately from tools/verify_no_leakage.py, which checks the same v1.44 files in its own way. Run it after
+tools/verify_no_leakage.py, whose checks A, B and E do not depend on the build.
 
   C44  every v1.44 per-shot file of the NN_axi sessions and NN_live runs 1 and 2 indexes test rows that exist,
        with labels equal to the test split's, each row once per file set; the scored rows' content shares nothing

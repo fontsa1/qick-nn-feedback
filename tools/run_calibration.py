@@ -3,9 +3,9 @@ Two-pass k/c calibration of the replay channel. Run after loading any bitstream,
 it writes calibration/k.npy and calibration/c.npy, which every acquisition script predistorts with.
 
 The pair is stored per board as calib/k_<host>.npy / calib/c_<host>.npy and copied to calibration/k.npy /
-calibration/c.npy, with calib/ACTIVE recording the owner. QICK_NS_HOST picks the board. The two boards differ by
-about 119 degrees in arg(k), so one board's coefficients on the other score ~31% instead of ~94%; switch boards
-without recalibrating with `board_tools/calib.py activate <host>`.
+calibration/c.npy, with calib/ACTIVE recording the owner. QICK_NS_HOST picks the board. The boards differ in arg(k), by
+an amount that changes with each bitstream load, and one board's coefficients on the other lower its fidelity with no
+error (see `board_tools/calib.py`); switch boards without recalibrating with `board_tools/calib.py activate <host>`.
 
 Pass 1 plays the uncalibrated reference envelope (X_2_padded_11k) and fits (k, c); pass 2 predistorts x_50k with
 them and records the result (acquired_dataset.npy). Uses trigger pin 0 + acquire_decimated() only (plus the NN

@@ -1,9 +1,11 @@
 # Runs bdedit_v1.43.tcl with retries. Vivado 2023.1 intermittently fails to read one of its own Tcl files
 # ("couldn't read file ...: No error") and leaves the BD half-updated, so each attempt starts from the pre-edit
 # backups. Stops at the first attempt that prints BDEDIT_COMPLETE_v1.43.
-$top = 'C:\qick_projects\top'
+# Set QICK_V143_DIR to the v1.43 Vivado project folder and VIVADO_BIN to the bin folder of Vivado 2023.1.
+if (-not $env:QICK_V143_DIR -or -not $env:VIVADO_BIN) { throw 'set QICK_V143_DIR and VIVADO_BIN' }
+$top = $env:QICK_V143_DIR
 Set-Location $top
-$v = 'C:\embedded-software\Vivado\2023.1\bin\vivado.bat'
+$v = Join-Path $env:VIVADO_BIN 'vivado.bat'
 for ($a = 1; $a -le 4; $a++) {
     Copy-Item -Force 'bd_backups\OG_build_pre_v1.43.bd' 'top.srcs\sources_1\bd\OG_build\OG_build.bd'
     Copy-Item -Force 'top_pre_v1.43.xpr' 'top.xpr'

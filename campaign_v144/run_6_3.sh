@@ -2,7 +2,7 @@
 # Main data campaign on v1.44, one board per process, boards as loaded (no redeploy).
 #   bash campaign_v144/run_6_3.sh A|B
 # Order: calibrate + 20-shot in-loop smoke (stops the board's run unless 20/20 on the v1.44 banner), in-loop on the full
-# split, NN_live run 1, NN_live run 2 (halves swapped), NN_axi TLAST on the 20k set, Fig. 7 capture and sweep.
+# split, NN_live run 1, NN_live run 2 (halves swapped), NN_axi TLAST on the 20k set, Fig. 6 capture and sweep.
 # Recalibrated before each phase. Rerunning resumes: finished chunks are skipped, the in-loop run uses its checkpoint.
 # Watchdog: a log silent for 15 min has its python process tree killed, then a retry.
 set -u
@@ -15,7 +15,7 @@ DG=analysis_scripts/diagnostics; D=campaign_v144/final
 SILENCE=900
 mkdir -p $D/logs $D/calib $D/live $D/inloop $D/axi $D/fig7 $D/drift
 RLOG=$D/runner_$B.log
-export QICK_NS_HOST=$H QICK_LIVE_N=576
+export QICK_NS_HOST=$H QICK_LIVE_N=576 QICK_BANNER="$BANNER" QICK_FIG7_BANNER="$BANNER" QICK_FIG7_DIR=$D/fig7 QICK_TAG=v144
 say() { echo "$(date '+%F %T') $*" | tee -a "$RLOG"; }
 
 # watch <log> <cmd...>: run with the silence watchdog, append to the log, return the command's rc
@@ -112,7 +112,7 @@ for ((s = 0; s < 20000; s += 2000)); do
 done
 say "axi done"
 
-# ---- Fig. 7, then the drift check
+# ---- Fig. 6, then the drift check
 watch $D/logs/${B}_fig7_capture.log $PY -u $DG/box_probe_fig7.py --board $B; say "fig7 capture rc=$?"
 watch $D/logs/${B}_fig7_sweep.log $PY -u $DG/box_sweep_fig7.py --board $B; say "fig7 sweep rc=$?"
 say "RUNNER $B FINISHED"

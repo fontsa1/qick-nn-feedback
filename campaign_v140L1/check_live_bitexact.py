@@ -8,6 +8,9 @@ NN_live.h). This checks, on the chip's own input:
      the same window;
   3. decision bit == (logit >= 1/64), the rule the kernel implements.
 A routed timing failure inside NN_live would show up as mismatches here.
+
+The defaults are an earlier build's 770-sample network on the FIR path. For the deployed v1.44 NN_live (boxcar path,
+576 samples), pass --box.
 """
 import os
 os.environ["KERAS_BACKEND"] = "tensorflow"

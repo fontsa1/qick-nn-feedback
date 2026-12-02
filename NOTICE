@@ -35,13 +35,17 @@ Third-party files in this repository
        apart from a header comment; for RTL simulation)
      campaign_v144/final/fig7/qick_readout_fir.coe   (the coefficients of QICK's readout FIR, commit 779dffa,
        unmodified; for Fig. 6)
-   The firmware build uses QICK's IP from a QICK checkout; it is not copied here.
+   The firmware build uses QICK's IP from a QICK checkout; it is not copied here. Two shipped files are derived from
+   QICK's qick_tprocv2_4x2_standard design (commit 779dffa):
+     firmware_v1.44/d_1.bd   (QICK's block design with our blocks added and six QICK blocks reconfigured)
+     firmware_v1.44/OG_build_v1.44.bit, .hwh   (the bitstream built from it, which contains QICK's IP)
 
 4. ml-quantum-readout (https://github.com/fastmachinelearning/ml-quantum-readout), the code of G. Di Guglielmo et
    al., "End-to-end workflow for machine-learning-based qubit readout with QICK and hls4ml" (arXiv:2501.14663).
-   neural_net4_tlast/firmware/NN_axi.cpp, NN_axi.h and NN_axi_test.cpp are derived from its NN_axi wrapper and test
-   bench (same interface pattern and loop structure; our changes are listed in the header of NN_axi.cpp). The network family of models/ and
-   analysis_scripts/acquisition/export_signed_domain_model.py follows its models.
+   neural_net4_tlast/firmware/NN_axi.cpp, NN_axi.h and neural_net4_tlast/NN_axi_test.cpp are derived from its NN_axi
+   wrapper and test bench (same interface pattern and loop structure; our changes are listed in the header of
+   NN_axi.cpp). The network family of models/ and analysis_scripts/acquisition/export_signed_domain_model.py follows
+   its models.
 
 Tool output
 

@@ -1,4 +1,4 @@
-"""Fig. 7b measured frequency response: image level vs image frequency, both readout paths.
+"""Fig. 6(b) measured frequency response: image level vs image frequency, both readout paths.
 
 A real tone at the readout frequency f, mixed with the readout DDS at f, gives a DC component and a -2f image of
 equal amplitude in the mixed stream (both come from the same real ADC signal, so the analog chain's response cancels
@@ -9,7 +9,7 @@ across 0-200 MHz.
   buffer 1) captured together on the same shots, with the boxcar at M = 1 (box-8 only) and M = 11 (deployed);
   3 shots of a 7 us plateau each. Raw traces saved; the image level is fitted offline.
 The boxcar cfg found at start is restored at exit. Refuses to run unless the firmware banner contains $QICK_FIG7_BANNER (default: v1.43's).
-Writes $QICK_FIG7_DIR/fig7_sweep_<board>_v143.npz (+ .json summary).
+Writes $QICK_FIG7_DIR/fig7_sweep_<board>_$QICK_TAG.npz and a .json summary; QICK_TAG defaults to v144.
 
 """
 import argparse

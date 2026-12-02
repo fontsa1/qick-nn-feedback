@@ -3,7 +3,7 @@
 #   ./run_tb_rb.sh <syn/verilog dir> <tag>
 set -e
 HLSV=$1; TAG=$2
-V=/c/embedded-software/Vivado/2023.1/bin
+V="${VIVADO_BIN:?set VIVADO_BIN to the bin folder of Vivado 2023.1}"
 QBUF=../../sim/buffer.sv
 rm -f *.dat; cp -f $HLSV/*.dat .
 cmd.exe //c "$(cygpath -w $V/xvlog.bat)" --sv tb_live.sv ../../orig/live_window_gate.v $QBUF $HLSV/*.v > xvlog_$TAG.txt 2>&1 || { echo XVLOG FAILED; exit 1; }

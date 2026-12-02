@@ -1,7 +1,7 @@
 #!/bin/sh
 # usage: run.sh <top> [-d DEFINE=..]... <files...>   (run from audit_fixes/RB_prep/sim)
 # xvlog -> xelab -> xsim, logs in logs/<top>[_<tag>]_{xvlog,xelab,xsim}.txt ; TAG env var optional
-V=/c/embedded-software/Vivado/2023.1/bin
+V="${VIVADO_BIN:?set VIVADO_BIN to the bin folder of Vivado 2023.1}"
 top=$1; shift
 tag=${TAG:+_$TAG}
 mkdir -p logs

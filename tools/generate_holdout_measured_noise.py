@@ -2,8 +2,10 @@
 Generate a synthetic holdout dataset (x_50k_heldout_measnoise) with the measured noise model: coloured noise
 shaped by the measured per-class PSD, including the per-shot common-mode offset (see tools/qubit_synth_lib.py).
 
-Fit pool: the last 100,000 shots of each class, disjoint from the first 400,000/class used to train the
-classifier, so the model that defines the test domain shares no rows with the classifier's training data.
+Superseded by tools/generate_synth_holdout_v2.py, and not for scoring: no number in the paper comes from this script.
+Its fit pool, the last 100,000 shots of each class (0528_X_all_{0,1}[400000:]), contains the real test shots, so the
+set it generates is not independent of the test split. generate_synth_holdout_v2.py imports this script's warm start
+and fits on a pool disjoint from both the test split and the training rows.
 
 ACCEPTANCE TEST: the generated set's matched-filter ceiling must land near
 the real data's d = 3.885 sigma / 95.65% (the white-noise generator produces

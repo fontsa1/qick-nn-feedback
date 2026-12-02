@@ -4,7 +4,7 @@ For each readout path the conditional pulse's slack is swept through the late cl
 decision (PASS1 = PASS0 = 1, stale blanks), so a shot with no returning pulse is a late decision. Per slack: shots played,
 the gate's late counter, and L_buf (window's last sample -> pulse 50% point at readout 0, the in-loop campaign's per-shot
 number). The earliest slack with every shot played is each path's operating limit; the difference of L_buf there is
-what the boxcar path saves in the whole loop (Fig. 7 measured the stream-level saving, 108.0 ns).
+what the boxcar path saves in the whole loop (Fig. 6 measured the stream-level saving, 108.0 ns).
   box  NN_live on the boxcar stream (sel = 1, nn_adv = 0.1135 us): the deployed configuration
   fir  NN_live on the stock FIR stream (sel = 0, nn_adv = 0): the stock path. NN_live was trained on the boxcar stream, so
        on this path only timing is meaningful (as in tproc_path_v143.py)

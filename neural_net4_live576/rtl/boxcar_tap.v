@@ -2,7 +2,8 @@
 //
 // The QICK readout (axis_dyn_readout_v1_0) mixes the ADC stream down (m0_axis: 8 complex samples per 552.96 MHz
 // clock, sample k in bits [32k+31:32k] as {Q[15:0], I[15:0]}) and decimates it by 8 through a 120-tap FIR
-// (m1_axis, ~121 ns). This block builds a second decimated stream from m0 without the FIR:
+// (m1_axis, ~121 ns of FIR core plus ~13 ns of tap group delay). This block builds a second decimated stream from
+// m0 without the FIR:
 //   box8  sum of the clock's 8 samples
 //   msum  moving sum of the last M box8 values, M = 1..16. M = 11 nulls the 2f mixing image at 100.5 MHz.
 //   out   round(msum / 2^shift), saturated to 16 bits, {Q, I} as m1_axis.

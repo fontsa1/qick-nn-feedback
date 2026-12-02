@@ -1,18 +1,18 @@
-"""The noise numbers of P77 / P195 recomputed from the source arrays with each
+"""The noise numbers of paper Sec. V and Appendix B recomputed from the source arrays with each
 candidate estimator, to show which estimator reproduces each printed number.
 
 Source arrays: 0528_X_train_0_770.npy / 0528_y_train_0_770.npy (repo root; read-only, memory-mapped).
 Pools:
-  P20  training rows 10,000:30,000 (fig2's ROWS)
+  P20  training rows 10,000:30,000 (the rows of Fig. 3, fig3_data_noise.py)
   R14  training rows 10,000:110,000, first 40,000 shots of each class (audit_fixes/R14/noise_model_table.py)
   CHR  char_real_readout_noise.py's block sample: 12 blocks of 5,000 spread over the file, first 1,200 shots of each
 Estimators (residual = shot - its class mean over the pool):
-  sigma   E1 single shot: s.d. over the 770 I samples of the first class-0 shot of P20 (make_fig2_data_noise.py:73)
+  sigma   E1 single shot: s.d. over the 770 I samples of the first class-0 shot of P20
           E2 pooled per-component s.d. of all residual I samples (P20), and Q
           E3 sqrt(mean per-sample variance) (R14 white_pred x sqrt(770)), per class and I/Q
           E4 complex residual s.d. |r| (char script's np.std of complex residuals) = sqrt(2) x per-component
   offset  O1 per class and quadrature: s.d. over shots of the trace mean / sqrt(mean per-sample var / 770) (R14)
-          O2 pooled over classes, per quadrature: s.d. of the trace mean / (pooled residual s.d. / sqrt(770)) (agent 4)
+          O2 pooled over classes, per quadrature: s.d. of the trace mean / (pooled residual s.d. / sqrt(770))
           O3 complex, pooled: s.d. of |complex trace mean|-style offset as in qubit_synth_lib's note
              (sigma_complex*sqrt(PSD0/n) vs measured offset std): measured complex offset s.d. / (sigma_complex/sqrt(770))
   kurtosis K1 pooled I and Q residuals over P20 (scipy, Fisher, biased); K2 per class; K3 the char script's

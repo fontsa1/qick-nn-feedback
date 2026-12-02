@@ -33,7 +33,7 @@
 //   1  windows          2  passed          3  blanked          4  stale          5  decisions received
 //   6  window open - decision arrival, cycles (signed; 0x7FFFFFFF if stale)
 //   7  marker rise -> first sample with |x| > NZ_THR at the gate input, cycles (0xFFFFFFFF if none),
-//      excluding the marker synchronizer's 2 cycles
+//      excluding the 3 marker flops ahead of t_mk (synchronizer and edge detect)
 //   8  decision [31:0]     9  decision [63:32]
 //   10 flags: [0] passed [1] stale [2] decision bit [3] enabled [4] a decision with the wrong shot field
 //      arrived in this shot; build parameters [8] EARLY_BLANK [9] SHOT_BIND [10] FAIL_SAFE [11] CFG_SAFE

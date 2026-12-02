@@ -13,7 +13,7 @@ REF_DIR, REF_TAG = Path(os.environ.get("V144_BUILD_DIR", "v144_build")), "v1.43"
 COLS = ["lut", "logic_lut", "lutram", "srl", "ff", "ramb36", "ramb18", "uram", "dsp"]
 sys.path.insert(0, str(ROOT / "firmware_v1.44" / "reports"))
 import vivado_reports  # noqa: E402
-T3 = vivado_reports.table3_reference()   # the v1.44 numbers of the paper's Table III, from the routed reports
+T3 = vivado_reports.table3_reference()   # the v1.44 numbers of the paper's Table 3, from the routed reports
 LOOP = ["boxcar_tap_0", "dac_gate_0", "live_gate_0", "live_res_cdc_0", "live_res_cdc_1", "trig_sync_0"]
 
 

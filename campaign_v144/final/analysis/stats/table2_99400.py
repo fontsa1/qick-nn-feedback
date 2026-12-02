@@ -1,11 +1,11 @@
-"""Table II on the replayed test split: every classifier scored per board on the same 99,400 replayed shots.
+"""Table 2 on the replayed test split: every classifier scored per board on the same 99,400 replayed shots.
 
 The v1.44 NN_live campaign stored, for every replayed test row on both boards, the FIR stream ('fir') next to NN_live's
 decision. NN_live, NN_axi's bit-accurate model and LDA on those shots are in t2346_paired.json (fidelity.all.<board>:
 nn, axi770, fir770L). This script adds the matched filter on the same shots and collects all four per board.
 
   Matched filter  linear_v144.py recipe (a) with N = 200,000: rows [0, 200k) of 0528_X_train_0_770 through (k2, c2) and
-                  hw_raw_transform, w = mu1 - mu0, threshold chosen on the training scores (Table II's earlier matched
+                  hw_raw_transform, w = mu1 - mu0, threshold chosen on the training scores (Table 2's earlier matched
                   filter, 95.33% on board A's 19,400 rows of the NN_axi replay).
   Check           on board A rows 0-19,999 (map rows excluded) the matched filter here is compared with linear_v144's
                   lb_mf_200000 on the NN_axi replay of the same rows (a different replay session).

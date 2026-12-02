@@ -1,8 +1,8 @@
-# Build 2 timing remedy (copy of tproc245/b1_remedy_physopt.tcl, T changed), step 1 (the project's standard post-route remedies and the
-# build flow's own directives): from v1.44t245_routed.dcp, up to 3 rounds of
+# Build 2 timing remedy, step 1 (the project's standard post-route remedies and the build flow's own directives): from
+# ${T}_routed.dcp (T below), up to 3 rounds of
 #   phys_opt_design -directive AggressiveExplore ; route_design -directive Default -tns_cleanup
-# stopping as soon as WNS >= 0 or a round does not improve. Writes v1.44t245r_* files next to the originals and, only if
-# setup and hold are met, OG_build_v1.44t245r.bit (+ the unchanged .hwh copied under the same stem).
+# stopping as soon as WNS >= 0 or a round does not improve. Writes ${T}r_* files next to the originals and, only if
+# setup and hold are met, OG_build_${T}r.bit (+ the unchanged .hwh copied under the same stem).
 # Run from the build folder ($QICK_WORK/b2):  vivado -mode batch -source <this> -log remedy1.log
 set_param general.maxThreads 6
 set T v1.44lda

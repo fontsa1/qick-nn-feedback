@@ -174,7 +174,7 @@ tryrun slack_hist {
     close $f
 }
 
-# ---------------- methodology (slow) and utilization (Table III)
+# ---------------- methodology (slow) and utilization (Table 3)
 tryrun utilization {
     report_utilization -file $R/v144_utilization.rpt
     report_utilization -hierarchical -hierarchical_depth 3 -file $R/v144_util_hier_d3.rpt

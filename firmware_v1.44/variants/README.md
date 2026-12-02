@@ -1,6 +1,6 @@
 # `firmware_v1.44/variants/`: two variant builds of v1.44
 
-Each build changes one thing from v1.44. Both ran on both boards on 2026-11-18. The paper uses them in Sec. IX: the
+Each build changes one thing from v1.44, and both ran on both boards. The paper uses them in Sec. IX: the
 tProc routes at QICK's stock core clock, and an LDA core in NN_live's place as a control.
 
 | | `tproc245/` (v1.44t245) | `lda_gate/` (v1.44lda) |
@@ -12,8 +12,9 @@ tProc routes at QICK's stock core clock, and an LDA core in NN_live's place as a
 
 - **Results:** `RESULTS_BOARD_2026-11-18.md` summarizes the board runs, including the full-split pulse-gain arms. Those
   arms are in `campaign_v144/final/inloop/arms/`.
-- **Building:** `REPORT.md` covers the builds, the timing and the post-route remedies. Each build's summary (per-clock
-  timing, bus skew, utilization) is written by `summarize_build.py`.
+- **Results per build:** `REPORT.md` covers what each build changes, its timing and utilization, the LDA model and
+  its fixed-point form, and the board results. Each build's summary (per-clock timing, bus skew, utilization) is
+  written by `summarize_build.py`.
 - **Scripts:** the build scripts (`build_*.tcl`, `nnqick_*.tcl`, `hls*/project.tcl`), the LDA model and its quantized
   weights (`lda_model.py`, `lda_fit_quant.py`), its C-simulation score (`lda_csim_score.py`), its RTL simulation
   (`rtl_sim/`) and the board runners (`run_board_b*.sh`, `board_queue.sh`).

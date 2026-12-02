@@ -2,6 +2,10 @@
 Written per paragraph, so an exemption cannot quietly cover the same number somewhere else. Numbers not listed stay UNCLASSED in
 check_paper_v144.py. Class 'open' means it needs a person: it is listed so that it is visible, and the checker reports it separately.
 
+It wrote the first version of the file, keyed to an earlier paragraph numbering of the paper. The file has been kept by
+hand since, as the text changed; running this script replaces it with that first version, which no longer matches the
+paper.
+
   python campaign_v144/final/analysis/make_v144_exempt.py
 """
 import csv

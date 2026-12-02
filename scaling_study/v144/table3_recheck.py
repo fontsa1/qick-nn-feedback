@@ -1,4 +1,4 @@
-"""Table III recheck: recompute every Table III resource number from the utilization
+"""Table 3 recheck: recompute every Table 3 resource number from the utilization
 reports regenerated here from the v1.44 routed checkpoint (reports/v144_utilization.rpt, reports/v144_util_hier_d3.rpt)
 and compare with the paper's numbers, computed from the routed reports (vivado_reports.table3_reference()).
 Read-only on the repo; writes only next to this script.
@@ -39,7 +39,7 @@ for k in ("lut", "ff", "bram", "dsp"):
         cmp(f"total.{k}.{f}", tot[k][f], ref["totals"][k][f])
 cmp("device", tot["device"], ref["totals"]["device"])
 
-# printed Table III cells
+# printed Table 3 cells
 L = ref["totals"]["lut"]["avail"]
 printed = {
     "NN_live LUT 1,343 / 0.3% / FF 1,221 / DSP 4 / BRAM 0.5": (blk["NN_live_0"]["lut"], round(100 * blk["NN_live_0"]["lut"] / L, 1),

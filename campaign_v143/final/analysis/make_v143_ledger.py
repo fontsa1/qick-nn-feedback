@@ -30,7 +30,7 @@ from r3_stats import fstats, paired, calmask  # noqa: E402
 MD = Path("paper_notes/V143_RESULTS.md")
 JS = Path("campaign_v143/final/analysis/v143_results.json")
 BANNER = "Nov  4 23:39:37"
-BIT = Path("C:/qick_projects/top/OG_build_v1.43.bit")
+BIT = Path(os.environ.get("QICK_V143_DIR", "set QICK_V143_DIR to the v1.43 Vivado project folder")) / "OG_build_v1.43.bit"
 BIT_SHA = "fe52e168296bd1b05b6e1ec052a028713d5e44c8dc2a662e3f14beac24f87bcd"
 BUILT = datetime(2026, 11, 4, 23, 39, 37).timestamp()
 D = "campaign_v143/final/"

@@ -3,6 +3,7 @@ and the emulator's fidelity. Also writes the replayed 20,000 traces per board (g
 
 Writes campaign_v144/final/analysis/axi_emu_v144.json and replay20k_{A,B}.npy.
 """
+import tempfile
 import glob
 import json
 import os
@@ -23,7 +24,7 @@ from r3_stats import fstats, paired, calmask  # noqa: E402
 
 D = "campaign_v144/final/"
 M = "models/model_v140_200k_seed20260904.h5"
-hm = F.fixed_point_model(load_qmodel(M, compile=False), Path(os.environ["TEMP"]) / "hls4ml_fixed_point_emulator" / Path(M).stem)
+hm = F.fixed_point_model(load_qmodel(M, compile=False), Path(tempfile.gettempdir()) / "hls4ml_fixed_point_emulator" / Path(M).stem)
 res = {}
 for b in "AB":
     fs = sorted(glob.glob(f"{D}axi/{b}_axi_*.npz"), key=lambda f: int(re.findall(r"_axi_(\d+)\.npz", f)[0]))

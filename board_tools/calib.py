@@ -1,14 +1,22 @@
 """Board-scoped storage for the loopback predistortion coefficients (k, c).
 
-The two RFSoCs differ by about 119 degrees in the phase of `k`, and running one board with the other's
-coefficients scores ~31% instead of ~94%, with no error anywhere. So the coefficients are stored per board.
+The phase of `k` differs between the two RFSoCs and between bitstream loads, and nothing reports an error when one
+board runs on the other's coefficients. In the v1.44 swap session the boards differed by 21.5 degrees, and board B
+scored 95.68% on board A's coefficients against 96.25% on its own; a phase error of 119 degrees scores 28% (the
+phase sweep of paper Fig. 2(a), `campaign_v144/final/analysis/fig4_lags.log`). So the coefficients are stored per
+board.
 
 DESIGN. The coefficients live in `calib/k_<host>.npy` / `calib/c_<host>.npy`,
 one pair per board. `calibration/k.npy` / `calibration/c.npy` hold the *active* pair, for the scripts that load
 them by name;
 `calib/ACTIVE` records which host those two files currently hold. Any script
 that goes through `load_kc()` is checked against that record and will refuse to
-run on the wrong board rather than return a number that scores 31%.
+run on the wrong board rather than return a wrong fidelity.
+
+The repository ships no `calib/` store. Until `tools/run_calibration.py` has run on a board, `load_kc()` falls back
+to `calibration/k.npy` / `calibration/c.npy` with a warning and cannot check which board they belong to. The shipped
+pair is board B's, from its second v1.44 cold start (`campaign_v144/final/latency/cold/B_c2.calib.log`,
+arg(k) = -61.30 deg); recalibrate on your own board before any acquisition.
 
 USAGE
 
@@ -108,9 +116,8 @@ def load_kc(host=None, strict=True):
                     f"[calib] REFUSING TO RUN: this process targets {h} "
                     f"({KNOWN.get(h, 'unknown board')}) but the root calibration/k.npy/c.npy "
                     f"hold {act or 'an unrecorded board'}. Scripts that load "
-                    f"calibration/k.npy by name would use the wrong coefficients -- the "
-                    f"two boards differ by 119 degrees in phase, which scores "
-                    f"31% instead of 94%. Fix with:\n"
+                    f"calibration/k.npy by name would use the wrong coefficients, and "
+                    f"a wrong phase lowers the fidelity with no error. Fix with:\n"
                     f"    python board_tools/calib.py activate {h}")
             print(f"[calib] WARNING: root calibration/k.npy/c.npy hold {act}, not {h}")
         return k, c

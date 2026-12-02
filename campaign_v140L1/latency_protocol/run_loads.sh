@@ -2,7 +2,7 @@
 # Load-to-load latency study: 100 + 40 shots per bitstream load, plus a sensitivity run on each board's first load.
 # Boards alternate so load order is not tied to time.  usage: run_loads.sh <outdir> <label> [<label> ...]
 cd "${REPO_ROOT:-.}"
-PY="${PYTHON:-python}"; D=analysis_scripts/diagnostics; TOP=C:/qick_projects/top; V43="Nov  4 23:39:37"   # set PYTHON to your environment's interpreter, e.g. PYTHON=.venv/bin/python
+PY="${PYTHON:-python}"; D=analysis_scripts/diagnostics; TOP="${QICK_V143_DIR:?set QICK_V143_DIR to the folder with OG_build_v1.43.bit and .hwh}"; V43="Nov  4 23:39:37"   # set PYTHON to your environment's interpreter, e.g. PYTHON=.venv/bin/python
 O=$1; shift; mkdir -p $O
 export QICK_LIVE_N=576
 one() { # one <board> <host> <label> [--sensitivity]

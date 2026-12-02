@@ -1,4 +1,4 @@
-"""Real-only vs synthetic-only vs combined training (Fig. 12).
+"""Real-only vs synthetic-only vs combined training.
 
 All arms use the deployed recipe exactly (export_signed_domain_model.py): the
 ternary 1540 -> 4 -> 1 network, the label-free domain map (k2, c2) applied to

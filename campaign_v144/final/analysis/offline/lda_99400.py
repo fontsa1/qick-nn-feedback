@@ -1,6 +1,6 @@
 """LDA at the headline's n, paired with NN_live on the same shots.
 
-The paper's LDA numbers (Table II, P100, P178, P186) are scored on 19,400 rows of the 20k NN_axi replay (FIR stream).
+The paper's LDA numbers (Table 2) are scored on 19,400 rows of the 20k NN_axi replay (FIR stream).
 The v1.44 NN_live campaign stored, for every replayed row on both boards, the FIR stream ('fir') and the boxcar stream
 NN_live classified ('box'), plus NN_live's decision (live_rec[:, 7]). So LDA can be scored on exactly the shots the
 95.60% headline uses, and paired with NN_live shot by shot (exact McNemar).

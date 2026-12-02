@@ -3,7 +3,10 @@
 # 30 min with no write anywhere -> kill this build's process tree and relaunch. Vivado exiting without BUILD_COMPLETE_v1.43 -> relaunch. At most 3 attempts.
 # Events go to supervise_v1.43_status.log, one line each.
 $ErrorActionPreference = 'Continue'
-$top = 'C:\qick_projects\top'
+# Set QICK_V143_DIR to the v1.43 Vivado project folder and VIVADO_BIN to the bin folder of Vivado 2023.1.
+if (-not $env:QICK_V143_DIR -or -not $env:VIVADO_BIN) { throw 'set QICK_V143_DIR and VIVADO_BIN' }
+$top = $env:QICK_V143_DIR
+$vivado = Join-Path $env:VIVADO_BIN 'vivado.bat'
 $status = Join-Path $top 'supervise_v1.43_status.log'
 $maxAttempts = 3
 $silenceLimit = [TimeSpan]::FromMinutes(30)
@@ -31,7 +34,7 @@ function Newest-Write($since) {
 Log "SUPERVISOR start (pid $PID), max $maxAttempts attempts, silence limit 30 min"
 for ($a = 1; $a -le $maxAttempts; $a++) {
     $out = "build_v1.43_stdout_a$a.log"
-    $cmd = "cd /d $top && C:\embedded-software\Vivado\2023.1\bin\vivado.bat -mode batch -source build_v1.43.tcl -log build_v1.43_a$a.log -journal build_v1.43_a$a.jou > $out 2>&1"
+    $cmd = "cd /d $top && $vivado -mode batch -source build_v1.43.tcl -log build_v1.43_a$a.log -journal build_v1.43_a$a.jou > $out 2>&1"
     $p = Start-Process -FilePath cmd.exe -ArgumentList '/c', $cmd -WorkingDirectory $top -WindowStyle Hidden -PassThru
     $t0 = Get-Date
     Log "ATTEMPT $a launched (cmd pid $($p.Id)), stdout $out"

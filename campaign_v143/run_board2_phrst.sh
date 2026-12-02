@@ -3,7 +3,7 @@
 # load, before any phase reset.
 set -u
 cd "$(dirname "$0")/.."
-PY="${PYTHON:-python}"; DG=analysis_scripts/diagnostics; D=campaign_v143/final/board2; TOP=C:/qick_projects/top; V43="Nov  4 23:39:37"   # set PYTHON to your environment's interpreter, e.g. PYTHON=.venv/bin/python
+PY="${PYTHON:-python}"; DG=analysis_scripts/diagnostics; D=campaign_v143/final/board2; TOP="${QICK_V143_DIR:?set QICK_V143_DIR to the folder with OG_build_v1.43.bit and .hwh}"; V43="Nov  4 23:39:37"   # set PYTHON to your environment's interpreter, e.g. PYTHON=.venv/bin/python
 export QICK_NS_HOST=10.1.9.26 QICK_LIVE_N=576
 rm -f $D/A_phrst_probe_v143.json
 for L in 0 1 2 3; do

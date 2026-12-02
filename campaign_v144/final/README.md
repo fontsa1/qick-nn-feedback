@@ -12,7 +12,10 @@ draft's figure numbers. In the paper they are Fig. 6 and Fig. 7(b).
   step and its return code, the two board runners' logs, and the empty end marker.
 - **`tests/`**: the checks each board ran right after loading, each a `.json` result and its `.log`.
   - **Load and calibration:** `*_load.*` (deploy, server restart and banner check) and `*_calib.log`.
-  - **QICK's functional suite:** `*_functional`.
+  - **QICK's functional suite:** `*_functional`. `B_functional_stock_r27.json` is the same suite on QICK's unmodified
+    prebuilt firmware (tProc v2 revision 27) on board B: its DDR4 tests (T16, T20b) fail there too. Its T00 fails
+    only because that firmware's tProc clocks (204.8 / 614.4 MHz) differ from the v1.44 values the test expects
+    (200 / 491.52 MHz).
   - **The fault tests of Appendix C:** the wrong-shot binding test (`*_binding_fault`) and the gate held in reset or
     disabled (`*_fail_safe`).
   - **The tProc path check:** `*_tproc_decision`, 400 shots.
@@ -64,8 +67,7 @@ draft's figure numbers. In the paper they are Fig. 6 and Fig. 7(b).
   - **Subfolders:** the synthetic-data arms (`r9/`) and the architecture sweep on replayed shots (`arch/`).
   - **The number check:** the results ledger (`make_v144_ledger.py`, `v144_results.json`), the exemptions
     (`make_v144_exempt.py`) and the check of every number in the paper (`check_paper_v144.py`).
-  - **Logs:** the runs that regenerated the figures and tables (`regen_figs.log`, `regen_tabs.log`) and
-    `run_analyses.log`.
+  - **Log:** `run_analyses.log`.
 
 
 ## Measurements and checks added after the main campaign
@@ -93,10 +95,10 @@ script's docstring gives its question and the command that ran it. File names st
   - `keras_vs_hls4ml.py`: floating-point against fixed-point decisions.
 - **`analysis/stats/`**: the paired statistics behind the paper's comparisons. Run them in this order:
   `emulate_live_captures.py`, `t1_holm.py`, `t2346_paired.py`, `t4_find_axi.py`, `t5_estimators.py`,
-  `report_tables.py`, `holm_printed.py`, `holm_pass11.py`.
-  - `holm_pass11.py` applies the Holm correction over every p-value the paper prints (51 tests); `holm_printed.py`
-    is the same count over the 44 printed before the last text pass.
-  - `holm_pass*.json` are the recounts after each text pass.
+  `report_tables.py`, `holm_printed.py`, `holm_pass11.py`, `holm_pass18.py`, `holm_pass25.py`, `holm_pass29.py`.
+  - `holm_pass29.py` applies the Holm correction over the 47 p-values the paper prints (`holm_pass29.json`: 20 stay
+    below 0.05). `holm_pass11.py` starts from the shipped `holm_pass9b.json`, and each later `holm_pass*.py` from
+    the one before; `holm_printed.py` is a separate count.
 - **`analysis/protocol/`**: the boxcar domain map refit on training rows, scored per board
   (`task2_trainrow_map_perboard.py`, then `task2_summarize.py`). `logs/` holds the leakage audit's run
   (`tools/verify_no_leakage.py`, 29 checks) and its D3 self-test.

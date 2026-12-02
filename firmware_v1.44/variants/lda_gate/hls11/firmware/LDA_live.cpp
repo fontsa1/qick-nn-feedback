@@ -31,7 +31,8 @@ void LDA_live(live_stream_t &in, ap_uint<64> *res_o, ap_uint<32> out[OUT_WORDS])
     #pragma HLS INTERFACE ap_vld port=res_o
     #pragma HLS INTERFACE bram port=out storage_type=ram_1p
 
-    // 1.1: ROM in block RAM with its output register (1.0: LUTRAM, latency 1; its 576-deep decode missed 1.808 ns by 65 ps in the routed build)
+    // 1.1: ROM in block RAM with its output register (1.0: LUTRAM, latency 1; its 576-deep decode missed 1.808 ns by
+    // 65 ps in the routed build)
     #pragma HLS BIND_STORAGE variable=LROM type=rom_1p impl=bram latency=2
 
     static ap_uint<32> shots = 0;

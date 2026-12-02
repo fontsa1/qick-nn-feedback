@@ -19,7 +19,7 @@ HLSConfig:
         weight: int<2>
       Trace: true
       accum_t: ap_fixed<48,32>
-    q_dense_1_alpha:
+    q_dense_1_alpha:      # generates no layer (NN.cpp has none for it)
       Precision: auto
     q_dense_1_linear:
       Precision:
@@ -32,8 +32,8 @@ HLSConfig:
         weight: int<2>
       Trace: true
       accum_t: ap_fixed<32,16>
-    q_output_alpha:
-      Precision: auto
+    q_output_alpha:       # layer10 (normalize) in NN.cpp; its result type is the logit, q_output_alpha_result_t
+      Precision: auto       # resolves to the model default ap_fixed<16,6>; defines.h line 33 makes it saturate
     q_output_linear:
       Precision:
         result: ap_fixed<32,16>
@@ -58,8 +58,8 @@ InputData: null
 InputShapes:
   input_1:
   - 1152
-KerasModel: !keras_model 'C:\hls4ml_projects\hls4ml_qubit_prj_w576_box_20261013_063423/keras_model.keras'
-OutputDir: C:\hls4ml_projects\hls4ml_qubit_prj_w576_box_20261013_063423
+KerasModel: !keras_model 'models/model_signed_domain_seed20260901_w576_box.h5'   # converted from a copy of this model
+OutputDir: neural_net4_live576s   # the generated firmware/ is copied here
 OutputPredictions: null
 OutputShapes:
   layer8_out:

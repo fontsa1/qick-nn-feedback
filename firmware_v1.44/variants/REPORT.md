@@ -4,7 +4,7 @@ Each variant changes one thing from v1.44. Build 1 runs the tProc core at QICK's
 LDA core in NN_live's place; build 2b is the one run on the boards and used in the paper (Sec. IX-E). The paper gives
 build 1's board numbers for scale only (Appendix C), because the build misses setup timing.
 
-- **Board runs:** `RESULTS_BOARD_2026-11-18.md`, with the per-shot outputs under each build's `board/`.
+- **Board runs:** `RESULTS_BOARD.md`, with the per-shot outputs under each build's `board/`.
 - **Per-build detail:** per-clock timing, bus skew, utilization and sign-off lines are in `tproc245/build1_summary.md`
   and `lda_gate/build2_summary.md`, written by `summarize_build.py`; the routed reports are in each build's
   `reports/`. Block-design diffs are in each build's `bd_diff_vs_v144.md`; the LDA HLS results are in
@@ -91,7 +91,7 @@ reports are `tproc245/reports/v1.44t245r_routed_timing.rpt` and `lda_gate/report
   (`lda_gate/reports/v1.44lda11_routed_timing.rpt`).
 - **Utilization:** the core uses 361 LUT, 1.5 block-RAM tiles (one RAMB36 and one RAMB18) and 2 DSP
   (`lda_gate/reports/v1.44lda11_routed_util_hier.rpt`), against NN_live's 1,343 LUT and 0.5 tiles.
-- **Board results** (`RESULTS_BOARD_2026-11-18.md`):
+- **Board results** (`RESULTS_BOARD.md`):
   - bit-exact against `lda_model.py` (D, logit and decision) on all 100,000 shots, 50,000 per board;
   - 95.54% on the headline mosaic against NN_live's 95.60% on the same traces (+0.063 points, p = 0.093);
   - gate loop L_50 173.62 ns on board A and 173.66 ns on board B (one load each), with the result 9 cycles after the

@@ -11,6 +11,9 @@ Each number gets one verdict, in this order:
 A build name other than v1.44 is reported separately. Limits: it reads text only (the numbers inside figure and table
 images have to be checked through their generators), and a number can match the ledger by chance.
 
+The draft dump is not part of the repository: make one from the paper's text, one paragraph per line, P<n>|<text>.
+
+  python campaign_v144/final/analysis/check_paper_v144.py <draft dump.txt> [--all]
 """
 import csv
 import json
@@ -47,6 +50,7 @@ for f in ("campaign_v140L1/v141_100k_stats.json", "campaign_v140L1/v141_100k_swa
         print(f"warning: {f} not found; STALE matches against it are disabled", file=sys.stderr)
         continue
     collect(json.load(open(ROOT / f, encoding="utf-8")), OLD)
+# headline values of the v1.40/v1.41 campaigns that the summaries above do not hold
 for v in ("95.53", "95.51", "1352", "137484", "197433", "0.213", "291", "107.8", "45.6", "0.78", "0.715"):
     OLD.add(v)
 # small round values are not evidence of anything
@@ -67,8 +71,8 @@ for ln in open(sys.argv[1], encoding="utf-8"):
     m = re.match(r"P(\d+)\|(.*)", ln.rstrip("\n"))
     if m and not re.match(r"\[\d+\] ", m[2]):
         paras.append((int(m[1]), m[2]))
-if paras and any(t == "References" for _, t in paras):
-    stop = next(n for n, t in paras if t == "References")
+if paras and any(t.strip().lower() == "references" for _, t in paras):
+    stop = next(n for n, t in paras if t.strip().lower() == "references")
     paras = [(n, t) for n, t in paras if n < stop]
 
 count = Counter(); lines = {"STALE": [], "UNCLASSED": [], "v1.44": [], "OPEN": []}

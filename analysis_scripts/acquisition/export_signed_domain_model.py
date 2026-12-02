@@ -4,7 +4,8 @@ loopback-domain-calibrated training set, in the signed ADC domain.
 
 hw_raw_transform reads each int16 sample as signed, multiplied by scaling_factor, as NN_axi's LOAD_L and NN_live do;
 the firmware encoding and this transform must agree. Measured offline on 0528_X_train_0_770_loopback_calibrated.npy
-[:20000] (3 seeds each): unsigned reading 92.35%, signed 94.42%, linear ceiling on the same data 96.07%.
+[:20000] (3 seeds each; a development check, not a paper number, with no shipped log): unsigned reading 92.35%,
+signed 94.42%, linear ceiling on the same data 96.07%.
 
 The training set uses the label-free global domain map. Training runs several seeds and keeps the lowest val_loss,
 computed on the held-out 20% of the training pool (no test or acquired shot is used). Seed-to-seed spread on the
@@ -23,7 +24,7 @@ after the batch norm; L2 (1e-3) on the batch-norm gamma/beta and on the output l
 calibrated loopback-domain data instead of [100, 500) of the raw traces; at most 200,000 training rows instead of
 900,000; validation on 20% of a seeded shuffle instead of the last 5%; batch size 32 instead of 256; early-stopping
 patience 5 instead of 10; 5-seed selection by val_loss instead of seed 32. Unchanged: the ternary quantizers on kernel
-and bias, Adam at 1e-3, binary cross-entropy, at most 50 epochs, restore_best_weights. His exact configuration,
+and bias, Adam at 1e-3, binary cross-entropy, at most 50 epochs, restore_best_weights. The reference configuration,
 retrained as released, is in audit_fixes/R5/train_exact.py.
 """
 import os

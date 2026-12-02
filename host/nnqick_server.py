@@ -90,41 +90,41 @@ _qickip.QickMetadata.trace_bus = _box_trace_bus
 print("boxcar_tap patch applied: QickMetadata.trace_bus aliases boxcar_tap_0 to the stock readout ports")
 # --- end boxcar_tap tracer patch ---
 # --- rf_tap / trig_sync tracer patch: rf_tap_0 and trig_sync_0 are invisible to QICK.
-_L9_BUS_OUT = {('rf_tap_0', 'm_axis'): ['usp_rf_data_converter_0', 'm00_axis']}
-_L9_BUS_FWD = {('rf_tap_0', 's_axis'): ['axis_register_slice_2', 'S_AXIS']}
-_l9_prev_trace_bus = _qickip.QickMetadata.trace_bus
-_l9_prev_trace_sig = _qickip.QickMetadata.trace_sig
+_RFTAP_BUS_OUT = {('rf_tap_0', 'm_axis'): ['usp_rf_data_converter_0', 'm00_axis']}
+_RFTAP_BUS_FWD = {('rf_tap_0', 's_axis'): ['axis_register_slice_2', 'S_AXIS']}
+_rftap_prev_trace_bus = _qickip.QickMetadata.trace_bus
+_rftap_prev_trace_sig = _qickip.QickMetadata.trace_sig
 
-def _l9_trace_bus(self, blockname, portname):
-    r = _l9_prev_trace_bus(self, blockname, portname)
+def _rftap_trace_bus(self, blockname, portname):
+    r = _rftap_prev_trace_bus(self, blockname, portname)
     if 'rf_tap_0' not in self.modinfo:
         return r
     out = []
     for x in r:
-        if len(x) == 2 and tuple(x) in _L9_BUS_OUT and blockname != 'usp_rf_data_converter_0':
-            out.append(list(_L9_BUS_OUT[tuple(x)]))
-        elif len(x) == 2 and tuple(x) in _L9_BUS_FWD and blockname == 'usp_rf_data_converter_0':
-            out.append(list(_L9_BUS_FWD[tuple(x)]))
+        if len(x) == 2 and tuple(x) in _RFTAP_BUS_OUT and blockname != 'usp_rf_data_converter_0':
+            out.append(list(_RFTAP_BUS_OUT[tuple(x)]))
+        elif len(x) == 2 and tuple(x) in _RFTAP_BUS_FWD and blockname == 'usp_rf_data_converter_0':
+            out.append(list(_RFTAP_BUS_FWD[tuple(x)]))
         else:
             out.append(x)
     return out
 
-def _l9_trace_sig(self, blockname, portname):
-    r = _l9_prev_trace_sig(self, blockname, portname)
+def _rftap_trace_sig(self, blockname, portname):
+    r = _rftap_prev_trace_sig(self, blockname, portname)
     if 'trig_sync_0' not in self.modinfo or blockname == 'trig_sync_0':
         return r
     out = []
     for x in r:
         if len(x) == 2 and x[0] == 'trig_sync_0' and x[1] == 'trig_out':
-            src = [y for y in _l9_prev_trace_sig(self, 'trig_sync_0', 'trig_in')
+            src = [y for y in _rftap_prev_trace_sig(self, 'trig_sync_0', 'trig_in')
                    if len(y) == 2 and y[0].startswith('qick_processor')]
             out.extend(src)
         else:
             out.append(x)
     return out
 
-_qickip.QickMetadata.trace_bus = _l9_trace_bus
-_qickip.QickMetadata.trace_sig = _l9_trace_sig
+_qickip.QickMetadata.trace_bus = _rftap_trace_bus
+_qickip.QickMetadata.trace_sig = _rftap_trace_sig
 print("rf_tap/trig_sync patch applied: rf_tap_0 and trig_sync_0 aliased for QickMetadata tracing")
 # --- end rf_tap / trig_sync tracer patch ---
 

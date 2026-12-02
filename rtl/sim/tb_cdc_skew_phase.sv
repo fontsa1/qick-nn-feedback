@@ -1,7 +1,7 @@
-// tb_cdc_skew: live_res_cdc_skew with SKEW_PS of extra delay on the data bits (TOG_PS on the toggle); counts
+// tb_cdc_skew_phase: live_res_cdc_skew with SKEW_PS of extra delay on the data bits (TOG_PS on the toggle); counts
 // corrupted results out of N at destination period M_PS. Finds the data-vs-toggle skew the crossing tolerates.
 `timescale 1ps / 1ps
-module tb_cdc_skew_phase;  // copy of tb_cdc_skew with the destination clock offset OFF_PS as a parameter (was fixed 313)
+module tb_cdc_skew_phase;  // tb_cdc_skew with the destination clock offset OFF_PS as a parameter
     parameter integer M_PS = 2034, SKEW_PS = 0, TOG_PS = 0, N = 3000, OFF_PS = 313;
     localparam integer S_PS = 1808;
     reg s_aclk = 0, m_aclk = 0, rstn = 0;

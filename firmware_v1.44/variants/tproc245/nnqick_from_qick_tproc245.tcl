@@ -1,19 +1,21 @@
 #################################################################
-# Builds the v1.43 project of the paper from QICK's own qick_tprocv2_4x2_standard project.
+# Builds the v1.44t245 variant of v1.44 (the tProc core runs at the stock 245.76 MHz) from QICK's own
+# qick_tprocv2_4x2_standard project.
 #
 #   1. Build QICK's project as QICK documents it (openquantumhardware/qick at commit 779dffa):
 #        cd firmware/projects/qick_tprocv2_4x2_standard
 #        vivado -mode batch -source proj.tcl
 #      This makes top/top.xpr with block design d_1. Building QICK's bitstream is not needed.
 #   2. From this repository's root:
-#        vivado -mode batch -source vivado_scripts/v1.43/from_qick/nnqick_from_qick.tcl \
+#        QICK_REPO=<repo> vivado -mode batch -source firmware_v1.44/variants/tproc245/nnqick_from_qick_tproc245.tcl \
 #               -tclargs <path to QICK's top/top.xpr> <new project folder>
 #
 # The QICK project is not modified: it is saved as a new project in <new project folder>, and the changes go there:
-#   - our two HLS cores (NN_live 1.5, NN_axi 1.41) are installed from their packaged zips into <new project folder>/nnqick_ip
+#   - our two HLS cores (NN_live 1.5, NN_axi 1.41) are installed from their packaged zips
+#     into <new project folder>/nnqick_ip
 #   - our RTL (module references in the block design) and the CDC constraint are added
-#   - nnqick_bd_delta.tcl edits the block design: removes the time tagger, reconfigures six QICK blocks, adds our blocks,
-#     rewires, and sets the v1.43 address map.
+#   - nnqick_bd_delta_tproc245.tcl edits the block design: removes the time tagger, reconfigures six QICK blocks,
+#     adds our blocks, rewires, and sets the v1.43 address map.
 # Then implement with firmware_v1.44/variants/tproc245/build_nnqick_tproc245.tcl.
 #################################################################
 # Everything runs inside a proc: global variables in a sourced script can collide with Vivado's own BD scripts.

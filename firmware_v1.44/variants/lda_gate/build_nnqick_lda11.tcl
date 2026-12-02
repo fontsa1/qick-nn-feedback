@@ -1,16 +1,17 @@
 #################################################################
-# Implementation of the v1.43 design, for a project made by nnqick_from_qick.tcl (QICK's d_1 design plus our delta).
-# Same flow as archive/vivado_scripts_v1.43/build_v1.43.tcl: the same checks, synthesis, pblock,
-# implementation-only constraint on the dac_gate blank path, place/route/phys_opt directives and report set. Differences:
-# the block design name is read from the project instead of fixed to OG_build, and repository paths are relative to
-# this script. Outputs keep our names (OG_build_v1.43.bit / .hwh) so the host tools find them.
+# Implementation of the v1.44lda11 variant of v1.44 (NN_live_0 = LDA_live 1.1), for a project made by
+# nnqick_from_qick_lda11.tcl (QICK's d_1 design plus this variant's delta). Same flow as
+# archive/vivado_scripts_v1.43/build_v1.43.tcl: the same checks, synthesis, pblock, implementation-only constraint on
+# the dac_gate blank path, place/route/phys_opt directives and report set. Differences: the block design name is read
+# from the project instead of fixed to OG_build, and repository paths come from the QICK_REPO environment variable.
+# Outputs: OG_build_v1.44lda11.bit / .hwh.
 #
 #   cd <project folder>          (the one holding nnqick.xpr)
-#   vivado -mode batch -source <repo>/vivado_scripts/v1.43/from_qick/build_nnqick.tcl
+#   QICK_REPO=<repo> vivado -mode batch -source <repo>/firmware_v1.44/variants/lda_gate/build_nnqick_lda11.tcl
 #################################################################
 set REPO $::env(QICK_REPO)   ;# repository root
 
-set TAG v1.44lda11   ;# R2 rebuild: NN_live_0 = LDA_live 1.1
+set TAG v1.44lda11   ;# NN_live_0 = LDA_live 1.1
 set BUILD_T0 [clock seconds]
 
 # ---- provenance: repo commit and dirty state, source sizes

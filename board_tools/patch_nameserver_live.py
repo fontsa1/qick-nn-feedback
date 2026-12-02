@@ -1,7 +1,8 @@
 """Adds the NN_live accessors and tracer patch to NNQickSoc in the board's server notebook.
 
-NNQickSoc lives in cell 0 of the board's `start nameserver.ipynb` (see deploy_and_verify.py); host/nnqick_server.py
-already contains both changes. This inserts, idempotently:
+NNQickSoc lives in cell 0 of the board's `start nameserver.ipynb` (see deploy_and_verify.py). Needed only for a board
+notebook that predates host/start_nameserver.ipynb and host/nnqick_server.py, which already contain both changes. This
+inserts, idempotently:
   * in __init__: an MMIO on mem_dict['axi_bram_ctrl_live'], or None on a bitstream without NN_live;
   * live_present(), live_read_block(start_word, n), live_latest();
   * a tracer patch: QickMetadata._trace_net ignores live_gate_0. The block design fans qick_processor_0/trig_0_o out

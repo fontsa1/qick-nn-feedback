@@ -1,4 +1,4 @@
-# v1.44 loop latency: 10 reloads and 4 cold starts
+# v1.44 loop latency: 14 loads, 5 reloads and 2 cold starts per board
 
 The protocol logs and JSONs here flag `CHECKS FAILED` / `"passed": false` because `path_minus_adv` was checked
 against v1.43's centre. All other closure checks passed on all 14 loads.

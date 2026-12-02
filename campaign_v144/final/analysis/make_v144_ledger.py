@@ -386,7 +386,7 @@ def fig7():
     row("Readout path", "Image rejection at M = 11, board A", f"{im[11]:.1f} dB", [f"{abs(im[11]):.1f}"], fv)
 
 
-# ----------------------------------------------------------------------- Table III
+# ----------------------------------------------------------------------- Table 3
 sys.path.insert(0, "firmware_v1.44/reports")
 import vivado_reports as R3  # noqa: E402
 R3.HIER, R3.FLAT, R3.TIMING = (Path(TR) / f"v1.44_{r}.rpt" for r in ("routed_util_hier", "routed_utilization", "routed_timing"))
@@ -413,7 +413,7 @@ def implementation():
     row("Implementation", "WNS / failing setup endpoints", f"{wns:.3f} ns / {fails}", [f"{abs(wns):.3f}", fails], tt)
     m = re.search(r"^clk_pl_0\s+(-?[\d.]+)", t, flags=re.M)
     row("Implementation", "NN_axi clock (clk_pl_0) WNS", f"{float(m[1]):+.3f} ns", [m[1], f"{float(m[1]):.2f}"], tt)
-    _loop = ["boxcar_tap_0", "dac_gate_0", "live_gate_0", "live_res_cdc_0", "live_res_cdc_1", "trig_sync_0"]   # Table III's loop logic
+    _loop = ["boxcar_tap_0", "dac_gate_0", "live_gate_0", "live_res_cdc_0", "live_res_cdc_1", "trig_sync_0"]   # Table 3's loop logic
     _rt = live["lut"] + sum(blk[b]["lut"] for b in _loop)
     row("Implementation", "Real-time path LUT (NN_live + loop logic, Table III)", f"{_rt:,} (about {round(_rt, -2):,})", [f"{_rt:,}", f"{round(_rt, -2):,}"], tu)
     row("Implementation", "NN_live LUT, rounded for prose", f"about {round(live['lut'], -1):,}", [f"{round(live['lut'], -1):,}"], tu)
@@ -696,7 +696,7 @@ def spacing_and_front_end():
 
 
 def variant_boards():
-    """Board runs of the variant builds (firmware_v1.44/variants/RESULTS_BOARD_2026-11-18.md): tProc at 245.76 MHz (build 1), the LDA core through
+    """Board runs of the variant builds (firmware_v1.44/variants/RESULTS_BOARD.md): tProc at 245.76 MHz (build 1), the LDA core through
     the gate (build 2b), and the pulse-gain arms on the full split."""
     B1, B2 = "firmware_v1.44/variants/tproc245/", "firmware_v1.44/variants/lda_gate/"
     q = src(B1 + "reports/v1.44t245_routed_timing.rpt", "name+date"); t = Path(q).read_text(encoding="utf-8", errors="ignore")

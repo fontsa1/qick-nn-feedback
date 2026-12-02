@@ -10,6 +10,8 @@
   G  the 100,000-row replay set matches its manifest, starts with the subset, and the v1.44 runs cover every row once.
 Every check prints what it tests. A check whose inputs are missing is recorded BLOCKED (download Zenodo record 14427490
 into the repository root for the dataset arrays; DATA_MANIFEST.csv lists the rest). Run from the repository root:
+
+  python tools/verify_no_leakage.py [--d3-selftest] [--skip-fir-d] [--tmp DIR]
 """
 import argparse, hashlib, json, sys
 from pathlib import Path

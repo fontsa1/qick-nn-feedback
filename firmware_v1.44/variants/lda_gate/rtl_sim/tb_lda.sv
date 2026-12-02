@@ -1,5 +1,6 @@
-// tb_lda.sv: copy of neural_net4_live576s/rtl_sim/tb_live.sv with the DUT swapped for the HLS-generated LDA_live
-// (builds 2 and 2b). live_window_gate + LDA_live on a continuous 552.96 MHz stream with an asynchronous tProc-style trigger.
+// tb_lda.sv: copy of audit_fixes/RB_prep/hls/rtl_sim/tb_live.sv with the DUT swapped for the HLS-generated LDA_live
+// (builds 2 and 2b). live_window_gate + LDA_live on a continuous 552.96 MHz stream with an asynchronous tProc-style
+// trigger.
 // Test A (alignment): gate words vs QICK's buffer.sv, as tb_live. Test B (inference): real windows placed where the
 // gate captures; res_o (logit, decision, shot) and the record words must equal lda_model.py (expected.hex); latency
 // counted from the gate's TLAST beat to res_o_ap_vld, exactly as tb_live counts it for NN_live (9 cycles there).

@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this code, firmware or data, please cite it as below."
+type: software
+title: "qick-nn-feedback: code and firmware for \"A Low-Latency Feedback Path on QICK for Neural-Network Qubit Readout\""
+authors:
+  - family-names: Fontenot
+    given-names: Samuel
+    affiliation: Fort Lewis College
+  - family-names: Pitts
+    given-names: Zachary
+    affiliation: Fort Lewis College
+  - family-names: Li
+    given-names: Yiyan
+    affiliation: Fort Lewis College
+license: MIT
+repository-code: "https://github.com/fontsa1/qick-nn-feedback"
+abstract: >-
+  Code, FPGA firmware sources and results for a feedback path on the Quantum Instrumentation Control Kit (QICK) that
+  carries a streaming neural-network qubit-readout decision to a conditional pulse within the shot, on the Xilinx
+  RFSoC 4x2. Includes the hls4ml classifier sources, the v1.44 block design and bitstream, the host and board tools, the
+  analysis scripts, and the results ledger that ties every number of the paper to its source file.
+keywords:
+  - QICK
+  - hls4ml
+  - FPGA
+  - qubit readout
+  - real-time feedback
+  - neural networks
+  - superconducting qubits
+references:
+  - type: article
+    title: "End-to-end workflow for machine-learning-based qubit readout with QICK and hls4ml"
+    authors:
+      - family-names: Di Guglielmo
+        given-names: G.
+    journal: "IEEE Transactions on Quantum Engineering"
+    volume: 6
+    year: 2025
+    doi: 10.1109/TQE.2025.3604712
+  - type: dataset
+    title: "Data for \"End-to-end workflow for machine learning-based qubit readout with QICK and hls4ml\""
+    authors:
+      - family-names: Du
+        given-names: B.
+    year: 2024
+    doi: 10.5281/zenodo.14427490

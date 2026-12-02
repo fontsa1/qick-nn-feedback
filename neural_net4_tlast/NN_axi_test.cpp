@@ -75,7 +75,7 @@ int main() {
     if (const char *env_ol = std::getenv("NN_TEST_ODD_LEN"))
         odd_len = (unsigned)std::atoi(env_ol);
 
-    printf("onset_threshold=%u (unused since v1.41)  padding_words=%u (unused since v1.41)  "
+    printf("onset_threshold=%u (unused)  padding_words=%u (unused)  "
            "scaling_factor=%u  odd_at=%d odd_len=%u\n",
            onset_threshold, padding_words, scaling_factor, odd_at, odd_len);
 
@@ -127,7 +127,7 @@ int main() {
            &drain_count_last, &onset_miss_count);
     printf("drain_count_last (last shot) = %u, onset_miss_count (cumulative) = %u / %u shots\n",
            drain_count_last, onset_miss_count, n_shots);
-    printf("v1.41 TLAST restarts (cumulative) = %u, onset misses = %u\n",
+    printf("TLAST restarts (cumulative) = %u, onset misses = %u\n",
            onset_miss_count >> 16, onset_miss_count & 0xFFFFu);
 
     unsigned expected_offset = n_shots;

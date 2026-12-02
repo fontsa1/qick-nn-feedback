@@ -6,7 +6,7 @@ Outputs (new files, in audit_fixes/R5/data/):
                                         Keras validation_split = last 5% semantics)
   Xte_w100_500_f32.npy  (100000, 800)
 Also checks that every value is integer-valued (so float32 is exact and our int16
-rounding in task51 is the identity on this data).
+rounding in task51_raw_reference.py is the identity on this data).
 """
 import numpy as np
 from pathlib import Path

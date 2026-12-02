@@ -24,6 +24,7 @@ groups its 29 checks into seven sets:
 
 Every check prints what it tests. A check whose inputs are missing is reported BLOCKED rather than failing: download
 Zenodo record 14427490 into the repository root for the dataset arrays; `DATA_MANIFEST.csv` lists the other inputs.
+The script exits 0 only when all 29 checks pass; a failed or blocked check makes it exit 1.
 
 The audit checks rows and coefficients. It cannot detect a design choice made on scored rows; those choices are
 listed in Appendix B of the paper.

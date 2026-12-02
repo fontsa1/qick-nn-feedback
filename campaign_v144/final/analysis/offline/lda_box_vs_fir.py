@@ -3,7 +3,7 @@
 Question: the paper says the boxcar path "costs no fidelity" (true for NN_live) and compares NN_live with an LDA core
 on the boxcar path. How much of that LDA core's deficit is the path rather than the classifier?
 
-Reads the per-shot LDA decisions of lda_99400.py (lda_99400_preds.npz beside this script; in DATA_MANIFEST.csv) and scores, on the same shots:
+Reads the per-shot LDA decisions of lda_99400.py (lda_99400_preds.npz beside this script) and scores, on the same shots:
 LDA boxcar-576 against LDA FIR-576, LDA FIR-576 against NN_live, for the headline mosaic and each board's full split.
 F = 1 - (P(1|0) + P(0|1)) / 2; exact two-sided McNemar on the discordant shots.
 

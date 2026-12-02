@@ -1,5 +1,6 @@
 """
-Remote control of the board's classic Jupyter Notebook server (Tornado, cookie+XSRF auth, password "xilinx") through
+Remote control of the board's classic Jupyter Notebook server (Tornado, cookie+XSRF auth; the PYNQ image's default
+password, overridden with PYNQ_JUPYTER_PASSWORD) through
 its REST API and the kernel-channels websocket:
   - login()               -- authenticate, return (session, xsrf_token)
   - upload_file()          -- PUT raw bytes to /api/contents/<path>

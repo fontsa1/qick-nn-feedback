@@ -8,7 +8,7 @@ across 0-200 MHz.
   For each f: QICK's FIR path (readout 0 -> avg buffer 0) and the boxcar path (readout 1 -> boxcar_tap -> avg
   buffer 1) captured together on the same shots, with the boxcar at M = 1 (box-8 only) and M = 11 (deployed);
   3 shots of a 7 us plateau each. Raw traces saved; the image level is fitted offline.
-The boxcar cfg found at start is restored at exit. Refuses to run unless the firmware banner contains $QICK_FIG7_BANNER (default: v1.43's).
+The boxcar cfg found at start is restored at exit. Refuses to run unless the firmware banner contains $QICK_FIG7_BANNER (default: v1.44's).
 Writes $QICK_FIG7_DIR/fig7_sweep_<board>_$QICK_TAG.npz and a .json summary; QICK_TAG defaults to v144.
 
 """
@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "board_tools"))
 import deploy_and_verify as D                                    # noqa: E402
 from qick.asm_v2 import AveragerProgramV2                        # noqa: E402
 
-BANNER = __import__("os").environ.get("QICK_FIG7_BANNER", "built Wed Nov  4 23:39:37 2026")                        # v1.43
+BANNER = __import__("os").environ.get("QICK_FIG7_BANNER", "Nov  7 19:57:07")                        # v1.44
 OUTDIR = Path(__import__("os").environ.get("QICK_FIG7_DIR", ROOT / "campaign_v144" / "final" / "fig7"))
 FS = 552.96
 # readout frequency f; the image sits at 2f. Uniform 1 MHz grid in f (2 MHz in 2f) plus the M = 11 nulls
@@ -71,7 +71,7 @@ def main():
     ap.add_argument("--board", required=True, choices=["A", "B"])
     a = ap.parse_args()
     if BANNER not in str(soccfg):
-        raise SystemExit(f"firmware is not v1.43 ({BANNER!r} not in the config printout)")
+        raise SystemExit(f"firmware is not the expected build ({BANNER!r} not in the config printout)")
     if not soc.box_present():
         raise SystemExit("no boxcar_tap_0 in this bitstream / server not patched")
     print(f"[{a.board}] BANNER OK: {BANNER}; {len(F_LIST)} frequencies x M {MS} x {NSHOT} shots", flush=True)

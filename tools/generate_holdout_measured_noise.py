@@ -8,8 +8,11 @@ set it generates is not independent of the test split. generate_synth_holdout_v2
 and fits on a pool disjoint from both the test split and the training rows.
 
 ACCEPTANCE TEST: the generated set's matched-filter ceiling must land near
-the real data's d = 3.885 sigma / 95.65% (the white-noise generator produces
-data materially easier than that).
+the real data's d = 3.885 sigma / 95.65% (qubit_synth_lib.matched_filter_ceiling() on the real 0528 arrays; the
+white-noise generator produces data materially easier than that).
+
+Writes x_50k_heldout_measnoise.npy, y_50k_heldout_measnoise.npy and Phi_heldout_measnoise.npy into the current folder
+and refuses to overwrite them without --force.
 
 """
 import sys
@@ -75,6 +78,9 @@ def main():
     print(f"\n=== GENERATING {N_SHOTS} SHOTS (measured noise model) ===")
     X, y, Phi = generate_dataset(model, N_SHOTS, add_noise=True, seed=SEED,
                                  noise_mode="measured")
+    outs = ("x_50k_heldout_measnoise.npy", "y_50k_heldout_measnoise.npy", "Phi_heldout_measnoise.npy")
+    if "--force" not in sys.argv and any(Path(f).exists() for f in outs):
+        raise SystemExit(f"{outs} exist in the current folder; move them or pass --force")
     np.save("x_50k_heldout_measnoise.npy", X)
     np.save("y_50k_heldout_measnoise.npy", y)
     np.save("Phi_heldout_measnoise.npy", Phi)

@@ -2,7 +2,7 @@
 number quoted as 96.00 +- 0.03%) and SAVE per-shot test probabilities, which the original run did not,
 so the exact-config model can be compared shot by shot (exact McNemar).
 
-Identical recipe to task51 (same build_model from export_signed_domain_model.py, same
+Identical recipe to that script (same build_model from export_signed_domain_model.py, same
 hw_raw_transform, rows [0, 200k), per-seed numpy permutation, validation_split 0.2, batch 32,
 <= 50 epochs, EarlyStopping patience 5 restore_best_weights, seeds 20260901/2/3, decision p > 0.5).
 Only change: memory-lean loading (int16 staging; exact because every value is an integer within
@@ -43,7 +43,7 @@ def load_int16(path, n):
     out = np.empty((n, X.shape[1]), np.int16)
     for i in range(0, n, 20000):
         blk = np.asarray(X[i:min(i + 20000, n)])
-        h = E.hw_raw_transform(blk, E.SCALING_FACTOR)          # same transform as task51
+        h = E.hw_raw_transform(blk, E.SCALING_FACTOR)          # same transform as task51_raw_reference.py
         assert np.array_equal(h, blk.astype(np.float32))         # identity on this integer data
         out[i:i + len(blk)] = h.astype(np.int16)
     return out

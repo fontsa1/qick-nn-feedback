@@ -10,7 +10,7 @@ tProc routes at QICK's stock core clock, and an LDA core in NN_live's place as a
 | Timing | setup missed by 35 ps in the 552.96 MHz readout clock (QICK's stock readout blocks); core clock met | see `build2_summary.md`; the `hls11/` core (v1.1, weights in block RAM) is the one run on the boards |
 | Board results | `board/`: loop latency and QICK's threshold feedback per board | `board/`: loop latency, bit-exact decisions on all 100,000 shots (`board/live/check_board_lda.json`), fidelity |
 
-- **Results:** `RESULTS_BOARD_2026-11-18.md` summarizes the board runs, including the full-split pulse-gain arms. Those
+- **Results:** `RESULTS_BOARD.md` summarizes the board runs, including the full-split pulse-gain arms. Those
   arms are in `campaign_v144/final/inloop/arms/`.
 - **Results per build:** `REPORT.md` covers what each build changes, its timing and utilization, the LDA model and
   its fixed-point form, and the board results. Each build's summary (per-clock timing, bus skew, utilization) is

@@ -15,7 +15,7 @@ Measured and not modelled because absent: a T1/jump process (half-split decay as
 (excess kurtosis -0.017), state-dependent variance (sigma_1/sigma_0 = 1.002), I/Q anisotropy (std_I/std_Q = 0.9996).
 
 Acceptance test: matched_filter_ceiling() reproduces the ceiling the real data supports, d = 3.885 sigma, 95.65%
-held-out matched-filter fidelity. A generator whose ceiling is above that produces data easier than the real data.
+held-out matched-filter fidelity (matched_filter_ceiling() run on the real 0528 arrays; not a paper number). A generator whose ceiling is above that produces data easier than the real data.
 """
 import numpy as np
 from scipy.optimize import least_squares
@@ -307,7 +307,8 @@ def generate_shot(state, model, add_noise, n=770, noise_mode="measured", rng=Non
 
 def generate_dataset(model, n_shots, add_noise, n=770, seed=None,
                      noise_mode="measured", verbose=True):
-    """Returns (X, y, Phi) matching generate_data_4.ipynb's x_50k/y_50k/Phi shapes."""
+    """Returns (X, y, Phi): X of shape (n_shots, 2n); y (n_shots,); Phi (n_shots, n), each shot's phase repeated
+    over its n samples."""
     if seed is not None:
         np.random.seed(seed)
     rng = np.random.default_rng(seed)

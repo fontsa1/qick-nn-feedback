@@ -13,7 +13,7 @@ case $B in A) H="${QICK_BOARD_A:?set QICK_BOARD_A}";; B) H="${QICK_BOARD_B:?set 
 PY="${PYTHON:-python}"; DG=analysis_scripts/diagnostics; R=firmware_v1.44/variants/tproc245; O=$R/board
 DEP=${QICK_WORK:?set QICK_WORK}/deploy
 BIT=$DEP/OG_build_v1.44t245.bit; HWH=$DEP/OG_build_v1.44t245.hwh
-BANNER="${B1_BANNER:?set B1_BANNER to the TIMESTAMP in build1 REPORT.md (date part, e.g. 'Nov 16 00:3x:xx')}"
+BANNER="${B1_BANNER:?set B1_BANNER to the build's banner check string, firmware_v1.44/variants/REPORT.md (Nov 16 00:41:12 for the shipped build)}"
 V44="${QICK_BANNER:-Nov  7 19:57:07}"; TOP="${QICK_TOP:-firmware_v1.44}"
 mkdir -p $O; LOG=$O/runner_$B.log
 export QICK_NS_HOST=$H QICK_LIVE_N=576 QICK_BANNER="$BANNER"

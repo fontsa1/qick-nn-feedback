@@ -9,6 +9,8 @@ converted with the same make_hls_config() the export uses. `--check-firmware` as
 weights are byte-identical to neural_net4_tlast/firmware/weights, i.e. that this is
 the model the bitstream carries.
 
+Written for Windows: hls4ml's compile step is run through MSYS2's bash and ucrt64 g++, found at C:/msys64/ucrt64/bin
+or at the MSYS_BIN environment variable.
 """
 import os
 os.environ["KERAS_BACKEND"] = "tensorflow"
@@ -44,7 +46,7 @@ def train(n_train, seed):
               verbose=0, callbacks=[es])
     return m, float(min(h.history["val_loss"]))
 
-MSYS_BIN = Path(r"C:\msys64\ucrt64\bin")
+MSYS_BIN = Path(os.environ.get("MSYS_BIN", r"C:\msys64\ucrt64\bin"))   # MSYS2 ucrt64 g++ (Windows)
 
 def _patch_windows_compile():
     """hls4ml runs `./build_lib.sh` through cmd.exe, which cannot execute it.

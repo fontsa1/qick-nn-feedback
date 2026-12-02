@@ -45,7 +45,7 @@ proc nnqick_apply_delta {} {
   set NN_axi_0 [ create_bd_cell -type ip -vlnv xilinx.com:hls:NN_axi:1.41 NN_axi_0 ]
 
   # Create instance: NN_live_0, and set properties
-  set NN_live_0 [ create_bd_cell -type ip -vlnv xilinx.com:hls:LDA_live:1.1 NN_live_0 ]   ;# in place of xilinx.com:hls:NN_live:1.5
+  set NN_live_0 [ create_bd_cell -type ip -vlnv xilinx.com:hls:LDA_live:1.1 NN_live_0 ]   ;# LDA variant: NN_live_0 is the LDA core
 
   # Create instance: axi_bram_ctrl_0, and set properties
   set axi_bram_ctrl_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_bram_ctrl:4.1 axi_bram_ctrl_0 ]

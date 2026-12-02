@@ -29,7 +29,7 @@ draft's figure numbers. In the paper they are Fig. 6 and Fig. 7(b).
 - **`inloop/`**: the feed-forward loop on all 100,000 rows per board (`*_inloop_0_100000`, in the manifest), and the
   20-shot smoke test that had to pass before it (`*_SMOKE`). These are the in-loop counts of Sec. IX and Appendix C.
 - **`axi/`**: NN_axi on the 20,000-row subset, ten chunks of 2,000 per board (in the manifest), with their logs. These
-  give Table II's NN_axi row and the emulator comparison (`analysis/axi_emu_v144.json`).
+  give Table 2's NN_axi row and the emulator comparison (`analysis/axi_emu_v144.json`).
 - **`drift_full/`**: the 3 h stability run, 6,000 shots scored at the start and at the end on the start calibration,
   per board. The `.json` holds the probe samples over the 3 h, the stored `k` and both scores.
 - **`cal_repeat/`**: eight calibrations in a row on one load per board (`cal_repeat_<host>.json`, one `.npz` of captured
@@ -53,7 +53,7 @@ draft's figure numbers. In the paper they are Fig. 6 and Fig. 7(b).
   Fig. 6 capture and sweep) that do not sit next to their outputs.
 - **`analysis/`**: everything computed from the folders above.
   - **The headline:** `analyze_v144.py` writes `v144_stats.json` and `merged_live.npz`.
-  - **Table II and the linear baselines:** the NN_axi emulator (`analyze_axi_emu_v144.py`), the linear baselines
+  - **Table 2 and the linear baselines:** the NN_axi emulator (`analyze_axi_emu_v144.py`), the linear baselines
     (`linear_v144.py`, `linear_*`) on the 19,400-row subset, the same baselines on all 99,400 replayed rows of the
     NN_live campaign (`s5_linear_99400_v144.py`, `s5_linear_99400_v144.json`; reads the `live/` captures of
     `DATA_MANIFEST.csv`) and the boxcar against the FIR readout (`box_vs_fir_*`).

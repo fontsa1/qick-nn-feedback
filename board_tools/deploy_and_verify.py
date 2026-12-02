@@ -145,8 +145,8 @@ def deploy_new_bitstream(local_bit_path, local_hwh_path, board_name_stem):
     print(f"--- current bitfile-load cell (index {bitfile_cell_idx}) ---")
     print(old_src)
 
-    # Actual observed format: bitfile = '/home/xilinx/jupyter_notebooks/qick33.bit'
-    # -- replace only the trailing filename, preserve the directory prefix.
+    # The cell holds a line such as bitfile = '/home/xilinx/jupyter_notebooks/<name>.bit'; only the trailing file name
+    # is replaced, the directory prefix is kept.
     new_src, n_sub = re.subn(
         r"(bitfile\s*=\s*['\"])([^'\"]*/)?[\w.]+\.bit(['\"])",
         rf"\g<1>\g<2>{bit_board_path}\g<3>",

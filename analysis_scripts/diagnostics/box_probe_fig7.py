@@ -7,7 +7,7 @@ without the Hann-window bias of box_probe.py (whose estimate reads ~0.6 dB low).
   A. 20 shots: rising edge of a 0.4 us pulse through both paths (raw complex traces).
   B. M = 1..16: long 7 us pulse, raw plateau traces through both paths (3 shots per M).
   D. seg_stamp edge time at NN_live's input, sel 0 (FIR) vs 1 (boxcar), 20 shots each.
-The boxcar cfg found at start is restored at exit. Refuses to run unless the firmware banner contains $QICK_FIG7_BANNER (default: v1.43's).
+The boxcar cfg found at start is restored at exit. Refuses to run unless the firmware banner contains $QICK_FIG7_BANNER (default: v1.44's).
 Writes $QICK_FIG7_DIR/fig7_capture_<board>_$QICK_TAG.npz and a .json summary; QICK_TAG defaults to v144.
 
 """
@@ -24,7 +24,7 @@ import deploy_and_verify as D                                    # noqa: E402
 from qick.asm_v2 import AveragerProgramV2                        # noqa: E402
 
 F = 50.0
-BANNER = __import__("os").environ.get("QICK_FIG7_BANNER", "built Wed Nov  4 23:39:37 2026")                        # v1.43
+BANNER = __import__("os").environ.get("QICK_FIG7_BANNER", "Nov  7 19:57:07")                        # v1.44
 OUTDIR = Path(__import__("os").environ.get("QICK_FIG7_DIR", ROOT / "campaign_v144" / "final" / "fig7"))
 
 soc, soccfg = D.connect()
@@ -64,7 +64,7 @@ def main():
     banner = str(soccfg).splitlines()[2] if len(str(soccfg).splitlines()) > 2 else str(soccfg)[:200]
     full = str(soccfg)
     if BANNER not in full:
-        raise SystemExit(f"firmware is not v1.43 ({BANNER!r} not in the config printout): {banner}")
+        raise SystemExit(f"firmware is not the expected build ({BANNER!r} not in the config printout): {banner}")
     if not soc.box_present():
         raise SystemExit("no boxcar_tap_0 in this bitstream / server not patched")
     print("BANNER OK:", BANNER, flush=True)

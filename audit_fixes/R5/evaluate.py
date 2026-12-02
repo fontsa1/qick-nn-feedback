@@ -6,7 +6,7 @@ subset test20k_real (= test split rows manifest.source_indices, raw data, no loo
 Metric: balanced fidelity 1 - (P(1|0) + P(0|1))/2 with a Wilson 95% CI on accuracy (project
 convention; the 100k and 20k sets are exactly 50/50 so accuracy = balanced fidelity there).
 Paired comparisons: exact two-sided McNemar (binomial on the discordant pairs).
-Decision rules as in each source: reference p >= 0.5 -> 1; ours (task51) p > 0.5 -> 1.
+Decision rules as in each source: reference p >= 0.5 -> 1; ours (task51_raw_reference.py) p > 0.5 -> 1.
 
   python audit_fixes/R5/evaluate.py
 """

@@ -720,9 +720,8 @@ def t17():
     frc = np.fft.fftfreq(len(zc), 2 / fs_doc)
     ipk = int(np.argmax(spc))
     pkc = float(frc[ipk])
-    # quadrature check: the tone's mirror (-f) in the complex spectrum, relative to the tone.
-    # (Was |corr(I, Q)| < 0.2, which depends on the tone's phase in a finite window and so on
-    # the bitstream load: vanilla 0.14, L7 -0.01, L8 -0.23.)
+    # quadrature check: the tone's mirror (-f) in the complex spectrum, relative to the tone. A correlation of I and Q
+    # is not used: it depends on the tone's phase in a finite window.
     imir = int(np.argmin(np.abs(frc + pkc)))
     mirror_db = float(20 * np.log10(spc[max(imir - 2, 0):imir + 3].max() / spc[ipk]))
     quad = float(np.corrcoef(mr[:, 0], mr[:, 1])[0, 1])

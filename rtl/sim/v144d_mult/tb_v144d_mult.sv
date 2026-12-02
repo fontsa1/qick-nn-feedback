@@ -1,7 +1,7 @@
 // tb_v144d_mult: drives the two HLS-generated DSP templates of the v1.44d diagnostic NN_live (copied unchanged from
-// neural_net4_live576s/NN_live_prj/solution1/impl/verilog/ of the diagnostic build) with the four constants K_u that
-// the ACC_L pipeline wires to them (NN_live_NN_live_Pipeline_ACC_L.v lines 1171-1177), and compares dout with the exact
-// product and with (K - 2^18) * x. Random signed operands; 4-cycle latency (NUM_STAGE 4: a/b/m/p registers).
+// that build's HLS output, which is not shipped) with the four constants K_u that the generated ACC_L pipeline wires
+// to them, and compares dout with the exact product and with (K - 2^18) * x. Random signed operands; 4-cycle latency
+// (NUM_STAGE 4: a/b/m/p registers).
 `timescale 1ns/1ps
 module tb_v144d_mult;
     reg clk = 0; always #1 clk = ~clk;

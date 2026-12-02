@@ -11,7 +11,8 @@ sha256); --use-manifest-20k takes them from the manifest instead. The X file is 
 1.23 GB array is never held in RAM. With --check it compares the sha256 of every output (whole .npy file bytes and
 array bytes) and the source_indices with data/test100k_real_manifest.json and with the shipped files.
 
-      test20k_real_manifest.json, test100k_real_manifest.json> --out <dir> [--check <dir with shipped test100k_real_X.npy>]
+  python tools/build_test100k_real.py --src-dir <folder with the 0528_*_test arrays>       --manifest-dir <folder with test20k_real_manifest.json, test100k_real_manifest.json> --out <dir>
+      [--use-manifest-20k] [--check <dir with shipped test100k_real_X.npy>]
 """
 import argparse, hashlib, json, sys
 from pathlib import Path

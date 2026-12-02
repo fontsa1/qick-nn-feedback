@@ -1,16 +1,18 @@
 # Streaming neural-network qubit readout with feedback on QICK
 
-Code, firmware sources and results behind the qick feedback classifier project. The paper's results come from build
-**v1.44** on the Xilinx RFSoC 4x2 (XCZU48DR) running QICK (tProc v2); folders of earlier builds are kept where current
-scripts read them (see the layout below).
+Code, firmware sources and results behind the qick feedback classifier project
+([github.com/fontsa1/qick-nn-feedback](https://github.com/fontsa1/qick-nn-feedback)). The paper's results come from
+build **v1.44** on the Xilinx RFSoC 4x2 (XCZU48DR) running QICK (tProc v2); folders of earlier builds are kept where
+current scripts read them (see the layout below).
 
-The work builds on [16]: G. Di Guglielmo et al., "End-to-end workflow for machine-learning-based qubit readout with
-QICK and hls4ml", IEEE Transactions on Quantum Engineering (arXiv:2501.14663), code at
+The work builds on [16]: G. Di Guglielmo et al., "End-to-end workflow for machine-learning-based qubit readout with QICK
+and hls4ml", IEEE Transactions on Quantum Engineering (arXiv:2501.14663), code at
 [fastmachinelearning/ml-quantum-readout](https://github.com/fastmachinelearning/ml-quantum-readout). Its recorded
 readout data (B. Du, Zenodo, [doi:10.5281/zenodo.14427490](https://doi.org/10.5281/zenodo.14427490), CC BY 4.0) is the
-data both classifiers are trained and tested on, and both use its network family (N → 4 → 1, ternary QKeras),
-retrained by us. It is built on QICK ([openquantumhardware/qick](https://github.com/openquantumhardware/qick);
-Stefanazzi et al., Rev. Sci. Instrum. 93, 044709, 2022) and hls4ml ([fastmachinelearning/hls4ml](https://github.com/fastmachinelearning/hls4ml)).
+data both classifiers are trained and tested on, and both use its network family (N → 4 → 1, ternary QKeras), retrained
+by us. It is built on QICK ([openquantumhardware/qick](https://github.com/openquantumhardware/qick); Stefanazzi et al.,
+Rev. Sci. Instrum. 93, 044709, 2022) and hls4ml
+([fastmachinelearning/hls4ml](https://github.com/fastmachinelearning/hls4ml)).
 
 - **NN_live**, a streaming classifier on the readout's decimated stream, whose decision drives a pulse gate (`dac_gate`)
   on signal generator 0 and the tProc. Its segment of the loop is 18.1 ns. The measured loop latency, from the window's
@@ -60,11 +62,11 @@ listed in `DATA_MANIFEST.csv`, not in the repository.
 | `neural_net4_tlast/` | NN_axi HLS source (hls4ml network + wrapper), testbench, scripts, synthesis reports; packaged core `NN_axi 1.41` (zip) |
 | `vivado_scripts/v1.43/from_qick/` | Building our design from QICK's: `nnqick_from_qick.tcl`, the block-design delta, and the implementation script. These made v1.44 |
 | `audit_fixes/RB_prep/sim/`, `audit_fixes/RB_prep/hls/rtl_sim/` | RTL simulation: custom blocks against reference models (`final_regression.sh`), and window gate + NN_live kernel on a continuous stream (`run_tb.sh`) and on a stream with gaps, one valid sample in 2 or 3 cycles or a random half (`run_tb_gap.sh`), with logs |
-| `scaling_study/` | Multi-classifier resource count (`resource_scaling.py`) and out-of-context timing runs (`run_ooc*.tcl`, `rtl/`); findings |
+| `scaling_study/` | Multi-classifier resource count (`resource_scaling.py`) and out-of-context timing runs (`run_ooc*.tcl`, `rtl/`); findings (`FINDINGS.md`, from the v1.41 reports; the v1.44 recheck is `v144/FINDINGS_v144.md`) |
 | `host/` | Board-side server: `nnqick_server.py` (same as `start_nameserver.ipynb`). This holds the QICK metadata patches for the added blocks, the `NNQickSoc` class and the Pyro server |
 | `board_tools/` | Host tools: deploy and verify a bitstream, Jupyter access, server start, calibration storage |
 | `notebooks/` | Notebook versions of the main workflows (see Notebooks below) |
-| `tools/` | Top-level scripts: replay-channel calibration (`run_calibration.py`), replay (`run_loopback.py`), test subsets (`make_test_subsets.py`, and `build_test100k_real.py` for the full 100,000-row set), the leakage audit (`verify_no_leakage.py`), the synthetic-data generator (`qubit_synth_lib.py`, `generate_*.py`), and the on-board scoring harness |
+| `tools/` | Top-level scripts: replay-channel calibration (`run_calibration.py`), replay (`run_loopback.py`), test subsets (`make_test_subsets.py`, and `build_test100k_real.py` for the full 100,000-row set), the train/test leakage audit (`verify_no_leakage.py`), the synthetic-data generator (`qubit_synth_lib.py`, `generate_*.py`), and the on-board scoring harness |
 | `calibration/` | Replay-channel calibration (`k.npy`, `c.npy`: the active pair, written by `run_calibration.py`) and the two label-free domain maps (`k2_loopback.npy` / `c2_loopback.npy` on the FIR path, `box_domain_map.json` on the boxcar path) |
 | `data/` | Labels and manifests of the test subsets and replays (`test20k_real_*`, `test100k_real_y.npy`, `loopback20k_real_*`, `domain_calib_y.npy`); the arrays themselves are regenerated or fetched into this folder (see Data) |
 | `results/` | Small result files that the analyses read back (three-way comparison, calibration ablation, raw reference) |
@@ -81,6 +83,7 @@ listed in `DATA_MANIFEST.csv`, not in the repository.
 | `analysis_scripts/acquisition/` | Training-set construction (domain maps) and model training/export (`export_signed_domain_model.py`) |
 | `models/` | The three deployed networks: NN_live on the boxcar path (`..._w576_box`), NN_live on the FIR path (`..._w576`), NN_axi (`model_v140_200k_...`) |
 | `campaign_v144/final/analysis/` | Analysis of the v1.44 data, and the results ledger: `make_v144_ledger.py` writes `paper_notes/V144_RESULTS.md`, `check_paper_v144.py` checks a draft's numbers against it |
+| `paper_notes/` | The results ledger (`V144_RESULTS.md`, generated) and the written exemptions of the paper's numbers that are not ledger rows (`v144_exempt.tsv`: paragraph, number, status, reason), which `check_paper_v144.py` reads |
 | `campaign_v143/` | The results ledger's row template (`final/analysis/v143_results.json`), which sets the rows and their order |
 | `archive/` | Material no result of the paper depends on: the v1.43 campaign and build scripts, draft-editing tools, the earlier Holm families, and earlier-build captures |
 
@@ -89,7 +92,7 @@ listed in `DATA_MANIFEST.csv`, not in the repository.
 Python 3.12 (we used 3.12.9 on Windows 11). `requirements.txt` pins the host packages we used; install them with
 `pip install -r requirements.txt`. Its comments name what pip does not install:
 - Vivado and Vitis HLS 2023.1;
-- g++ for the bit-accurate emulator (MSYS2 ucrt64 on Windows, expected at `C:/msys64/ucrt64/bin`);
+- g++ for the bit-accurate emulator (MSYS2 ucrt64 on Windows, expected at `C:/msys64/ucrt64/bin` or at `MSYS_BIN`);
 - Git Bash for the campaign `.sh` scripts.
 
 They also record the software on the boards.
@@ -99,7 +102,9 @@ They also record the software on the boards.
 The recorded readout traces are the public dataset of [16], Zenodo record 14427490
 ([doi:10.5281/zenodo.14427490](https://doi.org/10.5281/zenodo.14427490)). They are not in this repository.
 `DATA_MANIFEST.csv` lists every data file the scripts read that is not shipped, with its size and sha256 and one of
-two notes:
+three notes:
+- **"public dataset file of [16]"**: one of the dataset's four arrays, unchanged; the note gives Zenodo's MD5, which
+  our copy matches;
 - **"derived from the public dataset"**: download the record, or regenerate the file from it;
 - **"large data; archive separately"**: the board captures behind the results, too large for the repository.
 
@@ -147,8 +152,8 @@ of Vivado 2023.1), `QICK_SRC` (a QICK checkout at commit `779dffa`) and, for the
    `nnqick_bd_delta.tcl` to the block design. Use forward slashes in both paths.
 3. **Implementation.** From `<new folder>`, run
    `vivado -mode batch -source <repo>/vivado_scripts/v1.43/from_qick/build_nnqick.tcl`. It's the flow we ran
-   (`archive/vivado_scripts_v1.43/build_v1.43.tcl`), with the same checks, constraints, directives and reports, adapted to
-   QICK's design name. It writes `OG_build_v1.43.bit` and `.hwh`.
+   (`archive/vivado_scripts_v1.43/build_v1.43.tcl`), with the same checks, constraints, directives and reports, adapted
+   to QICK's design name. It writes `OG_build_v1.43.bit` and `.hwh`.
 
 These three steps made the paper's firmware, v1.44: the script's outputs, renamed `OG_build_v1.44`. The scripts sit in
 `vivado_scripts/v1.43/` because the design is v1.43's; v1.44 is the build they produced from QICK's project.
@@ -172,23 +177,26 @@ interconnect. None of them changes the hardware.
 **The exact design.** `firmware_v1.44/d_1.bd` is the block design as built for v1.44. It doesn't depend on QICK's
 project scripts, only on QICK's IP repository at `779dffa`, so it still works if a later QICK release reorganises its
 standard design. To use it, create a project for `xczu48dr-ffvg1517-2-e` with board part
-`realdigital.org:rfsoc4x2:part0:1.0`. Add QICK's `firmware/ip` and the two cores as IP repositories, add our RTL (the eight files in `rtl/`),
-add the block design, then QICK's `ios.xdc` and `timing.xdc` and our `rtl/constraints/live_res_cdc.xdc`.
+`realdigital.org:rfsoc4x2:part0:1.0`. Add QICK's `firmware/ip` and the two cores as IP repositories, add our RTL (the
+eight files in `rtl/`), add the block design, then QICK's `ios.xdc` and `timing.xdc` and our
+`rtl/constraints/live_res_cdc.xdc`.
 
 **HLS cores (optional).** The packaged cores are included. To rebuild them, run `vitis_hls -f csim_live.tcl`,
 `csynth_live.tcl` and `export_live.tcl` in `neural_net4_live576s/`, and the `*_tlast.tcl` scripts in
 `neural_net4_tlast/`.
 
-`analysis_scripts/bd_delta/diff_bd.py` repeats the check above. Regenerating the delta from the two block designs also needs the export of our v1.43 block design, which is not shipped.
+`analysis_scripts/bd_delta/diff_bd.py` repeats the check above. Regenerating the delta from the two block designs also
+needs the export of our v1.43 block design, which is not shipped.
 
-The v1.44 build meets all setup and hold constraints at sign-off (WNS 0.000 ns, WHS 0.010 ns; paper Table III). One
+The v1.44 build meets all setup and hold constraints at sign-off (WNS 0.000 ns, WHS 0.010 ns; paper Table 3). One
 bus-skew constraint misses: on the decision's crossing into the DAC domain (`live_res_cdc_1`), the skew is 2.352 ns
-against the 2.000 ns set in `rtl/constraints/live_res_cdc.xdc` (slack −0.352 ns). In RTL simulation of the crossing
-at 491.52 MHz (`rtl/sim/tb_cdc_skew.sv`, logs in `rtl/sim/logs/`), 4.0 ns of skew corrupted none of 3,000 results and 4.5 ns
-corrupted 664; at the two clock phases simulated the first corruption is at 4.08 and 4.27 ns (`run_sweep.txt`, `run_phase.txt`). The
-destination takes the data bits two clock edges after it captures the toggle, so the crossing tolerates about two
-destination periods of skew; the 2.000 ns bound is a margin target at about half of that. No corrupted result appeared in the bit-exact or in-loop runs on either board. The routed timing,
-utilization and bus-skew reports are in `firmware_v1.44/reports/` (`v1.44_routed_*.rpt`); they are the v1.44 build's (the build scripts are
+against the 2.000 ns set in `rtl/constraints/live_res_cdc.xdc` (slack −0.352 ns). In RTL simulation of the crossing at
+491.52 MHz (`rtl/sim/tb_cdc_skew.sv`, logs in `rtl/sim/logs/`), 4.0 ns of skew corrupted none of 3,000 results and 4.5
+ns corrupted 664; at the two clock phases simulated the first corruption is at 4.08 and 4.27 ns (`run_sweep.txt`,
+`run_phase.txt`). The destination takes the data bits two clock edges after it captures the toggle, so the crossing
+tolerates about two destination periods of skew; the 2.000 ns bound is a margin target at about half of that. No
+corrupted result appeared in the bit-exact or in-loop runs on either board. The routed timing, utilization and bus-skew
+reports are in `firmware_v1.44/reports/` (`v1.44_routed_*.rpt`); they are the v1.44 build's (the build scripts are
 v1.43's, so the checkpoint inside them is named `v1.43_routed.dcp`).
 
 ## Running on a board
@@ -203,11 +211,13 @@ coax cable on the same board from signal generator 0's DAC output to readout 0's
 use these two channels. Calibrate with `tools/run_calibration.py`, then follow `campaign_v144/run_all.sh`.
 
 The campaign runners read their settings from `campaign_v144/env.sh`: the two boards' addresses (`QICK_BOARD_A`,
-`QICK_BOARD_B`, required), the folder with the bitstream (`QICK_TOP`, default `firmware_v1.44`), the build timestamp
-the board must report (`QICK_BANNER`, read from the `.hwh` by default, so a rebuilt bitstream needs no edit) and
-`PYTHON`. Hand runs of the diagnostics also read `QICK_LIVE_N` (576 for the deployed build) and `QICK_TAG` (the
-build tag in output file names, default `v144`). The campaign uses two boards; the single-board steps (`run_6_3.sh A`, `run_drift_full.sh B`, ...) run alone. The addresses `10.1.9.26` (board A) and `10.1.4.105` (board B) that appear in logs, result files, file names and the older scripts are our boards on a private lab network; set your own.
-The latency study's cold starts need a power cycle by hand: `campaign_v144/README.md` gives the procedure.
+`QICK_BOARD_B`, required), the folder with the bitstream (`QICK_TOP`, default `firmware_v1.44`), the build timestamp the
+board must report (`QICK_BANNER`, read from the `.hwh` by default, so a rebuilt bitstream needs no edit) and `PYTHON`.
+Hand runs of the diagnostics also read `QICK_LIVE_N` (576 for the deployed build) and `QICK_TAG` (the build tag in
+output file names, default `v144`). The campaign uses two boards; the single-board steps (`run_6_3.sh A`,
+`run_drift_full.sh B`, ...) run alone. The addresses `10.1.9.26` (board A) and `10.1.4.105` (board B) that appear in
+logs, result files, file names and the older scripts are our boards on a private lab network; set your own. The latency
+study's cold starts need a power cycle by hand: `campaign_v144/README.md` gives the procedure.
 
 We ran the scripts on Windows 11 with Git Bash. The v1.44 campaign scripts change to `$REPO_ROOT`, or to the repository
 root found from their own path. Python scripts run from the repository root; the HLS Tcl scripts run in their own
@@ -221,8 +231,9 @@ From the repository root, with `PYTHON` set to your interpreter:
 1. **Data.** Fetch the dataset (see Data), then `python tools/make_test_subsets.py` (it will not overwrite the
    shipped subsets without `--force`) and
    `python tools/build_test100k_real.py --src-dir . --manifest-dir data --out data`.
-2. **Leakage audit.** `python tools/verify_no_leakage.py`. It lists every check and what it tests; a check whose
-   inputs are missing is reported BLOCKED. The run behind the paper is `campaign_v144/final/analysis/verify_no_leakage.log`.
+2. **Train/test leakage audit.** `python tools/verify_no_leakage.py`. It lists every check and what it tests; a check
+   whose inputs are missing is reported BLOCKED, and the script exits non-zero if any check fails or is blocked (see
+   `tools/README.md`). The run behind the paper is `campaign_v144/final/analysis/verify_no_leakage.log`.
 3. **Analyses of the campaign data.** `bash campaign_v144/run_analyses.sh` (log in `campaign_v144/final/analysis/`).
    The paired statistics are in `campaign_v144/final/analysis/stats/` (run order in `campaign_v144/final/README.md`).
 4. **Results ledger.** `python campaign_v144/final/analysis/make_v144_ledger.py` writes `paper_notes/V144_RESULTS.md`
@@ -231,8 +242,9 @@ From the repository root, with `PYTHON` set to your interpreter:
    `check_paper_v144.py <draft.txt>` checks a draft's numbers against it.
 
 Other READMEs: `campaign_v144/README.md` (running the campaign, cold starts), `campaign_v144/final/README.md` (what
-each result folder holds), `campaign_v144/final/latency/README.md`,
-`firmware_v1.44/variants/README.md`.
+each result folder holds), `campaign_v144/final/latency/README.md`, `campaign_v144/final/analysis/protocol/README.md`,
+`firmware_v1.44/variants/README.md`, `tools/README.md`, `analysis_scripts/bd_delta/README.md`, the four
+`neural_net4_*/README.md` and `archive/README.md`.
 
 ## Notebooks
 
@@ -258,13 +270,24 @@ repository root (`DATA_DIR = ".."`) and write to `notebooks/outputs/`.
 The MIT licence in `LICENSE` covers this repository except for the third-party files listed in `NOTICE`:
 - hls4ml's `nnet_utils` headers and the code hls4ml generated for our networks, and the Xilinx `ap_types` headers,
   under Apache-2.0 (`LICENSES/Apache-2.0.txt`);
-- one QICK file, `audit_fixes/RB_prep/sim/buffer.sv`, used in RTL simulation, under QICK's MIT licence
-  (`LICENSES/QICK-MIT.txt`). The firmware build takes QICK's IP from a QICK checkout and does not copy it.
+- two QICK files, `audit_fixes/RB_prep/sim/buffer.sv` (RTL simulation) and
+  `campaign_v144/final/fig7/qick_readout_fir.coe` (the readout FIR's coefficients, for Fig. 6), under QICK's MIT licence
+  (`LICENSES/QICK-MIT.txt`). The firmware build takes QICK's IP from a QICK checkout and does not copy it; the block
+  design and bitstream derived from QICK's design are listed in `NOTICE`;
+- [16]'s `NN_axi.cpp` wrapper, from which ours is derived, used with its corresponding author's permission (`NOTICE`,
+  item 4).
 
 The recorded traces are the public dataset of [16] (B. Du, Zenodo record 14427490, CC BY 4.0); `data/` holds labels,
 row indices and manifests selected from it.
 
 `neural_net4_live576s/firmware/` is hls4ml output with one code edit, line 33 of `defines.h`: the logit type
-`q_output_alpha_result_t` saturates (`AP_SAT`) where hls4ml's default wraps. No recorded shot reaches the wrap point (|logit| ≥ 32), so the
-fresh hls4ml conversions the analysis scripts emulate give the same decisions on every shot. The only other change is a
-corrected comment header in `weights/b6.h` (its values are as generated).
+`q_output_alpha_result_t` saturates (`AP_SAT`) where hls4ml's default wraps. No recorded shot reaches the wrap point
+(|logit| ≥ 32), so the fresh hls4ml conversions the analysis scripts emulate give the same decisions on every shot. The
+only other change is a corrected comment header in `weights/b6.h` (its values are as generated).
+
+
+## How to cite
+
+Cite the paper: S. Fontenot, Z. Pitts, Y. Li, "A Low-Latency Feedback Path on QICK for Neural-Network Qubit Readout"
+(submitted to IEEE Transactions on Quantum Engineering). To cite this repository, use `CITATION.cff` (GitHub's "Cite
+this repository" button); each release is archived on Zenodo, and `.zenodo.json` holds that record's metadata.

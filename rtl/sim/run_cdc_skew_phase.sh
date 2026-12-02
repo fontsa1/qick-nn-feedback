@@ -1,6 +1,6 @@
 #!/bin/sh
 # Phase sweep: tb_cdc_skew_phase.sv = tb_cdc_skew.sv with the destination clock start offset as parameter OFF_PS.
-# Full xvlog/xelab/xsim logs per case in logs/. Run from this folder:  sh run_cdc_skew.sh
+# Full xvlog/xelab/xsim logs per case in logs/. Run from this folder:  sh run_cdc_skew_phase.sh
 V="${VIVADO_BIN:?set VIVADO_BIN to the bin folder of Vivado 2023.1}"
 mkdir -p logs
 W() { cmd.exe //c "$(cygpath -w $V/$1.bat)" "${@:2}"; }

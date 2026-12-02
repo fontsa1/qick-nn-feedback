@@ -1,8 +1,8 @@
 # v144_cdc_timing.tcl -- clock-crossing, bus-skew and decision-path timing of the v1.44 routed checkpoint.
-# READ-ONLY: opens the checkpoint, writes reports only into firmware_v1.44/reports.
+# READ-ONLY: opens the checkpoint, writes reports only into this script's folder (firmware_v1.44/reports).
 # Never calls write_checkpoint / write_bitstream / save.
-# Run with cwd = a scratch folder:
-#   vivado -mode batch -log ../logs/v144_cdc_timing.log -journal ../logs/v144_cdc_timing.jou -source ../tcl/v144_cdc_timing.tcl
+# Run from a scratch folder (Vivado's journal and .Xil land there), or use run_v144_cdc_timing.bat:
+#   V144_ROUTED_DCP=<v1.43_routed.dcp> vivado -mode batch -source <repo>/firmware_v1.44/reports/v144_cdc_timing.tcl
 #
 # Checkpoint: the build's routed .dcp (DCP below). The v1.44 build reused the v1.43 build script
 # (TAG v1.43), so its files are named v1.43_*; written in the session (build_nnqick_v1.44.log line 5176) that wrote
@@ -10,7 +10,7 @@
 
 set_param general.maxThreads 4
 set DCP $::env(V144_ROUTED_DCP)   ;# the build's v1.43_routed.dcp (not shipped: 1.6 GB)
-set R [file normalize ../reports]
+set R [file dirname [file normalize [info script]]]
 file mkdir $R
 proc step {m} { puts "STEP [clock format [clock seconds] -format {%H:%M:%S}]: $m"; flush stdout }
 proc tryrun {name script} {
@@ -104,7 +104,8 @@ tryrun cdc_paths {
     }
 }
 
-# setup / hold requirement of the destination flops (library arcs)
+# setup / hold requirement of the destination flops (library arcs). On the routed v1.44 checkpoint the arc query
+# returns nothing and the table holds only its header, so it is not shipped.
 tryrun ff_setup {
     set f [open $R/v144_cdc_dest_ff_setup_hold.tsv w]
     puts $f "cell\tref\tarc_type\tdelay_max_rise\tdelay_max_fall\tdelay_min_rise\tdelay_min_fall"

@@ -1,4 +1,4 @@
-# Board results of the variant builds, 2026-11-18
+# Board results of the variant builds
 
 Both boards ran `firmware_v1.44/variants/board_queue.sh` (b1, arms, lda) to completion. Both are back on v1.44 with its calibration.
 

@@ -1,0 +1,19 @@
+{
+  "title": "qick-nn-feedback: code and firmware for \"A Low-Latency Feedback Path on QICK for Neural-Network Qubit Readout\"",
+  "upload_type": "software",
+  "description": "<p>Code, FPGA firmware sources and results for a feedback path on the Quantum Instrumentation Control Kit (QICK) that carries a streaming neural-network qubit-readout decision to a conditional pulse within the shot, on the Xilinx RFSoC 4x2. Includes the hls4ml classifier sources, the v1.44 block design and bitstream, the host and board tools, the analysis scripts, and the results ledger that ties every number of the paper to its source file.</p>",
+  "creators": [
+    {"name": "Fontenot, Samuel", "affiliation": "Fort Lewis College"},
+    {"name": "Pitts, Zachary", "affiliation": "Fort Lewis College"},
+    {"name": "Li, Yiyan", "affiliation": "Fort Lewis College"}
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": ["QICK", "hls4ml", "FPGA", "qubit readout", "real-time feedback", "neural networks", "superconducting qubits"],
+  "related_identifiers": [
+    {"identifier": "10.1109/TQE.2025.3604712", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.14427490", "relation": "isDerivedFrom", "scheme": "doi", "resource_type": "dataset"},
+    {"identifier": "https://github.com/fastmachinelearning/ml-quantum-readout", "relation": "isDerivedFrom", "scheme": "url", "resource_type": "software"},
+    {"identifier": "https://github.com/openquantumhardware/qick", "relation": "isDerivedFrom", "scheme": "url", "resource_type": "software"}
+  ]
+}

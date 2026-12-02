@@ -18,7 +18,7 @@ case $B in A) H="${QICK_BOARD_A:?set QICK_BOARD_A}"; R1=0; R2=50000;; B) H="${QI
 PY="${PYTHON:-python}"; DG=analysis_scripts/diagnostics; R=firmware_v1.44/variants/lda_gate; O=$R/board
 DEP=${QICK_WORK:?set QICK_WORK}/deploy
 BIT=${B2_BIT:-$DEP/OG_build_v1.44lda.bit}; HWH=${B2_HWH:-$DEP/OG_build_v1.44lda.hwh}   # build 2b: set both to the OG_build_v1.44lda11 files
-BANNER="${B2_BANNER:?set B2_BANNER to the TIMESTAMP in build2 REPORT.md}"
+BANNER="${B2_BANNER:?set B2_BANNER to the build's banner check string, firmware_v1.44/variants/REPORT.md}"
 V44="${QICK_BANNER:-Nov  7 19:57:07}"; TOP="${QICK_TOP:-firmware_v1.44}"; ADV=0.1135; SILENCE=900
 mkdir -p $O $O/live $O/inloop; LOG=$O/runner_$B.log
 export QICK_NS_HOST=$H QICK_LIVE_N=576 QICK_BANNER="$BANNER"

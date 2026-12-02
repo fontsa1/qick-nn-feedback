@@ -1,7 +1,7 @@
 """R5 chain runner: runs every training job sequentially (one 4-thread TF process at a time), skipping
 jobs whose runs/<tag>/result.json already exists (resumable). Per-job logs in logs/<tag>.log.
 
-  python audit_fixes/R5/run_all.py      (launched detached; see PROGRESS.md)
+  python audit_fixes/R5/run_all.py
 """
 import subprocess
 import sys

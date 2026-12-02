@@ -150,6 +150,7 @@ P370	16	ok	design constant: samples per 256-bit word
 P372	63	ok	design constant: bit position in the result word layout
 P372	60	ok	design constant: bit position in the result word layout
 P372	32	ok	design constant: bit position in the result word layout
+P372	61	ok	design constant: bit position in the result word layout
 P379	50	ok	the 50% point, a definition
 P379	1.2	ok	v1.44 latency study, per-shot s.d. of L_50 1.24-1.48 ns over the 14 campaign loads (campaign_v144/final/latency/reloads and cold)
 P387	50	ok	the 50% point, a definition

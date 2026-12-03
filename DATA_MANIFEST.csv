@@ -10,8 +10,6 @@ Phi_heldout.npy,308000128,d8080ff8564a5e5928141a174c7ee5d01dfb54ee614cfcde28490c
 Phi_heldout_measnoise.npy,308000128,0c7a0bfb7fb8f3aa0f3d444e2bdca1f32a8fa17d59f4a03f563c7da5d7a0f1ce,derived from the public dataset (Zenodo 14427490); regenerate with make_test_subsets.py / the dataset scripts
 Phi_synth_v2.npy,308000128,698ed5d6acc2315a72c18d74dc00ba1903d3a3b22a499fd6b8e7574c93b3eac6,derived from the public dataset (Zenodo 14427490); regenerate with make_test_subsets.py / the dataset scripts
 X_2_padded_11k.npy,176000128,abd21682acd13c7a9bfd434be543a0166b1dcaa832b63adea48d8bbf1c5f3bfc,derived from the public dataset (Zenodo 14427490); regenerate with make_test_subsets.py / the dataset scripts
-acquired_dataset.npy,6160128,88226a80bb7720be3c1e0d629f06e139368f5d13c526bf5137274635fb3cd14c,large data; archive separately
-acquired_dataset_uncalibrated.npy,6160128,a26aa5eaa7386202e234fa5f4f8387a1861d34e0c5637415011146613f41b121,large data; archive separately
 campaign_v140L1/box_csim_set.npz,33308172,19900cf5c00dc488431d5246ee375fd73beaebfebb1f8efe1b313f3b498408f6,large data; archive separately
 campaign_v140L1/loopback20k_box_A_eval.npz,119660172,b62b234247f9ef9d0fb6783356af6b4dedd06c97a0d440c6a5ae6ffe88c2bb17,large data; archive separately
 archive/campaign_v143/final/board2/swap_B_own_v143.npz,17141340,d17e9fd3b4f9d732a16eb4350081a337d369ada3614a2d7999181f9cb73b1839,large data; archive separately

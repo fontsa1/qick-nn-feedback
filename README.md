@@ -1,5 +1,7 @@
 # Streaming neural-network qubit readout with feedback on QICK
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24762728.svg)](https://doi.org/10.5281/zenodo.24762728)
+
 Code, firmware sources and results behind the qick feedback classifier project
 ([github.com/fontsa1/qick-nn-feedback](https://github.com/fontsa1/qick-nn-feedback)). The paper's results come from
 build **v1.44** on the Xilinx RFSoC 4x2 (XCZU48DR) running QICK (tProc v2); folders of earlier builds are kept where
@@ -106,7 +108,9 @@ three notes:
 - **"public dataset file of [16]"**: one of the dataset's four arrays, unchanged; the note gives Zenodo's MD5, which
   our copy matches;
 - **"derived from the public dataset"**: download the record, or regenerate the file from it;
-- **"large data; archive separately"**: the board captures behind the results, too large for the repository.
+- **"large data; archive separately"**: the board captures behind the results, too large for the repository. They are
+  in the data record on Zenodo, [doi:10.5281/zenodo.24771165](https://doi.org/10.5281/zenodo.24771165) (CC BY 4.0).
+  Unzip each of its archives at the root of this repository; the archives keep the files' paths.
 
 Where the files go:
 - **Repository root:** the dataset's four arrays (`0528_X_train_0_770.npy`, `0528_y_train_0_770.npy`,
@@ -238,7 +242,8 @@ From the repository root, with `PYTHON` set to your interpreter:
    The paired statistics are in `campaign_v144/final/analysis/stats/` (run order in `campaign_v144/final/README.md`).
 4. **Results ledger.** `python campaign_v144/final/analysis/make_v144_ledger.py` writes `paper_notes/V144_RESULTS.md`
    (it overwrites the shipped copy); `--verify` is the read-only check against its sources. Without the board
-   captures of `DATA_MANIFEST.csv` it rechecks 260 of the 274 results and lists the rest as not rechecked.
+   captures of `DATA_MANIFEST.csv` it rechecks 260 of the 274 results and lists the rest as not rechecked; with the
+   data record unzipped (see "Data") it rechecks all 274.
    `check_paper_v144.py <draft.txt>` checks a draft's numbers against it.
 
 Other READMEs: `campaign_v144/README.md` (running the campaign, cold starts), `campaign_v144/final/README.md` (what
@@ -290,4 +295,5 @@ only other change is a corrected comment header in `weights/b6.h` (its values ar
 
 Cite the paper: S. Fontenot, Z. Pitts, Y. Li, "A Low-Latency Feedback Path on QICK for Neural-Network Qubit Readout"
 (submitted to IEEE Transactions on Quantum Engineering). To cite this repository, use `CITATION.cff` (GitHub's "Cite
-this repository" button); each release is archived on Zenodo, and `.zenodo.json` holds that record's metadata.
+this repository" button) or the Zenodo archive, [doi:10.5281/zenodo.24762728](https://doi.org/10.5281/zenodo.24762728),
+which always resolves to the latest release; `.zenodo.json` holds that record's metadata.

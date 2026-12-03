@@ -13,6 +13,7 @@ authors:
     given-names: Yiyan
     affiliation: Fort Lewis College
 license: MIT
+doi: 10.5281/zenodo.24762728
 repository-code: "https://github.com/fontsa1/qick-nn-feedback"
 abstract: >-
   Code, FPGA firmware sources and results for a feedback path on the Quantum Instrumentation Control Kit (QICK) that

@@ -4,10 +4,10 @@ type: software
 title: "qick-nn-feedback: code and firmware for \"A Low-Latency Feedback Path on QICK for Neural-Network Qubit Readout\""
 authors:
   - family-names: Fontenot
-    given-names: Samuel
+    given-names: Sam
     affiliation: Fort Lewis College
   - family-names: Pitts
-    given-names: Zachary
+    given-names: Zach
     affiliation: Fort Lewis College
   - family-names: Li
     given-names: Yiyan

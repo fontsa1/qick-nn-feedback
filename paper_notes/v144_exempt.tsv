@@ -1,221 +1,220 @@
 # paragraph	number	class	reason. Exemptions for check_paper_v144.py, keyed by the paragraph numbers (P<n>) of the paper's text dump; maintained by hand as the text changes.
-P1	00	ok	IEEE template placeholder
 P1	0000	ok	IEEE template placeholder
 P2	10.1109	ok	IEEE DOI prefix, template
-P7	16.3	ok	design constant or clock, not a measurement: 9 cycles, confirmed by S_NN and RTL sim
-P7	176	ok	rounded form of a ledger value
-P12	96	ok	value reported by [16]
-P12	32.25	ok	value reported by [16]
-P12	16	ok	value reported by [16]
-P13	32.25	ok	value reported by [16]
-P13	16.3	ok	design constant or clock, not a measurement
-P19	16.3	ok	arithmetic from design constants: 9 cycles at 552.96 MHz (NN_live's decision latency in RTL simulation)
-P24	0.2	ok	property of the public dataset or source device, measured offline or cited
-P24	6.32	ok	property of the public dataset or source device, measured offline or cited
-P24	32	ok	property of the public dataset or source device, measured offline or cited
-P24	4.50	ok	property of the public dataset or source device, measured offline or cited
-P38	50	ok	the 50% point, a definition
-P38	1.808	ok	design constant: one sample period of the 552.96 MS/s decimated stream
-P44	150	ok	value reported by [44], cited in the preceding sentence
-P46	16.3	ok	arithmetic from design constants: 9 cycles at 552.96 MHz (NN_live's decision latency in RTL simulation)
-P67	96	ok	Table 1, row of [16]: value reported by [16]
-P68	32.25	ok	Table 1, row of [16]: value reported by [16]
-P70	66	ok	Table 1, row of [16]: value reported by [16]
-P74	96.06	ok	value reported by [36] (LUNA, arXiv:2512.07808v2 Table 4: 96.059%)
-P74	95.92	ok	Table 1, row of LUNA [36]: value reported by [36]
-P75	22.1	ok	Table 1, row of LUNA [36]: value reported by [36]
-P75	24.5	ok	Table 1, row of LUNA [36]: value reported by [36]
-P77	6.10	ok	Table 1, row of LUNA [36]: value reported by [36]
-P81	90.4	ok	Table 1, row of KLiNQ [37]: value reported by [37]
-P82	32	ok	Table 1, row of KLiNQ [37]: value reported by [37]
-P84	53.8	ok	Table 1, row of KLiNQ [37]: value reported by [37]
-P84	72	ok	Table 1, row of KLiNQ [37]: value reported by [37]
-P88	90.84	ok	Table 1, row of Dillon [43]: value reported by [43]
-P91	22.8	ok	Table 1, row of Dillon [43]: value reported by [43]
-P95	94.8	ok	value reported by [20] (Vora et al.: 94.82%)
-P95	99.1	ok	Table 1, row of Vora [20]: value reported by [20]
-P103	48	ok	quoted from [19] (Reuer et al.): 48 ns decision time, including a 16 ns boxcar; Table 1
-P104	451	ok	Table 1, row of Reuer [19]: value reported by [19]
-P111	184	ok	Table 1, row of QICK [17]: sum of the parts [17] reports (round trip 90-117 ns + conditional evaluation 42 ns + next pulse 52 ns)
-P111	211	ok	Table 1, row of QICK [17]: sum of the parts [17] reports (round trip 90-117 ns + conditional evaluation 42 ns + next pulse 52 ns)
-P126	50	ok	the 50% point, a definition
-P129	7864.32	ok	design constant: DAC sample rate of generator 0 in the v1.44 build
-P129	4423.68	ok	design constant: ADC sample rate of readout 0 in the v1.44 build
-P130	50	ok	design constant: the 50 MHz carrier (intermediate frequency) of the replay
-P130	552.96	ok	design constant: rate of the decimated readout stream, 4423.68 MS/s / 8
-P130	1.808	ok	design constant: one sample period of the 552.96 MS/s decimated stream
-P130	200	ok	design constant: tProc core clock of v1.44 (clk_core, 5.001 ns in firmware_v1.44/reports/v1.44_routed_timing.rpt)
-P130	245.76	ok	design constant: QICK's stock tProc core clock (qick_tprocv2_4x2_standard, commit 779dffa)
-P131	1.39	ok	arithmetic from design constants: 770 x 1.808 ns = 1.392 us
-P131	1.40	ok	arithmetic from design constants: 11,000 samples / 7864.32 MS/s = 1.399 us
-P131	7864.32	ok	design constant or clock, not a measurement: DAC sample rate
-P131	11,000	ok	design constant or clock, not a measurement: envelope length
-P131	770	ok	property of the public dataset or source device, measured offline or cited
-P131	99	ok	design constant: replay scale setting, peak of the first 20,000 replayed rows at 99% of the DAC envelope
-P131	50	ok	design constant: the 50 MHz carrier (intermediate frequency) of the replay
-P131	3.25	ok	property of the public dataset or source device
-P131	2.5	ok	property of the public dataset or source device: 770 samples x 3.25 ns
-P131	1.808	ok	design constant: one sample period of the 552.96 MS/s decimated stream
-P138	1,500	ok	carrier frequency of the edge-jitter test, a setting
-P138	0.5	ok	rounded form of ledger values: edge s.d. 0.49-0.53 ns at the 500 and 1,500 MHz carriers
-P138	60	ok	band edge of the stated band
-P138	150	ok	band edge of the stated band
-P138	276	ok	arithmetic from design constants: band of the 552.96 MS/s stream, 552.96 / 2 = 276.48 MHz
-P144	1,540	ok	property of the public dataset or source device: 770 I and Q pairs = 1,540 values per trace
-P144	5,000	ok	property of the public dataset or source device: the files' class blocks of 5,000 shots
-P149	9,999	ok	sample size, row index or training-set size
-P149	110,000	ok	sample size, row index or training-set size
-P149	299,999	ok	sample size, row index or training-set size
-P149	10,000	ok	sample size, row index or training-set size
-P149	109,999	ok	sample size, row index or training-set size
-P149	1,000	ok	sample size, row index or training-set size
-P149	1,599	ok	sample size, row index or training-set size
-P166	95	ok	statistical convention
-P171	96.01	ok	offline result on raw traces, no hardware involved: retrained configuration of [16], mean of 3 seeds, 96.008% (audit_fixes/R5/evaluate_results.json)
-P172	95.89	ok	offline result on raw traces, no hardware involved: Table II offline block, normal-approximation 95% CI from the per-class error rates (audit_fixes/R5/evaluate_results.json, exact_lr1e-3, 3 seeds)
-P172	96.13	ok	offline result on raw traces, no hardware involved: Table II offline block, normal-approximation 95% CI from the per-class error rates (same)
-P175	96.00	ok	offline result on raw traces, no hardware involved: our variant, mean of 3 seeds, 95.995% (audit_fixes/R5/evaluate_results.json)
-P176	95.87	ok	offline result on raw traces, no hardware involved: Table II offline block, normal-approximation 95% CI from the per-class error rates (audit_fixes/R5/evaluate_results.json, ours_task51_rerun, 3 seeds)
-P176	96.12	ok	offline result on raw traces, no hardware involved: Table II offline block, normal-approximation 95% CI from the per-class error rates (same)
-P180	95.58	ok	offline result on raw traces, no hardware involved: Table II offline block, normal-approximation 95% CI from the per-class error rates (task51_raw_reference.json, matched_filter_full)
-P180	95.84	ok	offline result on raw traces, no hardware involved: Table II offline block, normal-approximation 95% CI from the per-class error rates (same)
-P235	32,	ok	training setting: batch size
-P235	50	ok	training setting: maximum number of epochs
-P235	20260904	ok	design constant: the deployed training seed (results/last_export_seed_w576_box.txt)
-P236	16,6	ok	design constant: hls4ml's default type ap_fixed<16,6>
-P236	16	ok	design constant: hls4ml's default type ap_fixed<16,6>
-P237	640	ok	window length compared
-P237	512	ok	read from Fig. 4(b): below 512 samples the fidelity lost per 100 ns of recorded time exceeds t/(2T1) = 0.16 points (0.22 between 480 and 512, 0.13 between 512 and 544; campaign_v144/final/analysis/linear_v144_A.json, window_tradeoff)
+P5	16.3	ok	design constant or clock, not a measurement: 9 cycles, confirmed by S_NN and RTL sim
+P5	176	ok	rounded form of a ledger value
+P10	96	ok	value reported by [16]
+P10	32.25	ok	value reported by [16]
+P10	16	ok	value reported by [16]
+P11	32.25	ok	value reported by [16]
+P11	16.3	ok	design constant or clock, not a measurement
+P17	16.3	ok	arithmetic from design constants: 9 cycles at 552.96 MHz (NN_live's decision latency in RTL simulation)
+P22	0.2	ok	property of the public dataset or source device, measured offline or cited
+P22	6.32	ok	property of the public dataset or source device, measured offline or cited
+P22	32	ok	property of the public dataset or source device, measured offline or cited
+P22	4.50	ok	property of the public dataset or source device, measured offline or cited
+P36	50	ok	the 50% point, a definition
+P36	1.808	ok	design constant: one sample period of the 552.96 MS/s decimated stream
+P42	150	ok	value reported by [44], cited in the preceding sentence
+P44	16.3	ok	arithmetic from design constants: 9 cycles at 552.96 MHz (NN_live's decision latency in RTL simulation)
+P65	96	ok	Table 1, row of [16]: value reported by [16]
+P66	32.25	ok	Table 1, row of [16]: value reported by [16]
+P68	66	ok	Table 1, row of [16]: value reported by [16]
+P72	96.06	ok	value reported by [36] (LUNA, arXiv:2512.07808v2 Table 4: 96.059%)
+P72	95.92	ok	Table 1, row of LUNA [36]: value reported by [36]
+P73	22.1	ok	Table 1, row of LUNA [36]: value reported by [36]
+P73	24.5	ok	Table 1, row of LUNA [36]: value reported by [36]
+P75	6.10	ok	Table 1, row of LUNA [36]: value reported by [36]
+P79	90.4	ok	Table 1, row of KLiNQ [37]: value reported by [37]
+P80	32	ok	Table 1, row of KLiNQ [37]: value reported by [37]
+P82	53.8	ok	Table 1, row of KLiNQ [37]: value reported by [37]
+P82	72	ok	Table 1, row of KLiNQ [37]: value reported by [37]
+P86	90.84	ok	Table 1, row of Dillon [43]: value reported by [43]
+P89	22.8	ok	Table 1, row of Dillon [43]: value reported by [43]
+P93	94.8	ok	value reported by [20] (Vora et al.: 94.82%)
+P93	99.1	ok	Table 1, row of Vora [20]: value reported by [20]
+P101	48	ok	quoted from [19] (Reuer et al.): 48 ns decision time, including a 16 ns boxcar; Table 1
+P102	451	ok	Table 1, row of Reuer [19]: value reported by [19]
+P109	184	ok	Table 1, row of QICK [17]: sum of the parts [17] reports (round trip 90-117 ns + conditional evaluation 42 ns + next pulse 52 ns)
+P109	211	ok	Table 1, row of QICK [17]: sum of the parts [17] reports (round trip 90-117 ns + conditional evaluation 42 ns + next pulse 52 ns)
+P124	50	ok	the 50% point, a definition
+P127	7864.32	ok	design constant: DAC sample rate of generator 0 in the v1.44 build
+P127	4423.68	ok	design constant: ADC sample rate of readout 0 in the v1.44 build
+P128	50	ok	design constant: the 50 MHz carrier (intermediate frequency) of the replay
+P128	552.96	ok	design constant: rate of the decimated readout stream, 4423.68 MS/s / 8
+P128	1.808	ok	design constant: one sample period of the 552.96 MS/s decimated stream
+P128	200	ok	design constant: tProc core clock of v1.44 (clk_core, 5.001 ns in firmware_v1.44/reports/v1.44_routed_timing.rpt)
+P128	245.76	ok	design constant: QICK's stock tProc core clock (qick_tprocv2_4x2_standard, commit 779dffa)
+P129	1.39	ok	arithmetic from design constants: 770 x 1.808 ns = 1.392 us
+P129	1.40	ok	arithmetic from design constants: 11,000 samples / 7864.32 MS/s = 1.399 us
+P129	7864.32	ok	design constant or clock, not a measurement: DAC sample rate
+P129	11,000	ok	design constant or clock, not a measurement: envelope length
+P129	770	ok	property of the public dataset or source device, measured offline or cited
+P129	99	ok	design constant: replay scale setting, peak of the first 20,000 replayed rows at 99% of the DAC envelope
+P129	50	ok	design constant: the 50 MHz carrier (intermediate frequency) of the replay
+P129	3.25	ok	property of the public dataset or source device
+P129	2.5	ok	property of the public dataset or source device: 770 samples x 3.25 ns
+P129	1.808	ok	design constant: one sample period of the 552.96 MS/s decimated stream
+P136	1,500	ok	carrier frequency of the edge-jitter test, a setting
+P136	0.5	ok	rounded form of ledger values: edge s.d. 0.49-0.53 ns at the 500 and 1,500 MHz carriers
+P136	60	ok	band edge of the stated band
+P136	150	ok	band edge of the stated band
+P136	276	ok	arithmetic from design constants: band of the 552.96 MS/s stream, 552.96 / 2 = 276.48 MHz
+P142	1,540	ok	property of the public dataset or source device: 770 I and Q pairs = 1,540 values per trace
+P142	5,000	ok	property of the public dataset or source device: the files' class blocks of 5,000 shots
+P147	9,999	ok	sample size, row index or training-set size
+P147	110,000	ok	sample size, row index or training-set size
+P147	299,999	ok	sample size, row index or training-set size
+P147	10,000	ok	sample size, row index or training-set size
+P147	109,999	ok	sample size, row index or training-set size
+P147	1,000	ok	sample size, row index or training-set size
+P147	1,599	ok	sample size, row index or training-set size
+P164	95	ok	statistical convention
+P169	96.01	ok	offline result on raw traces, no hardware involved: retrained configuration of [16], mean of 3 seeds, 96.008% (audit_fixes/R5/evaluate_results.json)
+P170	95.89	ok	offline result on raw traces, no hardware involved: Table II offline block, normal-approximation 95% CI from the per-class error rates (audit_fixes/R5/evaluate_results.json, exact_lr1e-3, 3 seeds)
+P170	96.13	ok	offline result on raw traces, no hardware involved: Table II offline block, normal-approximation 95% CI from the per-class error rates (same)
+P173	96.00	ok	offline result on raw traces, no hardware involved: our variant, mean of 3 seeds, 95.995% (audit_fixes/R5/evaluate_results.json)
+P174	95.87	ok	offline result on raw traces, no hardware involved: Table II offline block, normal-approximation 95% CI from the per-class error rates (audit_fixes/R5/evaluate_results.json, ours_task51_rerun, 3 seeds)
+P174	96.12	ok	offline result on raw traces, no hardware involved: Table II offline block, normal-approximation 95% CI from the per-class error rates (same)
+P178	95.58	ok	offline result on raw traces, no hardware involved: Table II offline block, normal-approximation 95% CI from the per-class error rates (task51_raw_reference.json, matched_filter_full)
+P178	95.84	ok	offline result on raw traces, no hardware involved: Table II offline block, normal-approximation 95% CI from the per-class error rates (same)
+P233	32,	ok	training setting: batch size
+P233	50	ok	training setting: maximum number of epochs
+P233	20260904	ok	design constant: the deployed training seed (results/last_export_seed_w576_box.txt)
+P234	16,6	ok	design constant: hls4ml's default type ap_fixed<16,6>
+P234	16	ok	design constant: hls4ml's default type ap_fixed<16,6>
+P235	640	ok	window length compared
+P235	512	ok	read from Fig. 4(b): below 512 samples the fidelity lost per 100 ns of recorded time exceeds t/(2T1) = 0.16 points (0.22 between 480 and 512, 0.13 between 512 and 544; campaign_v144/final/analysis/linear_v144_A.json, window_tradeoff)
+P235	32	ok	property of the source device: T1 of the qubit the traces come from, reported by [16]
+P237	95	ok	statistical convention
 P237	32	ok	property of the source device: T1 of the qubit the traces come from, reported by [16]
-P239	95	ok	statistical convention
-P239	32	ok	property of the source device: T1 of the qubit the traces come from, reported by [16]
-P243	96.00	ok	offline result on raw traces, no hardware involved: our variant, mean of 3 seeds, 95.995% (audit_fixes/R5/evaluate_results.json)
-P243	99.2	ok	offline result on raw traces, no hardware involved: decision agreement of the three seed pairs on the 100,000 test rows, 99.29, 99.19 and 99.29% (audit_fixes/R5/evaluate_results.json)
-P243	99.3	ok	offline result on raw traces, no hardware involved: decision agreement of the three seed pairs on the 100,000 test rows, 99.29, 99.19 and 99.29% (audit_fixes/R5/evaluate_results.json)
-P244	95	ok	statistical convention
-P247	15.5	ok	C-synthesis estimate: NN_axi's LOAD_L 1,543 cycles plus NN() 5 cycles at 100 MHz = 15.48 us (neural_net4_tlast/NN_axi_prj/solution1/syn/report/NN_axi_csynth.rpt)
-P247	1,540	ok	design constant: NN_axi's input, 770 I and Q pairs = 1,540 values
-P249	16	ok	design constant: 16-bit weight ROM word
-P251	99.6	ok	arithmetic from design constants: 4 x 1,152 first-layer weights against about 18 operations in the 4-unit tail (batch normalization, ReLU, output layer)
-P251	1,152	ok	arithmetic from design constants: I and Q of 576 samples, 2 x 576
-P266	640	ok	equation layout artefact: the threshold 1/64 followed by the case value 0 in Eq. (6) flattened to text
-P269	16,6	ok	design constant: logit type ap_fixed<16,6>
-P269	0.5	ok	the sigmoid's decision level 0.5, a definition
-P270	63	ok	design constant: bit position in the result word layout
-P270	16	ok	design constant: bit position in the result word layout
-P270	15	ok	design constant: bit position in the result word layout
-P270	45	ok	design constant: bit position in the result word layout
-P270	44	ok	design constant: bit position in the result word layout
-P272	25	ok	arithmetic from design constants: boxcar path, (9 + 5) cycles at 552.96 MHz = 25.3 ns
-P272	120	ok	design constant: length of QICK's readout FIR
-P281	4423.68	ok	design constant: ADC sample rate of readout 0 in the v1.44 build
-P281	552.96	ok	design constant: rate of the decimated readout stream, 4423.68 MS/s / 8
-P281	16	ok	design constant: 16-bit boxcar output
-P281	100.5	ok	arithmetic from design constants: 2 x 552.96 / 11 = 100.5 MHz
-P281	16.3	ok	arithmetic from design constants: the boxcar's 9 pipeline cycles at 552.96 MHz
-P281	9.0	ok	arithmetic from design constants: 5 samples x 1.808 ns
-P284	50	ok	the 50 MHz carrier (design constant) and the 50% crossing (a definition)
-P285	16.3	ok	arithmetic from design constants: 9 cycles at 552.96 MHz (NN_live's decision latency in RTL simulation)
-P285	552.96	ok	design constant: rate of the decimated readout stream, 4423.68 MS/s / 8
-P285	2.00	ok	design constant: set_bus_skew target in rtl/constraints/live_res_cdc.xdc
-P285	3.98	ok	arithmetic from the routed reports: 2 x 2.035 ns DAC clock period - 0.035 - 0.051 ns clock uncertainty (firmware_v1.44/reports/v144_decision_cdc1_dest_to_gate.rpt, v1.44_routed_timing.rpt)
-P308	0.3	ok	Table 3, recomputed from firmware_v1.44/reports/v1.44_routed_util_hier.rpt (vivado_reports.table3_reference()): NN_live 1,343 of 425,280 LUTs = 0.32%
-P311	0.5	ok	Table 3, recomputed from firmware_v1.44/reports/v1.44_routed_util_hier.rpt (vivado_reports.table3_reference()): NN_live one RAMB18 = 0.5 tile
-P312	16.3	ok	arithmetic from design constants: 9 cycles at 552.96 MHz (NN_live's decision latency in RTL simulation)
-P316	0.5	ok	Table 3, recomputed from firmware_v1.44/reports/v1.44_routed_util_hier.rpt (vivado_reports.table3_reference()): loop logic 1,960 of 425,280 LUTs = 0.46%
-P317	4,347	ok	Table 3, recomputed from firmware_v1.44/reports/v1.44_routed_util_hier.rpt (vivado_reports.table3_reference()): loop logic FF, boxcar_tap_0 + dac_gate_0 + live_gate_0 + live_res_cdc_0/1 + trig_sync_0 = 4,347
-P325	5,568	ok	Table 3, recomputed from firmware_v1.44/reports/v1.44_routed_util_hier.rpt (vivado_reports.table3_reference()): NN_live 1,221 + loop logic 4,347 FF = 5,568
-P327	0.5	ok	Table 3, recomputed from firmware_v1.44/reports/v1.44_routed_util_hier.rpt (vivado_reports.table3_reference()): one RAMB18 = 0.5 tile
-P337	0.5	ok	Table 3, recomputed from firmware_v1.44/reports/v1.44_routed_util_hier.rpt (vivado_reports.table3_reference()): NN_axi one RAMB18 = 0.5 tile
-P338	50	ok	C-synthesis estimate: NN() 5 cycles at 100 MHz (neural_net4_tlast/NN_axi_prj/solution1/syn/report/NN_axi_csynth.rpt)
-P343	66,669	ok	Table 3, row of [16]: value reported by [16]
-P344	15.6	ok	Table 3, row of [16]: value reported by [16]
-P345	34,369	ok	Table 3, row of [16]: value reported by [16]
-P347	32	ok	Table 3, row of [16]: value reported by [16]
-P348	32.25	ok	Table 3, row of [16]: value reported by [16]
-P351	252,806	ok	Table 3, whole design, from firmware_v1.44/reports/v1.44_routed_utilization.rpt (vivado_reports.table3_reference())
-P352	59.4	ok	Table 3, whole design, from firmware_v1.44/reports/v1.44_routed_utilization.rpt (vivado_reports.table3_reference())
-P353	285,071	ok	Table 3, whole design, from firmware_v1.44/reports/v1.44_routed_utilization.rpt (vivado_reports.table3_reference())
-P354	542	ok	Table 3, whole design, from firmware_v1.44/reports/v1.44_routed_utilization.rpt (vivado_reports.table3_reference())
-P364	200	ok	v1.44 boxcar check, 200/200 shots per board (ledger rows 'Boxcar vs raw buffer')
-P364	400	ok	v1.44 tProc decision test, 400/400 shots per board (campaign_v144/final/tests/<board>_tproc_decision.json)
-P366	96.00	ok	offline result on raw traces, no hardware involved: our variant, mean of 3 seeds, 95.995% (audit_fixes/R5/evaluate_results.json)
+P241	96.00	ok	offline result on raw traces, no hardware involved: our variant, mean of 3 seeds, 95.995% (audit_fixes/R5/evaluate_results.json)
+P241	99.2	ok	offline result on raw traces, no hardware involved: decision agreement of the three seed pairs on the 100,000 test rows, 99.29, 99.19 and 99.29% (audit_fixes/R5/evaluate_results.json)
+P241	99.3	ok	offline result on raw traces, no hardware involved: decision agreement of the three seed pairs on the 100,000 test rows, 99.29, 99.19 and 99.29% (audit_fixes/R5/evaluate_results.json)
+P242	95	ok	statistical convention
+P245	15.5	ok	C-synthesis estimate: NN_axi's LOAD_L 1,543 cycles plus NN() 5 cycles at 100 MHz = 15.48 us (neural_net4_tlast/NN_axi_prj/solution1/syn/report/NN_axi_csynth.rpt)
+P245	1,540	ok	design constant: NN_axi's input, 770 I and Q pairs = 1,540 values
+P247	16	ok	design constant: 16-bit weight ROM word
+P249	99.6	ok	arithmetic from design constants: 4 x 1,152 first-layer weights against about 18 operations in the 4-unit tail (batch normalization, ReLU, output layer)
+P249	1,152	ok	arithmetic from design constants: I and Q of 576 samples, 2 x 576
+P264	640	ok	equation layout artefact: the threshold 1/64 followed by the case value 0 in Eq. (6) flattened to text
+P267	16,6	ok	design constant: logit type ap_fixed<16,6>
+P267	0.5	ok	the sigmoid's decision level 0.5, a definition
+P268	63	ok	design constant: bit position in the result word layout
+P268	16	ok	design constant: bit position in the result word layout
+P268	15	ok	design constant: bit position in the result word layout
+P268	45	ok	design constant: bit position in the result word layout
+P268	44	ok	design constant: bit position in the result word layout
+P270	25	ok	arithmetic from design constants: boxcar path, (9 + 5) cycles at 552.96 MHz = 25.3 ns
+P270	120	ok	design constant: length of QICK's readout FIR
+P279	4423.68	ok	design constant: ADC sample rate of readout 0 in the v1.44 build
+P279	552.96	ok	design constant: rate of the decimated readout stream, 4423.68 MS/s / 8
+P279	16	ok	design constant: 16-bit boxcar output
+P279	100.5	ok	arithmetic from design constants: 2 x 552.96 / 11 = 100.5 MHz
+P279	16.3	ok	arithmetic from design constants: the boxcar's 9 pipeline cycles at 552.96 MHz
+P279	9.0	ok	arithmetic from design constants: 5 samples x 1.808 ns
+P282	50	ok	the 50 MHz carrier (design constant) and the 50% crossing (a definition)
+P283	16.3	ok	arithmetic from design constants: 9 cycles at 552.96 MHz (NN_live's decision latency in RTL simulation)
+P283	552.96	ok	design constant: rate of the decimated readout stream, 4423.68 MS/s / 8
+P283	2.00	ok	design constant: set_bus_skew target in rtl/constraints/live_res_cdc.xdc
+P283	3.98	ok	arithmetic from the routed reports: 2 x 2.035 ns DAC clock period - 0.035 - 0.051 ns clock uncertainty (firmware_v1.44/reports/v144_decision_cdc1_dest_to_gate.rpt, v1.44_routed_timing.rpt)
+P306	0.3	ok	Table 3, recomputed from firmware_v1.44/reports/v1.44_routed_util_hier.rpt (vivado_reports.table3_reference()): NN_live 1,343 of 425,280 LUTs = 0.32%
+P309	0.5	ok	Table 3, recomputed from firmware_v1.44/reports/v1.44_routed_util_hier.rpt (vivado_reports.table3_reference()): NN_live one RAMB18 = 0.5 tile
+P310	16.3	ok	arithmetic from design constants: 9 cycles at 552.96 MHz (NN_live's decision latency in RTL simulation)
+P314	0.5	ok	Table 3, recomputed from firmware_v1.44/reports/v1.44_routed_util_hier.rpt (vivado_reports.table3_reference()): loop logic 1,960 of 425,280 LUTs = 0.46%
+P315	4,347	ok	Table 3, recomputed from firmware_v1.44/reports/v1.44_routed_util_hier.rpt (vivado_reports.table3_reference()): loop logic FF, boxcar_tap_0 + dac_gate_0 + live_gate_0 + live_res_cdc_0/1 + trig_sync_0 = 4,347
+P323	5,568	ok	Table 3, recomputed from firmware_v1.44/reports/v1.44_routed_util_hier.rpt (vivado_reports.table3_reference()): NN_live 1,221 + loop logic 4,347 FF = 5,568
+P325	0.5	ok	Table 3, recomputed from firmware_v1.44/reports/v1.44_routed_util_hier.rpt (vivado_reports.table3_reference()): one RAMB18 = 0.5 tile
+P335	0.5	ok	Table 3, recomputed from firmware_v1.44/reports/v1.44_routed_util_hier.rpt (vivado_reports.table3_reference()): NN_axi one RAMB18 = 0.5 tile
+P336	50	ok	C-synthesis estimate: NN() 5 cycles at 100 MHz (neural_net4_tlast/NN_axi_prj/solution1/syn/report/NN_axi_csynth.rpt)
+P341	66,669	ok	Table 3, row of [16]: value reported by [16]
+P342	15.6	ok	Table 3, row of [16]: value reported by [16]
+P343	34,369	ok	Table 3, row of [16]: value reported by [16]
+P345	32	ok	Table 3, row of [16]: value reported by [16]
+P346	32.25	ok	Table 3, row of [16]: value reported by [16]
+P349	252,806	ok	Table 3, whole design, from firmware_v1.44/reports/v1.44_routed_utilization.rpt (vivado_reports.table3_reference())
+P350	59.4	ok	Table 3, whole design, from firmware_v1.44/reports/v1.44_routed_utilization.rpt (vivado_reports.table3_reference())
+P351	285,071	ok	Table 3, whole design, from firmware_v1.44/reports/v1.44_routed_utilization.rpt (vivado_reports.table3_reference())
+P352	542	ok	Table 3, whole design, from firmware_v1.44/reports/v1.44_routed_utilization.rpt (vivado_reports.table3_reference())
+P362	200	ok	v1.44 boxcar check, 200/200 shots per board (ledger rows 'Boxcar vs raw buffer')
+P362	400	ok	v1.44 tProc decision test, 400/400 shots per board (campaign_v144/final/tests/<board>_tproc_decision.json)
+P364	96.00	ok	offline result on raw traces, no hardware involved: our variant, mean of 3 seeds, 95.995% (audit_fixes/R5/evaluate_results.json)
+P366	200	ok	design constant: tProc core clock of v1.44 (clk_core, 5.001 ns in firmware_v1.44/reports/v1.44_routed_timing.rpt)
+P366	245.76	ok	design constant: QICK's stock tProc core clock (qick_tprocv2_4x2_standard, commit 779dffa)
+P368	491.52	ok	design constant: DAC fabric clock
 P368	200	ok	design constant: tProc core clock of v1.44 (clk_core, 5.001 ns in firmware_v1.44/reports/v1.44_routed_timing.rpt)
-P368	245.76	ok	design constant: QICK's stock tProc core clock (qick_tprocv2_4x2_standard, commit 779dffa)
-P370	491.52	ok	design constant: DAC fabric clock
-P370	200	ok	design constant: tProc core clock of v1.44 (clk_core, 5.001 ns in firmware_v1.44/reports/v1.44_routed_timing.rpt)
-P370	32	ok	design constant: two 256-bit words of 16 samples
-P370	256	ok	design constant: width of the readout stream
-P370	16	ok	design constant: samples per 256-bit word
-P372	63	ok	design constant: bit position in the result word layout
-P372	60	ok	design constant: bit position in the result word layout
-P372	32	ok	design constant: bit position in the result word layout
-P372	61	ok	design constant: bit position in the result word layout
-P379	50	ok	the 50% point, a definition
-P379	1.2	ok	v1.44 latency study, per-shot s.d. of L_50 1.24-1.48 ns over the 14 campaign loads (campaign_v144/final/latency/reloads and cold)
-P387	50	ok	the 50% point, a definition
-P387	25	ok	arithmetic from design constants: boxcar path, (9 + 5) cycles at 552.96 MHz = 25.3 ns
-P387	16.3	ok	arithmetic from design constants: 9 cycles at 552.96 MHz (NN_live's decision latency in RTL simulation)
-P387	38	ok	measured: S_fe of the two L_50 groups, 38.35 and 38.26 ns (campaign_v144/final/analysis/loop_groups_values_v144.json), rounded
-P388	575	ok	arithmetic: N - 1 for N = 576
+P368	32	ok	design constant: two 256-bit words of 16 samples
+P368	256	ok	design constant: width of the readout stream
+P368	16	ok	design constant: samples per 256-bit word
+P370	63	ok	design constant: bit position in the result word layout
+P370	60	ok	design constant: bit position in the result word layout
+P370	32	ok	design constant: bit position in the result word layout
+P370	61	ok	design constant: bit position in the result word layout
+P377	50	ok	the 50% point, a definition
+P377	1.2	ok	v1.44 latency study, per-shot s.d. of L_50 1.24-1.48 ns over the 14 campaign loads (campaign_v144/final/latency/reloads and cold)
+P385	50	ok	the 50% point, a definition
+P385	25	ok	arithmetic from design constants: boxcar path, (9 + 5) cycles at 552.96 MHz = 25.3 ns
+P385	16.3	ok	arithmetic from design constants: 9 cycles at 552.96 MHz (NN_live's decision latency in RTL simulation)
+P385	38	ok	measured: S_fe of the two L_50 groups, 38.35 and 38.26 ns (campaign_v144/final/analysis/loop_groups_values_v144.json), rounded
+P386	575	ok	arithmetic: N - 1 for N = 576
+P387	245.76	ok	design constant: QICK's stock tProc core clock (qick_tprocv2_4x2_standard, commit 779dffa)
+P388	1.2	ok	v1.44 latency study, per-shot s.d. of L_50 1.24-1.48 ns over the 14 campaign loads (campaign_v144/final/latency/reloads and cold)
+P388	200	ok	design constant: tProc core clock of v1.44 (clk_core, 5.001 ns in firmware_v1.44/reports/v1.44_routed_timing.rpt)
+P388	245.76	ok	design constant: QICK's stock tProc core clock (qick_tprocv2_4x2_standard, commit 779dffa)
 P389	245.76	ok	design constant: QICK's stock tProc core clock (qick_tprocv2_4x2_standard, commit 779dffa)
-P390	1.2	ok	v1.44 latency study, per-shot s.d. of L_50 1.24-1.48 ns over the 14 campaign loads (campaign_v144/final/latency/reloads and cold)
-P390	200	ok	design constant: tProc core clock of v1.44 (clk_core, 5.001 ns in firmware_v1.44/reports/v1.44_routed_timing.rpt)
-P390	245.76	ok	design constant: QICK's stock tProc core clock (qick_tprocv2_4x2_standard, commit 779dffa)
-P391	245.76	ok	design constant: QICK's stock tProc core clock (qick_tprocv2_4x2_standard, commit 779dffa)
-P393	0.0030	ok	arithmetic: exact zero-event one-sided 95% bound, 1 - 0.05^(1/99,400) = 0.0030%
+P391	0.0030	ok	arithmetic: exact zero-event one-sided 95% bound, 1 - 0.05^(1/99,400) = 0.0030%
+P391	95	ok	statistical convention
+P393	50	ok	the 50% point, a definition
 P393	95	ok	statistical convention
-P395	50	ok	the 50% point, a definition
-P395	95	ok	statistical convention
-P397	0.5	ok	Table 3: NN_live's one RAMB18 = 0.5 tile (firmware_v1.44/reports/v1.44_routed_util_hier.rpt)
-P398	1.0	ok	mantissa of a ledger value: p = 1.0e-06 (LDA_live model on the stored windows, headline mosaic)
-P400	1.808	ok	design constant: one sample period of the 552.96 MS/s decimated stream
-P400	3.25	ok	property of the public dataset or source device
-P400	1,035	ok	arithmetic from design constants: 576 x 3.25 / 1.808 = 1,035 samples
-P400	320	ok	arithmetic from design constants: 576 x 1.808 / 3.25 = 320 recorded samples, the window scored in campaign_v144/final/analysis/s3/s3_live_window_lda.json
-P401	16,000	ok	sample size: the 16,000 development-subset shots per board of the augmentation comparison (loop16k in campaign_v144/final/analysis/s2/arch_aug_v144.json)
-P402	50	ok	design constant: the 50 MHz carrier (intermediate frequency) of the replay
-P402	4.8	ok	rounded form of a ledger value: carriers up to 4800 MHz (ledger rows 'edge shift vs the 50 MHz carrier')
-P404	65	ok	v1.44 build 2 (LDA_live 1.0, weights in logic): worst setup slack on paths through NN_live_0, -0.065 ns, register to weight ROM inside the core (campaign_v144/revision2/rebuilds/build2_lda_gate/reports/v1.44lda_routed_NN_live_paths.rpt)
-P405	32	ok	property of the source device: T1 of the qubit the traces come from, reported by [16]
-P405	0.3	ok	arithmetic from design constants: classifier gains of 0.2-0.3 points converted at t/(3 T1), T1 = 32 us (192-288 ns)
-P405	200	ok	arithmetic from design constants: classifier gains of 0.2-0.3 points converted at t/(3 T1), T1 = 32 us (192-288 ns)
-P405	300	ok	arithmetic from design constants: classifier gains of 0.2-0.3 points converted at t/(3 T1), T1 = 32 us (192-288 ns)
+P395	0.5	ok	Table 3: NN_live's one RAMB18 = 0.5 tile (firmware_v1.44/reports/v1.44_routed_util_hier.rpt)
+P396	1.0	ok	mantissa of a ledger value: p = 1.0e-06 (LDA_live model on the stored windows, headline mosaic)
+P398	1.808	ok	design constant: one sample period of the 552.96 MS/s decimated stream
+P398	3.25	ok	property of the public dataset or source device
+P398	1,035	ok	arithmetic from design constants: 576 x 3.25 / 1.808 = 1,035 samples
+P398	320	ok	arithmetic from design constants: 576 x 1.808 / 3.25 = 320 recorded samples, the window scored in campaign_v144/final/analysis/s3/s3_live_window_lda.json
+P399	16,000	ok	sample size: the 16,000 development-subset shots per board of the augmentation comparison (loop16k in campaign_v144/final/analysis/s2/arch_aug_v144.json)
+P400	50	ok	design constant: the 50 MHz carrier (intermediate frequency) of the replay
+P400	4.8	ok	rounded form of a ledger value: carriers up to 4800 MHz (ledger rows 'edge shift vs the 50 MHz carrier')
+P402	65	ok	v1.44 build 2 (LDA_live 1.0, weights in logic): worst setup slack on paths through NN_live_0, -0.065 ns, register to weight ROM inside the core (campaign_v144/revision2/rebuilds/build2_lda_gate/reports/v1.44lda_routed_NN_live_paths.rpt)
+P403	32	ok	property of the source device: T1 of the qubit the traces come from, reported by [16]
+P403	0.3	ok	arithmetic from design constants: classifier gains of 0.2-0.3 points converted at t/(3 T1), T1 = 32 us (192-288 ns)
+P403	200	ok	arithmetic from design constants: classifier gains of 0.2-0.3 points converted at t/(3 T1), T1 = 32 us (192-288 ns)
+P403	300	ok	arithmetic from design constants: classifier gains of 0.2-0.3 points converted at t/(3 T1), T1 = 32 us (192-288 ns)
 P407	16.3	ok	arithmetic from design constants: 9 cycles at 552.96 MHz (NN_live's decision latency in RTL simulation)
-P408	1,035	ok	arithmetic from design constants: 576 x 3.25 / 1.808 = 1,035 samples
-P411	99	ok	design constant: replay scale setting, peak of the first 20,000 replayed rows at 99% of the DAC envelope
-P411	−121	ok	v1.44 probe phase per load, board A (campaign_v144/final/board2/A_phrst_probe_v144.json): without phase reset 127.3, -120.8, 124.6, 58.0 deg
-P411	125	ok	v1.44 probe phase per load, board A (campaign_v144/final/board2/A_phrst_probe_v144.json): without phase reset 127.3, -120.8, 124.6, 58.0 deg
-P411	58	ok	v1.44 probe phase per load, board A (campaign_v144/final/board2/A_phrst_probe_v144.json): without phase reset 127.3, -120.8, 124.6, 58.0 deg
-P411	0.40	ok	v1.44 probe phase per load, board A (campaign_v144/final/board2/A_phrst_probe_v144.json): per-shot s.d. per load without phase reset, 0.33-0.40 deg
-P411	−34	ok	v1.44 probe phase per load, board A (campaign_v144/final/board2/A_phrst_probe_v144.json): with the phase reset at both ends -0.7, -4.1, -0.8, -33.5 deg
-P412	0.87	ok	v1.44 calibration repeats, 8 on one load: s.d. of arg k 0.87 deg on board A (campaign_v144/final/cal_repeat/cal_repeat_10.1.9.26.json)
-P412	95	ok	statistical convention
-P413	600	ok	sample size, row index or training-set size
+P406	1,035	ok	arithmetic from design constants: 576 x 3.25 / 1.808 = 1,035 samples
+P409	99	ok	design constant: replay scale setting, peak of the first 20,000 replayed rows at 99% of the DAC envelope
+P409	−121	ok	v1.44 probe phase per load, board A (campaign_v144/final/board2/A_phrst_probe_v144.json): without phase reset 127.3, -120.8, 124.6, 58.0 deg
+P409	125	ok	v1.44 probe phase per load, board A (campaign_v144/final/board2/A_phrst_probe_v144.json): without phase reset 127.3, -120.8, 124.6, 58.0 deg
+P409	58	ok	v1.44 probe phase per load, board A (campaign_v144/final/board2/A_phrst_probe_v144.json): without phase reset 127.3, -120.8, 124.6, 58.0 deg
+P409	0.40	ok	v1.44 probe phase per load, board A (campaign_v144/final/board2/A_phrst_probe_v144.json): per-shot s.d. per load without phase reset, 0.33-0.40 deg
+P409	−34	ok	v1.44 probe phase per load, board A (campaign_v144/final/board2/A_phrst_probe_v144.json): with the phase reset at both ends -0.7, -4.1, -0.8, -33.5 deg
+P410	0.87	ok	v1.44 calibration repeats, 8 on one load: s.d. of arg k 0.87 deg on board A (campaign_v144/final/cal_repeat/cal_repeat_10.1.9.26.json)
+P410	95	ok	statistical convention
+P411	600	ok	sample size, row index or training-set size
+P411	1,000	ok	sample size, row index or training-set size
+P411	1,599	ok	sample size, row index or training-set size
 P413	1,000	ok	sample size, row index or training-set size
 P413	1,599	ok	sample size, row index or training-set size
-P415	1,000	ok	sample size, row index or training-set size
-P415	1,599	ok	sample size, row index or training-set size
-P415	5,000	ok	property of the public dataset or source device: the files' class blocks of 5,000 shots
-P416	95	ok	statistical convention
-P416	0.0030	ok	arithmetic: exact zero-event one-sided 95% bound, 1 - 0.05^(1/99,400) = 0.0030%
-P418	640	ok	window length compared
-P427	10,000	ok	sample size, row index or training-set size
-P429	0.4	ok	design constant: fault trigger offset of the binding-fault test (fault_dt_us in campaign_v144/final/tests/<board>_binding_fault.json)
-P429	25	ok	v1.44 binding-fault test: 25 fault shots rejected and the 25 after them passed, per board (campaign_v144/final/tests/<board>_binding_fault.json)
-P429	2023.1	ok	tool version
-P430	50	ok	the 50% point, a definition
-P432	16,6	ok	design constant: fixed-point type of the deployed HLS cores
-P433	32,20	ok	design constant: fixed-point type of the deployed HLS cores
-P434	48,32	ok	design constant: fixed-point type of the deployed HLS cores
-P435	40,8	ok	design constant: fixed-point type of the deployed HLS cores
-P436	32,16	ok	design constant: fixed-point type of the deployed HLS cores
-P437	16,6	ok	design constant: fixed-point type of the deployed HLS cores
-P438	18,8	ok	design constant: fixed-point type of the deployed HLS cores
-P440	90	ok	the 10-90% definition
-P440	16	ok	arithmetic from design constants: 10-90% rise of the 11-sample moving sum, 0.8 x 11 x 1.808 ns = 15.9 ns
-P440	50	ok	the 50% point, a definition
-P441	245.76	ok	design constant: QICK's stock tProc core clock (qick_tprocv2_4x2_standard, commit 779dffa)
-P442	±0.1	ok	rounded form of ledger values: the session differences of 0.06-0.12 points (board B in-loop vs gate idle, board A nominal arm vs gate idle, the LDA core's later session)
-P442	95	ok	statistical convention
-P444	0.1	ok	rounded form of ledger values: the session differences of 0.06-0.12 points (board B in-loop vs gate idle, board A nominal arm vs gate idle, the LDA core's later session)
+P413	5,000	ok	property of the public dataset or source device: the files' class blocks of 5,000 shots
+P414	95	ok	statistical convention
+P414	0.0030	ok	arithmetic: exact zero-event one-sided 95% bound, 1 - 0.05^(1/99,400) = 0.0030%
+P416	640	ok	window length compared
+P425	10,000	ok	sample size, row index or training-set size
+P427	0.4	ok	design constant: fault trigger offset of the binding-fault test (fault_dt_us in campaign_v144/final/tests/<board>_binding_fault.json)
+P427	25	ok	v1.44 binding-fault test: 25 fault shots rejected and the 25 after them passed, per board (campaign_v144/final/tests/<board>_binding_fault.json)
+P427	2023.1	ok	tool version
+P428	50	ok	the 50% point, a definition
+P430	16,6	ok	design constant: fixed-point type of the deployed HLS cores
+P431	32,20	ok	design constant: fixed-point type of the deployed HLS cores
+P432	48,32	ok	design constant: fixed-point type of the deployed HLS cores
+P433	40,8	ok	design constant: fixed-point type of the deployed HLS cores
+P434	32,16	ok	design constant: fixed-point type of the deployed HLS cores
+P435	16,6	ok	design constant: fixed-point type of the deployed HLS cores
+P436	18,8	ok	design constant: fixed-point type of the deployed HLS cores
+P438	90	ok	the 10-90% definition
+P438	16	ok	arithmetic from design constants: 10-90% rise of the 11-sample moving sum, 0.8 x 11 x 1.808 ns = 15.9 ns
+P438	50	ok	the 50% point, a definition
+P439	245.76	ok	design constant: QICK's stock tProc core clock (qick_tprocv2_4x2_standard, commit 779dffa)
+P440	±0.1	ok	rounded form of ledger values: the session differences of 0.06-0.12 points (board B in-loop vs gate idle, board A nominal arm vs gate idle, the LDA core's later session)
+P440	95	ok	statistical convention
+P442	0.1	ok	rounded form of ledger values: the session differences of 0.06-0.12 points (board B in-loop vs gate idle, board A nominal arm vs gate idle, the LDA core's later session)
